@@ -9,6 +9,8 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-30
+
 ### Added
 
 - A status page at `/`: service status, version and maintenance mode read from `/api/index`, the
@@ -109,7 +111,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.3.0...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.4.0...develop
+[1.4.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.4.0
 [1.3.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.3.0
 [1.2.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.2.0
 [1.1.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.1.0
