@@ -9,6 +9,16 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-30
+
+### Added
+
+- `GET /api/account_screen` (rewrite `/account_screen`): the signed-in user's profile and the first
+  page of their favorite movies and TV shows. A rejected session returns `SESSION_EXPIRED` with
+  `X-Session-Invalid: true`.
+- On that screen only: the `profile_header` component, the app bar's `navigation_icon` (a `back`
+  navigation action), a `null` `poster_url` for a missing poster, and TV cards without an `action`.
+
 ## [1.2.0] - 2026-11-27
 
 ### Added
@@ -89,7 +99,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.2.0...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.3.0...develop
+[1.3.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.3.0
 [1.2.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.2.0
 [1.1.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.1.0
 [1.0.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.0.0

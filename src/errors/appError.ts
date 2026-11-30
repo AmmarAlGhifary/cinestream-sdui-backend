@@ -136,17 +136,21 @@ interface AppErrorOptions {
     cause?: unknown;
     /** Overrides the catalog's `Retry-After`, in seconds. */
     retryAfter?: number;
+    /** Extra response headers for this failure. */
+    headers?: Readonly<Record<string, string>>;
 }
 
 /** A failure with a known place in the error contract. */
 export class AppError extends Error {
     readonly code: ErrorCode;
     readonly retryAfter?: number;
+    readonly headers?: Readonly<Record<string, string>>;
 
-    constructor(code: ErrorCode, { detail, cause, retryAfter }: AppErrorOptions = {}) {
+    constructor(code: ErrorCode, { detail, cause, retryAfter, headers }: AppErrorOptions = {}) {
         super(detail ?? code, { cause });
         this.name = "AppError";
         this.code = code;
         this.retryAfter = retryAfter;
+        this.headers = headers;
     }
 }

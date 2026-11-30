@@ -84,6 +84,7 @@ All serverless functions live in `/api` and conform to polymorphic `SduiScreen` 
 | `GET`  | `/api/movie_detail_screen` | `/movie_detail_screen` | `movie_id` (required)                                                      | Detailed movie screen with metadata, overview, and similar movies |
 | `GET`  | `/api/movie_list_screen`   | `/movie_list_screen`   | `list_type` (`trending` \| `upcoming` \| `similar`), `movie_id` (if similar) | Paginated / full vertical list view for categories                |
 | `GET`  | `/api/search`              | `/search`              | `query` (required)                                                         | Search TMDB titles with vertical result listing                   |
+| `GET`  | `/api/account_screen`      | `/account_screen`      | None (`Authorization: Bearer <session_id>` required)                       | The signed-in user's profile and favorite movies and TV shows     |
 
 ### Sign-in and favorites
 

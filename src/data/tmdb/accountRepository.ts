@@ -9,6 +9,8 @@ import { tmdbGet, tmdbRequest } from './client';
 import type {
     TmdbAccount,
     TmdbAccountStates,
+    TmdbFavorite,
+    TmdbFavoritePage,
     TmdbRequestToken,
     TmdbSession,
 } from './dtos';
@@ -121,6 +123,23 @@ export async function getAccount(sessionId: string, { signingIn = false } = {}):
         throw unexpected("account");
     }
     return data;
+}
+
+/** The first page (up to 20) of the user's favorites, most recently added first. */
+export async function getFavorites(
+    accountId: number,
+    sessionId: string,
+    kind: "movies" | "tv",
+): Promise<TmdbFavorite[]> {
+    const { data } = await asUser(sessionId, (session) =>
+        tmdbGet<TmdbFavoritePage>(
+            `${endpoint(`/account/${accountId}/favorite/${kind}`)}${session}&sort_by=created_at.desc&page=1`,
+        ),
+    );
+    if (!Array.isArray(data?.results)) {
+        throw unexpected(`favorite ${kind}`);
+    }
+    return data.results;
 }
 
 /** Whether the movie is in the user's favorites. */

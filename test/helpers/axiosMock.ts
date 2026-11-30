@@ -42,6 +42,7 @@ export interface TmdbCall {
 
 let routes: Routes = {};
 let calls: TmdbCall[] = [];
+let gates = new Map<string, Promise<void>>();
 type Failure =
     | { kind: 'error'; error: Error }
     | { kind: 'status'; status: number; headers: Record<string, string> }
@@ -63,6 +64,8 @@ const adapter: AxiosAdapter = async (config) => {
         query,
         ...(config.data !== undefined && { body: JSON.parse(config.data) }),
     });
+
+    await gates.get(path);
 
     if (failure?.kind === 'error') {
         throw failure.error;
@@ -119,6 +122,7 @@ export const fakeTmdb = {
         paths = [];
         calls = [];
         timeouts = [];
+        gates = new Map();
     },
     respond(next: Routes) {
         routes = next;
@@ -140,6 +144,12 @@ export const fakeTmdb = {
     /** The `timeout` option of each request made. */
     requestTimeouts(): (number | undefined)[] {
         return [...timeouts];
+    },
+    /** Leave requests to `path` unanswered until the returned function is called. */
+    hold(path: string): () => void {
+        let release!: () => void;
+        gates.set(path, new Promise<void>((resolve) => (release = resolve)));
+        return release;
     },
     /** Every request made, in order. */
     calls(): TmdbCall[] {

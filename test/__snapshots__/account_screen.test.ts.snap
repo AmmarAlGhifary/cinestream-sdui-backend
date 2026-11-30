@@ -1,0 +1,114 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GET /api/account_screen > returns the account screen 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "avatar_url": "https://image.tmdb.org/t/p/w185/avatar.jpg",
+        "type": "profile_header",
+        "username": "answerfan",
+      },
+      {
+        "title": {
+          "text_content": "Favorite movies",
+          "type": "text",
+        },
+        "type": "section_header",
+      },
+      {
+        "carousel_id": "favorite_movies_carousel",
+        "item_type": "movie_card",
+        "items": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "42",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "42",
+            "poster_url": "https://image.tmdb.org/t/p/w500/answer.jpg",
+            "title": {
+              "text_content": "The Answer",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "7",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "7",
+            "poster_url": null,
+            "title": {
+              "text_content": "No Poster",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+        ],
+        "type": "movie_carousel",
+      },
+      {
+        "title": {
+          "text_content": "Favorite TV shows",
+          "type": "text",
+        },
+        "type": "section_header",
+      },
+      {
+        "carousel_id": "favorite_tv_carousel",
+        "item_type": "movie_card",
+        "items": [
+          {
+            "movie_id": "1399",
+            "poster_url": "https://image.tmdb.org/t/p/w500/show.jpg",
+            "title": {
+              "text_content": "A Show",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "movie_id": "66",
+            "poster_url": null,
+            "title": {
+              "text_content": "Posterless Show",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+        ],
+        "type": "movie_carousel",
+      },
+    ],
+    "type": "column",
+  },
+  "screen_id": "account_screen",
+  "toolbar": {
+    "actions": [],
+    "navigation_icon": {
+      "action": {
+        "destination": "back",
+        "type": "navigation_action",
+      },
+      "icon_name": "arrow_back",
+      "type": "icon_button",
+    },
+    "title": {
+      "alignment": "start",
+      "style": "headline",
+      "text_content": "Account",
+      "type": "toolbar_title",
+    },
+    "type": "app_bar",
+  },
+  "type": "screen",
+}
+`;
