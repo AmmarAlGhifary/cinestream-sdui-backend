@@ -68,18 +68,19 @@ flowchart TD
 | `src/errors`    | The error catalog (codes, statuses, user texts) and AppError, used across layers                     |
 | `src/http`      | Request logging and mapping errors to the error contract                                             |
 
-Only handlers belong in `api/`, because Vercel deploys every file there as a serverless function.
+Only handlers belong in `api/`, because Vercel deploys every file there as a serverless function. `public/` holds the static status page; its security headers are set in `vercel.json`.
 
 ---
 
 ## 📡 Endpoints Specification
 
-All serverless functions live in `/api` and conform to polymorphic `SduiScreen` specifications:
+All serverless functions live in `/api`, and the screen endpoints conform to polymorphic `SduiScreen` specifications. `/` is a static status page that reads `/api/index`; the health JSON itself is at `/api/index`.
 
 
 | Method | Endpoint                   | Rewrite Alias          | Query Parameters                                                           | Description                                                       |
 | :------ | :-------------------------- | :---------------------- | :-------------------------------------------------------------------------- | :----------------------------------------------------------------- |
-| `GET`  | `/api/index`               | `/`                    | None                                                                       | Service health check and endpoint directory                       |
+| `GET`  | `/`                        | None                   | None                                                                       | HTML status page (static files in `public/`)                      |
+| `GET`  | `/api/index`               | None                   | None                                                                       | Service health check and endpoint directory                       |
 | `GET`  | `/api/home`                | `/home`                | None                                                                       | Home dashboard: Hero banner + Trending and Upcoming carousels     |
 | `GET`  | `/api/movie_detail_screen` | `/movie_detail_screen` | `movie_id` (required)                                                      | Detailed movie screen with metadata, overview, and similar movies |
 | `GET`  | `/api/movie_list_screen`   | `/movie_list_screen`   | `list_type` (`trending` \| `upcoming` \| `similar`), `movie_id` (if similar) | Paginated / full vertical list view for categories                |

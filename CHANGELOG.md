@@ -9,6 +9,16 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+### Added
+
+- A status page at `/`: service status, version and maintenance mode read from `/api/index`, the
+  endpoint list, and links to the documentation. It is sent with a Content-Security-Policy,
+  `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
+
+### Changed
+
+- `/` no longer returns the health check JSON; use `/api/index`, which is unchanged.
+
 ## [1.3.0] - 2026-11-30
 
 ### Added
