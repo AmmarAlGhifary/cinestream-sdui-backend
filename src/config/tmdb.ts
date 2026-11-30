@@ -11,7 +11,11 @@ export const TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p";
 export const TMDB_IMAGE_SIZES = {
     poster: "w500",
     backdrop: "w780",
+    avatar: "w185",
 } as const;
+
+/** Where TMDB accounts without their own avatar picture may have one. */
+export const GRAVATAR_BASE_URL = "https://secure.gravatar.com/avatar";
 
 /** How long to wait for a TMDB request. */
 export const TMDB_TIMEOUT_MS = 8000;

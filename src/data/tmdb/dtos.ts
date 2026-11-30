@@ -35,6 +35,22 @@ export interface TmdbSession {
 export interface TmdbAccount {
     id: number;
     username: string;
+    avatar?: {
+        gravatar?: { hash?: string | null };
+        tmdb?: { avatar_path?: string | null };
+    };
+}
+
+/** A favorite movie or TV show. Movies have a `title`, TV shows a `name`. */
+export interface TmdbFavorite {
+    id: number;
+    title?: string;
+    name?: string;
+    poster_path?: string | null;
+}
+
+export interface TmdbFavoritePage {
+    results: TmdbFavorite[];
 }
 
 export interface TmdbAccountStates {

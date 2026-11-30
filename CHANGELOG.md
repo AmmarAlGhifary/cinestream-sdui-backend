@@ -9,6 +9,14 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+### Added
+
+- `GET /api/account_screen` (rewrite `/account_screen`): the signed-in user's profile and the first
+  page of their favorite movies and TV shows. A rejected session returns `SESSION_EXPIRED` with
+  `X-Session-Invalid: true`.
+- On that screen only: the `profile_header` component, the app bar's `navigation_icon` (a `back`
+  navigation action), a `null` `poster_url` for a missing poster, and TV cards without an `action`.
+
 ## [1.2.0] - 2026-11-27
 
 ### Added

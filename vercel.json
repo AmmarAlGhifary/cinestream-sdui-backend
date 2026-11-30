@@ -22,6 +22,10 @@
       "destination": "/api/search"
     },
     {
+      "source": "/account_screen",
+      "destination": "/api/account_screen"
+    },
+    {
       "source": "/(.*)",
       "destination": "/api/not_found"
     }

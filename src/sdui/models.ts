@@ -7,7 +7,7 @@
 
 export interface NavigationAction {
     type: "navigation_action";
-    destination: "search_screen" | "movie_detail_screen" | "movie_list_screen";
+    destination: "search_screen" | "movie_detail_screen" | "movie_list_screen" | "back";
     params?: Record<string, string>;
 }
 
@@ -51,7 +51,7 @@ export interface TextButton {
 
 export interface IconButton {
     type: "icon_button";
-    icon_name: "search" | "favorite" | "favorite_border" | "share";
+    icon_name: "search" | "favorite" | "favorite_border" | "share" | "arrow_back";
     action: Action;
 }
 
@@ -67,6 +67,8 @@ export interface ToolbarTitle {
 export interface AppBar {
     type: "app_bar";
     title: ToolbarTitle;
+    /** Only the account screen sends this. */
+    navigation_icon?: IconButton;
     actions: IconButton[];
 }
 
@@ -108,11 +110,29 @@ export interface MovieCard {
     action: NavigationAction;
 }
 
-export interface MovieCarousel {
+/**
+ * The account screen's card: the poster may be `null` and a TV show has no
+ * action. Other screens send `MovieCard`, whose fields are always present.
+ */
+export interface FavoriteCard {
+    type: "movie_card";
+    movie_id: string;
+    poster_url: string | null;
+    title: Text;
+    action?: NavigationAction;
+}
+
+export interface MovieCarousel<Card extends FavoriteCard = MovieCard> {
     type: "movie_carousel";
     carousel_id: string;
     item_type: "movie_card";
-    items: MovieCard[];
+    items: Card[];
+}
+
+export interface ProfileHeader {
+    type: "profile_header";
+    avatar_url: string | null;
+    username: string;
 }
 
 export interface MovieListItem {
@@ -130,7 +150,15 @@ export interface VerticalList {
     items: MovieListItem[];
 }
 
-export type ColumnChild = FeaturedHero | FeaturedHeroDetail | SectionHeader | SectionHeaderDetail | Text | MovieCarousel;
+export type ColumnChild =
+    | FeaturedHero
+    | FeaturedHeroDetail
+    | SectionHeader
+    | SectionHeaderDetail
+    | Text
+    | MovieCarousel
+    | MovieCarousel<FavoriteCard>
+    | ProfileHeader;
 
 export interface Column {
     type: "column";
@@ -141,7 +169,7 @@ export interface Column {
 
 export interface Screen {
     type: "screen";
-    screen_id: "home" | "movie_detail_screen" | "movie_list_screen" | "search_screen";
+    screen_id: "home" | "movie_detail_screen" | "movie_list_screen" | "search_screen" | "account_screen";
     toolbar?: AppBar;
     body: Column | VerticalList;
 }
