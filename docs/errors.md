@@ -2,6 +2,8 @@
 
 How the CineStream backend reports errors, and how a client should handle them. The Android client pins its error-dialog mapping to this document.
 
+The root path `/` is a static HTML status page, not an API endpoint, so this contract does not cover it. The health check is `/api/index`.
+
 ## Error envelope
 
 Every non-2xx response from our code carries this body:

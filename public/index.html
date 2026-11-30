@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CineStream SDUI Backend</title>
+<meta name="description" content="Service status and endpoints of the backend for the CineStream Android app.">
+<link rel="stylesheet" href="/index.css">
+<script src="/index.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>CineStream SDUI Backend</h1>
+  <p>The backend-for-frontend that turns TMDB movie data into server-driven UI screens for the CineStream Android app.</p>
+</header>
+
+<main>
+  <section aria-labelledby="status-heading">
+    <h2 id="status-heading">Status</h2>
+    <div id="status" role="status" aria-live="polite">
+      <p id="status-message">Status unavailable.</p>
+      <dl id="status-details" hidden>
+        <div><dt>Service</dt><dd id="status-service"></dd></div>
+        <div><dt>Version</dt><dd id="status-version"></dd></div>
+        <div><dt>Maintenance</dt><dd id="status-maintenance"></dd></div>
+      </dl>
+    </div>
+    <p><a href="/api/index">Health check JSON <code>/api/index</code></a></p>
+  </section>
+
+  <section aria-labelledby="screens-heading">
+    <h2 id="screens-heading">Screens</h2>
+    <p>Each returns one screen as JSON.</p>
+    <ul class="endpoints">
+      <li><span class="method">GET</span> <code>/api/home</code> <span class="note">Featured movie, trending and upcoming</span></li>
+      <li><span class="method">GET</span> <code>/api/movie_detail_screen?movie_id=&hellip;</code> <span class="note">One movie and similar titles</span></li>
+      <li><span class="method">GET</span> <code>/api/movie_list_screen?list_type=&hellip;</code> <span class="note"><code>trending</code>, <code>upcoming</code>, or <code>similar</code> with <code>movie_id</code></span></li>
+      <li><span class="method">GET</span> <code>/api/search?query=&hellip;</code> <span class="note">Movie search results</span></li>
+      <li><span class="method">GET</span> <code>/api/account_screen</code> <span class="note">Profile and favorites; sign-in required</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="account-heading">
+    <h2 id="account-heading">Sign-in and favorites</h2>
+    <ul class="endpoints">
+      <li><span class="method">POST</span> <code>/api/auth/request_token</code> <span class="note">Start a TMDB sign-in</span></li>
+      <li><span class="method">POST</span> <code>/api/auth/session</code> <span class="note">Finish it and get a session</span></li>
+      <li><span class="method">DELETE</span> <code>/api/auth/session</code> <span class="note">Sign out</span></li>
+      <li><span class="method">POST</span> <code>/api/favorite</code> <span class="note">Add or remove a favorite movie</span></li>
+    </ul>
+    <p>Unknown paths return a JSON 404.</p>
+  </section>
+
+  <nav aria-labelledby="source-heading">
+    <h2 id="source-heading">Source and documentation</h2>
+    <ul>
+      <li><a href="https://github.com/AmmarAlGhifary/cinestream-sdui-backend">Backend repository</a></li>
+      <li><a href="https://github.com/AmmarAlGhifary/cinestream-sdui-backend/blob/main/docs/errors.md">Error codes (<code>docs/errors.md</code>)</a></li>
+      <li><a href="https://github.com/AmmarAlGhifary/cinestream-sdui">Android client repository</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer>
+  <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+</footer>
+</body>
+</html>
