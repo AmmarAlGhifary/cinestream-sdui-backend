@@ -56,7 +56,8 @@ export function withErrorHandling(
         } catch (error) {
             const failure = toAppError(error);
             logFailure(route, failure);
-            sendError(res, req, failure.code, { retryAfter: failure.retryAfter, allow: methods });
+            const { code, retryAfter, headers } = failure;
+            sendError(res, req, code, { retryAfter, headers, allow: methods });
         }
     };
 }

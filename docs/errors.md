@@ -55,7 +55,7 @@ A `-` in the `Retry-After` column means the header is not listed for that code.
 | `SERVICE_MISCONFIGURED` | 503    | false     | -                     | Service unavailable   | CineStream is temporarily unavailable. We're working on it.         | `TMDB_API_KEY` is unset, or TMDB rejects our key (401 or 403); `AUTH_SIGNING_SECRET` is unset when signing in                         |
 | `MAINTENANCE`           | 503    | true      | 300                   | Under maintenance     | CineStream is being updated. Please check back soon.                | `MAINTENANCE_MODE=true` (the index health check stays 200 and reports maintenance)                                                    |
 | `INTERNAL_ERROR`        | 500    | true      | -                     | Something went wrong  | An unexpected error occurred. Please try again.                     | Any other unexpected error                                                                                                            |
-| `SIGN_IN_REQUIRED`      | 401    | false     | -                     | Sign in required      | Sign in with your TMDB account to save favorites.                   | No bearer session on `POST /api/favorite` or `DELETE /api/auth/session`                                                               |
+| `SIGN_IN_REQUIRED`      | 401    | false     | -                     | Sign in required      | Sign in with your TMDB account to save favorites.                   | No bearer session on the account screen, `POST /api/favorite` or `DELETE /api/auth/session`                                           |
 | `SESSION_EXPIRED`       | 401    | false     | -                     | Session expired       | Please sign in again to keep using favorites.                       | The session is malformed, or TMDB rejects it                                                                                          |
 | `SIGN_IN_FAILED`        | 401    | false     | -                     | Sign-in didn't finish | We couldn't complete sign-in. Please try again.                     | `sign_in_secret` doesn't match the request token, or TMDB rejects the token or the account                                            |
 
@@ -130,6 +130,24 @@ If the account lookup that completes a sign-in fails for any reason, the backend
 A rejected or malformed session never fails `GET /api/movie_detail_screen`. The screen is rendered signed out and the response carries `X-Session-Invalid: true`. Other failures of the favorite lookup return their usual error.
 
 Every response to a detail request that sends a session has `Cache-Control: private, no-store` (error responses have `no-store`).
+
+### The account screen
+
+`GET /api/account_screen` needs a session and has no signed-out form. On success it has `Cache-Control: private, no-store`.
+
+| Code                    | When                                                                                  |
+| :---------------------- | :------------------------------------------------------------------------------------ |
+| `SIGN_IN_REQUIRED`      | No bearer session                                                                     |
+| `SESSION_EXPIRED`       | Malformed or rejected session; the response has `X-Session-Invalid: true`             |
+| `METHOD_NOT_ALLOWED`    | A method other than `GET` or `HEAD`                                                   |
+| `MAINTENANCE`           | Maintenance mode is on                                                                |
+| `RATE_LIMITED`          | TMDB returns 429                                                                      |
+| `UPSTREAM_TIMEOUT`      | TMDB takes too long                                                                   |
+| `UPSTREAM_ERROR`        | Another TMDB failure, or a malformed TMDB response                                    |
+| `SERVICE_MISCONFIGURED` | `TMDB_API_KEY` is unset, or TMDB rejects our key                                      |
+| `INTERNAL_ERROR`        | Any other unexpected error                                                            |
+
+No other endpoint adds `X-Session-Invalid` to an error.
 
 ## Not errors
 

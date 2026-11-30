@@ -9,6 +9,7 @@ import type {
     Button,
     Column,
     ColumnChild,
+    FavoriteCard,
     FeaturedHero,
     FeaturedHeroDetail,
     IconButton,
@@ -16,6 +17,7 @@ import type {
     MovieCarousel,
     MovieListItem,
     NavigationAction,
+    ProfileHeader,
     Screen,
     SectionHeader,
     SectionHeaderDetail,
@@ -43,6 +45,17 @@ export function appBar(title: string, actions: IconButton[] = []): AppBar {
             alignment: "start",
             style: "headline",
         },
+        actions,
+    };
+}
+
+/** An app bar with a back button and no actions. */
+export function backAppBar(title: string): AppBar {
+    const { type, title: toolbarTitle, actions } = appBar(title);
+    return {
+        type,
+        title: toolbarTitle,
+        navigation_icon: iconButton("arrow_back", navigate("back")),
         actions,
     };
 }
@@ -112,7 +125,29 @@ export function movieCard(movieId: string, posterUrl: string, title: string): Mo
     };
 }
 
-export function movieCarousel(carouselId: string, items: MovieCard[]): MovieCarousel {
+export function favoriteCard(
+    movieId: string,
+    posterUrl: string | null,
+    title: string,
+    action?: NavigationAction,
+): FavoriteCard {
+    return {
+        type: "movie_card",
+        movie_id: movieId,
+        poster_url: posterUrl,
+        title: text(title),
+        ...(action && { action }),
+    };
+}
+
+export function profileHeader(avatarUrl: string | null, username: string): ProfileHeader {
+    return { type: "profile_header", avatar_url: avatarUrl, username };
+}
+
+export function movieCarousel<Card extends FavoriteCard = MovieCard>(
+    carouselId: string,
+    items: Card[],
+): MovieCarousel<Card> {
     return { type: "movie_carousel", carousel_id: carouselId, item_type: "movie_card", items };
 }
 
