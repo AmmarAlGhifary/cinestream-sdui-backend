@@ -70,6 +70,7 @@ Neither needs the network or an API key. CI runs both on pull requests.
 - `src/data/tmdb`: TMDB client, repositories and response types
 - `src/screens`: pure functions that turn data into screens
 - `src/sdui`: SDUI component types and builders (the JSON contract)
+- `src/playback`: playback contract types, stream registry, validation, policy and test modes
 - `src/http`: request checks, logging and error responses
 - `src/errors`: error codes and messages
 - `src/config`: TMDB settings and environment variables

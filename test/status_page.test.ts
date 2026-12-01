@@ -62,7 +62,7 @@ describe('public/index.html', () => {
     });
 
     it('lists every endpoint', () => {
-        const listed = [...html.matchAll(/<span class="method">(\w+)<\/span> <code>(\/api\/[a-z_/]+)/g)].map(
+        const listed = [...html.matchAll(/<span class="method">(\w+)<\/span> <code>(\/api(?:\/[a-z0-9_]+)+)/g)].map(
             ([, method, path]) => `${method} ${path}`,
         );
 
@@ -72,6 +72,7 @@ describe('public/index.html', () => {
             'GET /api/movie_list_screen',
             'GET /api/search',
             'GET /api/account_screen',
+            'GET /api/v1/playback',
             'POST /api/auth/request_token',
             'POST /api/auth/session',
             'DELETE /api/auth/session',
