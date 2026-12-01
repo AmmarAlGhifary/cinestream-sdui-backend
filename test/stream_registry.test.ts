@@ -22,6 +22,21 @@ describe('resolveStream', () => {
         });
     });
 
+    // 9999999999 is the largest id a `mediaId` can name.
+    it.each([1000, 1001, 1002, 1003, 2147483647, 2147483648, 9999999996, 9999999999])(
+        'treats large id %i like its remainder',
+        (id) => {
+            expect(resolveStream(id)).toEqual(resolveStream(id % 4));
+        },
+    );
+
+    it.each([0, 1, 2, 3])('gives remainder %i the same stream every time, with a different fallback', (id) => {
+        const { stream } = resolveStream(id);
+
+        expect(resolveStream(id)).toEqual(resolveStream(id));
+        expect(stream.fallbackManifestUrl).not.toBe(stream.manifestUrl);
+    });
+
     it('returns new objects each time', () => {
         resolveStream(1).markers.creditsStartMs = 0;
 

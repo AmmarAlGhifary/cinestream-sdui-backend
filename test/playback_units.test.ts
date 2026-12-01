@@ -114,6 +114,46 @@ describe('clampPolicy', () => {
         expect(buffers(clampPolicy(withBuffers(input)))).toEqual(expected);
     });
 
+    it.each<[string, number[], number[]]>([
+        ['all zeros', [0, 0, 0, 0], [500, 500, 500, 500]],
+        ['all negative', [-1, -50000, -1500, -5000], [500, 500, 500, 500]],
+        ['one NaN among valid values', [15000, NaN, 1500, 5000], [15000, 15000, 1500, 5000]],
+        ['an infinite maximum', [15000, Infinity, 1500, 5000], [15000, 15000, 1500, 5000]],
+        ['an infinite start buffer', [15000, 50000, Infinity, 5000], [15000, 50000, 500, 5000]],
+        ['a minimum above the maximum', [60000, 50000, 1500, 5000], [60000, 60000, 1500, 5000]],
+    ])('handles %s', (_label, input, expected) => {
+        expect(buffers(clampPolicy(withBuffers(input)))).toEqual(expected);
+    });
+
+    it('orders every combination of awkward values', () => {
+        const values = [-Infinity, -100, 0, 499, 500, 501, 5000, 50000, NaN, Infinity];
+        const combinations = values.flatMap((a) =>
+            values.flatMap((b) => values.flatMap((c) => values.map((d) => [a, b, c, d]))),
+        );
+
+        const broken = combinations.filter((input) => {
+            const [min, max, start, rebuffer] = buffers(clampPolicy(withBuffers(input)));
+            const ordered = 500 <= start && start <= rebuffer && rebuffer <= min && min <= max;
+            return !(ordered && Number.isFinite(max));
+        });
+
+        expect(broken).toEqual([]);
+    });
+
+    it.each(['wifi', 'cellular'] as const)('leaves the %s preset unchanged', (network) => {
+        const preset = buildPlaybackPolicy(network, 'id', null);
+
+        expect(clampPolicy(preset)).toStrictEqual(preset);
+    });
+
+    it('changes nothing but the buffers', () => {
+        const input = withBuffers([-1, -1, -1, -1]);
+        const { minBufferMs, maxBufferMs, bufferForPlaybackMs, bufferForPlaybackAfterRebufferMs, ...rest } =
+            clampPolicy(input);
+
+        expect(input).toMatchObject(rest);
+    });
+
     it('does not change its input', () => {
         const input = Object.freeze(withBuffers([-1, -1, -1, -1]));
 
@@ -137,6 +177,15 @@ describe('resolveTestMode', () => {
         expect(resolveTestMode(request('bad_policy', '1'))).toBeNull();
         expect(resolveTestMode(request('bad_policy', 'true'))).toBe('bad_policy');
     });
+
+    it.each(['', 'True', 'true ', 'false', 'true, true', ['true']])(
+        'ignores the debug header value %j in production',
+        (value) => {
+            vi.stubEnv('NODE_ENV', 'production');
+
+            expect(resolveTestMode(request('bad_policy', value as string))).toBeNull();
+        },
+    );
 
     it.each([undefined, '', 'BAD_POLICY', 'other', ['bad_policy']])('ignores %j', (mode) => {
         vi.stubEnv('NODE_ENV', 'development');

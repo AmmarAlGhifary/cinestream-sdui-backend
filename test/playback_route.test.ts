@@ -163,6 +163,160 @@ describe('GET /api/v1/playback', () => {
     });
 });
 
+describe('GET /api/v1/playback validation', () => {
+    beforeEach(() => {
+        fakeTmdb.reset();
+        fakeTmdb.respond({ '/movie/550': movie(550) });
+    });
+
+    it.each<[string, string | string[] | undefined]>([
+        ['empty', ''],
+        ['absent', undefined],
+        ['text', 'abc'],
+        ['zero', '0'],
+        ['a leading zero', '0550'],
+        ['the prefix alone', 'tmdb_'],
+        ['text after the prefix', 'tmdb_abc'],
+        ['an upper-case prefix', 'TMDB_550'],
+        ['another prefix', 'imdb_550'],
+        ['a trailing space', '550 '],
+        ['an injection attempt', '550;DROP'],
+        ['a path traversal', '../550'],
+        ['eleven digits', '12345678901'],
+        ['eleven digits after the prefix', 'tmdb_12345678901'],
+        ['a repeated parameter', ['550', '550']],
+        ['an array of one', ['550']],
+    ])('answers %s with the INVALID_MEDIA_ID envelope', async (_label, mediaId) => {
+        const query = mediaId === undefined ? {} : { mediaId: mediaId as string };
+
+        const { status, body, headers } = await get(query, { headers: { 'x-vercel-id': 'iad1::abc' } });
+
+        expect(status).toBe(400);
+        expect(body).toStrictEqual({
+            error: { ...errorBody('INVALID_MEDIA_ID').error, request_id: 'iad1::abc' },
+        });
+        expect(headers).toStrictEqual({
+            vary: 'X-CineStream-Debug',
+            'content-type': 'application/json; charset=utf-8',
+            'cache-control': 'no-store',
+        });
+        expect(fakeTmdb.requestedPaths()).toEqual([]);
+    });
+
+    it.each<[string, string | string[]]>([
+        ['unknown', 'ethernet'],
+        ['empty', ''],
+        ['repeated', ['cellular', 'id']],
+    ])('falls back silently when network and lang are %s', async (_label, value) => {
+        const { status, body } = await get({ mediaId: '550', network: value as string, lang: value as string });
+
+        expect(status).toBe(200);
+        expect(body.playbackPolicy).toMatchObject({
+            minBufferMs: 15000,
+            preferredAudioLang: 'en',
+            preferredSubtitleLang: null,
+        });
+    });
+
+    it('answers HEAD like GET', async () => {
+        const { status, headers } = await get({ mediaId: '550' }, { method: 'HEAD' });
+
+        expect(status).toBe(200);
+        expect(headers['cache-control']).toBe(CACHED);
+    });
+
+    it.each(['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])('rejects %s, naming the allowed methods', async (method) => {
+        const { status, headers } = await get({ mediaId: '550' }, { method });
+
+        expect(status).toBe(405);
+        expect(headers.allow).toBe('GET, HEAD');
+        expect(fakeTmdb.requestedPaths()).toEqual([]);
+    });
+});
+
+describe('GET /api/v1/playback test mode gate', () => {
+    const DEBUG = { headers: { 'x-cinestream-debug': 'true' } };
+
+    beforeEach(() => {
+        fakeTmdb.reset();
+        fakeTmdb.respond({ '/movie/550': movie(550) });
+    });
+
+    /** Whether each test mode changed the response, and how it may be cached. */
+    async function outcome(testMode: string, options: Parameters<typeof get>[1] = {}) {
+        const { body, headers } = await get({ mediaId: '550', testMode }, options);
+        return {
+            broken: body.stream.manifestUrl === BROKEN,
+            buffers: [body.playbackPolicy.minBufferMs, body.playbackPolicy.maxBufferMs],
+            cache: headers['cache-control'],
+        };
+    }
+
+    const NORMAL = { broken: false, buffers: [15000, 50000], cache: CACHED };
+    const BROKEN_PRIMARY = { broken: true, buffers: [15000, 50000], cache: 'no-store' };
+    const BAD_POLICY = { broken: false, buffers: [-100, 50], cache: 'no-store' };
+
+    const MODES = [
+        ['broken_primary', BROKEN_PRIMARY],
+        ['bad_policy', BAD_POLICY],
+    ] as const;
+
+    it.each(MODES)('applies %s in production with the debug header', async (mode, expected) => {
+        vi.stubEnv('NODE_ENV', 'production');
+
+        expect(await outcome(mode, DEBUG)).toEqual(expected);
+    });
+
+    it.each(MODES)('applies %s in development without the header', async (mode, expected) => {
+        vi.stubEnv('NODE_ENV', 'development');
+
+        expect(await outcome(mode)).toEqual(expected);
+    });
+
+    it.each(MODES)('ignores %s in production without the exact header', async (mode) => {
+        vi.stubEnv('NODE_ENV', 'production');
+
+        for (const value of [undefined, 'TRUE', '1', 'false', '']) {
+            const headers: Record<string, string> = value === undefined ? {} : { 'x-cinestream-debug': value };
+            expect(await outcome(mode, { headers })).toEqual(NORMAL);
+        }
+    });
+
+    it.each(['', 'BAD_POLICY', 'broken-primary', 'anything'])('ignores the unknown testMode "%s"', async (mode) => {
+        vi.stubEnv('NODE_ENV', 'production');
+
+        expect(await outcome(mode, DEBUG)).toEqual(NORMAL);
+    });
+
+    it('caches a normal response that carries the header but no testMode', async () => {
+        vi.stubEnv('NODE_ENV', 'production');
+
+        const { headers } = await get({ mediaId: '550' }, DEBUG);
+
+        expect(headers['cache-control']).toBe(CACHED);
+    });
+});
+
+describe('GET /api/v1/playback logs', () => {
+    it('keeps credentials out, even when TMDB fails', async () => {
+        const lines: string[] = [];
+        for (const level of ['log', 'warn', 'error', 'debug'] as const) {
+            vi.spyOn(console, level).mockImplementation((...args) => void lines.push(args.join(' ')));
+        }
+        fakeTmdb.reset();
+        fakeTmdb.fail(new Error('connect failed for /movie/550?api_key=test-key'));
+
+        await get(
+            { mediaId: '550', session_id: 'secret-session', api_key: 'secret-query-key' },
+            { headers: { authorization: 'Bearer secret-bearer' } },
+        );
+
+        const output = lines.join('\n');
+        expect(output).toContain('Playback metadata unavailable');
+        expect(output).not.toMatch(/test-key|secret-session|secret-query-key|secret-bearer/);
+    });
+});
+
 describe('vercel.json', () => {
     it('rewrites the playback path before the catch-all', () => {
         const sources = vercelConfig.rewrites.map(({ source }) => source);
