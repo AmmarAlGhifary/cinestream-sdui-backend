@@ -4,16 +4,26 @@ import { logger } from '../../logging/logger';
 
 export type TmdbMethod = 'GET' | 'POST' | 'DELETE';
 
+export interface TmdbRequestOptions {
+    /** How long to wait for this request, instead of `TMDB_TIMEOUT_MS`. */
+    timeoutMs?: number;
+}
+
 /**
  * Call a TMDB URL, optionally with a JSON body, and log the method, endpoint,
  * status, duration and result count. Failures are logged with the upstream
  * status and body, then re-thrown. Request bodies are never logged, and the
  * logger redacts credentials from everything else.
  */
-export async function tmdbRequest<T>(method: TmdbMethod, url: string, body?: object) {
+export async function tmdbRequest<T>(
+    method: TmdbMethod,
+    url: string,
+    body?: object,
+    { timeoutMs = TMDB_TIMEOUT_MS }: TmdbRequestOptions = {},
+) {
     const start = Date.now();
     try {
-        const response = await axios.request<T>({ method, url, data: body, timeout: TMDB_TIMEOUT_MS });
+        const response = await axios.request<T>({ method, url, data: body, timeout: timeoutMs });
         const results = (response.data as { results?: unknown } | undefined)?.results;
         logger.info('TMDB request OK', {
             method,
@@ -37,6 +47,6 @@ export async function tmdbRequest<T>(method: TmdbMethod, url: string, body?: obj
     }
 }
 
-export function tmdbGet<T>(url: string) {
-    return tmdbRequest<T>('GET', url);
+export function tmdbGet<T>(url: string, options?: TmdbRequestOptions) {
+    return tmdbRequest<T>('GET', url, undefined, options);
 }
