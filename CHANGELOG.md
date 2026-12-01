@@ -9,6 +9,11 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+### Added
+
+- The status page shows the CineStream logo and has favicons and an Apple touch icon. Its
+  Content-Security-Policy now allows images from the site itself.
+
 ## [1.4.0] - 2026-11-30
 
 ### Added
