@@ -9,9 +9,8 @@ import index from '../api/index';
 import list from '../api/movie_list_screen';
 import notFound from '../api/not_found';
 import search from '../api/search';
+import playback from '../api/v1/playback';
 import { ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
-import { withErrorHandling } from '../src/http/withErrorHandling';
-import { parseMediaId } from '../src/playback/validators';
 import { errorBody } from './helpers/errors';
 import { SIGN_IN_BODY, SIGNING_KEY } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
@@ -52,9 +51,6 @@ interface Scenario {
     arrange?: () => void;
 }
 
-/** Stands in for the playback route, which is the only one that parses a media id. */
-const mediaIdOnly = withErrorHandling({ route: 'media_id' }, (req) => parseMediaId(req.query.mediaId));
-
 /** One way to reach each code. */
 const SCENARIOS: Record<ErrorCode, Scenario> = {
     MISSING_PARAMETER: { handler: detail },
@@ -89,7 +85,7 @@ const SCENARIOS: Record<ErrorCode, Scenario> = {
             fakeTmdb.respond({ '/authentication/session/new': tmdbError(401, 17) });
         },
     },
-    INVALID_MEDIA_ID: { handler: mediaIdOnly, query: { mediaId: 'tmdb_abc' } },
+    INVALID_MEDIA_ID: { handler: playback, query: { mediaId: 'tmdb_abc' } },
 };
 
 /** Codes that are decided before TMDB is contacted. */
@@ -164,6 +160,8 @@ describe('error matrix', () => {
                 'cache-control': 'no-store',
                 ...(retryAfter !== undefined && { 'retry-after': String(retryAfter) }),
                 ...(code === 'METHOD_NOT_ALLOWED' && { allow: 'GET, HEAD' }),
+                // The playback route sends this on every response.
+                ...(code === 'INVALID_MEDIA_ID' && { vary: 'X-CineStream-Debug' }),
             });
             if (NO_TMDB_CALL.includes(code)) {
                 expect(fakeTmdb.requestedPaths()).toEqual([]);
