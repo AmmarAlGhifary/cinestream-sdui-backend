@@ -1,7 +1,8 @@
 import type { AxiosError } from 'axios';
 import { AppError } from '../errors/appError';
 
-const TIMEOUT_CODES = ["ECONNABORTED", "ETIMEDOUT"];
+/** `ERR_CANCELED` only happens when a request passes its own time limit. */
+const TIMEOUT_CODES = ["ECONNABORTED", "ETIMEDOUT", "ERR_CANCELED"];
 
 function isAxiosFailure(error: unknown): error is AxiosError {
     return (error as Partial<AxiosError> | null | undefined)?.isAxiosError === true;

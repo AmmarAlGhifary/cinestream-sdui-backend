@@ -5,7 +5,10 @@ import { logger } from '../../logging/logger';
 export type TmdbMethod = 'GET' | 'POST' | 'DELETE';
 
 export interface TmdbRequestOptions {
-    /** How long to wait for this request, instead of `TMDB_TIMEOUT_MS`. */
+    /**
+     * A hard limit for this request, response body included, instead of the
+     * usual `TMDB_TIMEOUT_MS` wait.
+     */
     timeoutMs?: number;
 }
 
@@ -19,11 +22,18 @@ export async function tmdbRequest<T>(
     method: TmdbMethod,
     url: string,
     body?: object,
-    { timeoutMs = TMDB_TIMEOUT_MS }: TmdbRequestOptions = {},
+    { timeoutMs }: TmdbRequestOptions = {},
 ) {
     const start = Date.now();
     try {
-        const response = await axios.request<T>({ method, url, data: body, timeout: timeoutMs });
+        const response = await axios.request<T>({
+            method,
+            url,
+            data: body,
+            timeout: timeoutMs ?? TMDB_TIMEOUT_MS,
+            // `timeout` alone lets a response that keeps trickling in run past it.
+            ...(timeoutMs !== undefined && { signal: AbortSignal.timeout(timeoutMs) }),
+        });
         const results = (response.data as { results?: unknown } | undefined)?.results;
         logger.info('TMDB request OK', {
             method,
