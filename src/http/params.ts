@@ -3,6 +3,11 @@ import { AppError } from '../errors/appError';
 /** TMDB movie ids are positive integers. */
 const MOVIE_ID = /^[1-9][0-9]{0,9}$/;
 
+/** Whether `value` is written as a TMDB movie id. */
+export function isMovieId(value: string): boolean {
+    return MOVIE_ID.test(value);
+}
+
 const MAX_QUERY_LENGTH = 200;
 
 /** TMDB request tokens are 40 characters; this leaves room without being open-ended. */
@@ -17,7 +22,7 @@ export function parseMovieId(value: string | string[] | undefined): string {
     if (!value) {
         throw new AppError("MISSING_PARAMETER", { detail: "Missing movie_id parameter" });
     }
-    if (typeof value !== "string" || !MOVIE_ID.test(value)) {
+    if (typeof value !== "string" || !isMovieId(value)) {
         throw new AppError("INVALID_PARAMETER", { detail: "Invalid movie_id parameter" });
     }
     return value;

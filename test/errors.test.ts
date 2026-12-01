@@ -10,6 +10,8 @@ import list from '../api/movie_list_screen';
 import notFound from '../api/not_found';
 import search from '../api/search';
 import { ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
+import { withErrorHandling } from '../src/http/withErrorHandling';
+import { parseMediaId } from '../src/playback/validators';
 import { errorBody } from './helpers/errors';
 import { SIGN_IN_BODY, SIGNING_KEY } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
@@ -38,6 +40,7 @@ const TABLE: [ErrorCode, number, boolean, number | undefined, string, string][] 
     ['SIGN_IN_REQUIRED', 401, false, undefined, 'Sign in required', 'Sign in with your TMDB account to save favorites.'],
     ['SESSION_EXPIRED', 401, false, undefined, 'Session expired', 'Please sign in again to keep using favorites.'],
     ['SIGN_IN_FAILED', 401, false, undefined, "Sign-in didn't finish", "We couldn't complete sign-in. Please try again."],
+    ['INVALID_MEDIA_ID', 400, false, undefined, 'Video unavailable', "We couldn't start this video. Please go back and try again."],
 ];
 
 interface Scenario {
@@ -48,6 +51,9 @@ interface Scenario {
     body?: unknown;
     arrange?: () => void;
 }
+
+/** Stands in for the playback route, which is the only one that parses a media id. */
+const mediaIdOnly = withErrorHandling({ route: 'media_id' }, (req) => parseMediaId(req.query.mediaId));
 
 /** One way to reach each code. */
 const SCENARIOS: Record<ErrorCode, Scenario> = {
@@ -83,6 +89,7 @@ const SCENARIOS: Record<ErrorCode, Scenario> = {
             fakeTmdb.respond({ '/authentication/session/new': tmdbError(401, 17) });
         },
     },
+    INVALID_MEDIA_ID: { handler: mediaIdOnly, query: { mediaId: 'tmdb_abc' } },
 };
 
 /** Codes that are decided before TMDB is contacted. */
@@ -94,6 +101,7 @@ const NO_TMDB_CALL: ErrorCode[] = [
     'SERVICE_MISCONFIGURED',
     'MAINTENANCE',
     'SIGN_IN_REQUIRED',
+    'INVALID_MEDIA_ID',
 ];
 
 function run({ handler, query = {}, method, headers, body }: Scenario, extra: Record<string, string> = {}) {

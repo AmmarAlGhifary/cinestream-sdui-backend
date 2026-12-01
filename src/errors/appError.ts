@@ -18,7 +18,8 @@ export type ErrorCode =
     | "INTERNAL_ERROR"
     | "SIGN_IN_REQUIRED"
     | "SESSION_EXPIRED"
-    | "SIGN_IN_FAILED";
+    | "SIGN_IN_FAILED"
+    | "INVALID_MEDIA_ID";
 
 export interface ErrorSpec {
     readonly status: number;
@@ -126,6 +127,12 @@ export const ERROR_CATALOG: Readonly<Record<ErrorCode, ErrorSpec>> = Object.free
         retryable: false,
         title: "Sign-in didn't finish",
         message: "We couldn't complete sign-in. Please try again.",
+    }),
+    INVALID_MEDIA_ID: entry({
+        status: 400,
+        retryable: false,
+        title: "Video unavailable",
+        message: "We couldn't start this video. Please go back and try again.",
     }),
 });
 
