@@ -29,6 +29,21 @@ body {
   font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+.logo {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* The logo is black, so it sits on a light plate against the dark background. */
+@media (prefers-color-scheme: dark) {
+  .logo {
+    box-sizing: content-box;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background: #ffffff;
+  }
+}
+
 h1 {
   margin: 0 0 0.5rem;
   font-size: 1.75rem;
