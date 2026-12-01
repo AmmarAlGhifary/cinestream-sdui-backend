@@ -8,14 +8,15 @@ const playback = withErrorHandling({ route: '/api/v1/playback' }, async (req, re
     const media = parseMediaId(req.query.mediaId);
     const testMode = resolveTestMode(req);
 
-    const session = await getPlaybackSession({
+    const { session, degraded } = await getPlaybackSession({
         ...media,
         network: parseNetwork(req.query.network),
         lang: parseLang(req.query.lang),
         testMode,
     });
 
-    res.setHeader("Cache-Control", playbackCacheControl(testMode));
+    // A fallback answer is not cached, so a brief TMDB failure doesn't outlast itself.
+    res.setHeader("Cache-Control", degraded ? "no-store" : playbackCacheControl(testMode));
     res.status(200).json(session);
 });
 

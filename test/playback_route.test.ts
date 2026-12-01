@@ -72,12 +72,13 @@ describe('GET /api/v1/playback', () => {
         });
     });
 
-    it('returns a null poster when the movie has none', async () => {
+    it('returns a null poster when the movie has none, still cached', async () => {
         fakeTmdb.respond({ '/movie/550': movie(550, { poster_path: null }) });
 
-        const { body } = await get({ mediaId: '550' });
+        const { body, headers } = await get({ mediaId: '550' });
 
         expect(body.posterUrl).toBeNull();
+        expect(headers['cache-control']).toBe(CACHED);
     });
 
     it.each<[string, () => void]>([
@@ -87,12 +88,24 @@ describe('GET /api/v1/playback', () => {
         ['times out', () => fakeTmdb.failCode('ECONNABORTED')],
         ['sends no title', () => fakeTmdb.respond({ '/movie/550': movie(550, { title: '' }) })],
         ['has no API key to use', () => vi.stubEnv('TMDB_API_KEY', '')],
-    ])('still plays when TMDB %s', async (_label, arrange) => {
+    ])('still plays, uncached, when TMDB %s', async (_label, arrange) => {
         arrange();
 
-        const { status, body } = await get({ mediaId: '550' });
+        const { status, body, headers } = await get({ mediaId: '550' });
 
         expect(status).toBe(200);
+        expect(headers).toStrictEqual({ vary: 'X-CineStream-Debug', 'cache-control': 'no-store' });
+        // How the fallback was decided stays out of the body.
+        expect(Object.keys(body)).toEqual([
+            'schemaVersion',
+            'mediaId',
+            'title',
+            'posterUrl',
+            'stream',
+            'playbackPolicy',
+            'markers',
+            'telemetry',
+        ]);
         expect(body.title).toBe('CineStream Feature');
         expect(body.posterUrl).toBeNull();
         expect(body.stream.manifestUrl).toBe(TEARS_OF_STEEL);
