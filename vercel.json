@@ -46,6 +46,10 @@
       "destination": "/api/account_screen"
     },
     {
+      "source": "/api/v1/playback/:mediaId",
+      "destination": "/api/v1/playback?mediaId=:mediaId"
+    },
+    {
       "source": "/(.*)",
       "destination": "/api/not_found"
     }

@@ -17,6 +17,7 @@ import type {
     MovieCarousel,
     MovieListItem,
     NavigationAction,
+    PlayVideoAction,
     ProfileHeader,
     Screen,
     SectionHeader,
@@ -81,6 +82,11 @@ export function apiPost(endpoint: string, body: ApiAction["body"]): ApiAction {
 
 export function share(content: string): ShareAction {
     return { type: "share_action", content };
+}
+
+/** Not for use on a screen until the app release that handles it. */
+export function playVideo(mediaId: string, title: string): PlayVideoAction {
+    return { type: "play_video_action", media_id: mediaId, title };
 }
 
 export function button(label: string, action: Action): Button {

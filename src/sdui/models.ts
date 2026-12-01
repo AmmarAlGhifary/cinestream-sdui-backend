@@ -27,7 +27,17 @@ export interface ShareAction {
     content: string;
 }
 
-export type Action = NavigationAction | ApiAction | ShareAction;
+/**
+ * Open the player. Released apps cannot handle this yet, so no screen may send
+ * it.
+ */
+export interface PlayVideoAction {
+    type: "play_video_action";
+    media_id: string;
+    title: string;
+}
+
+export type Action = NavigationAction | ApiAction | ShareAction | PlayVideoAction;
 
 // Basic components
 

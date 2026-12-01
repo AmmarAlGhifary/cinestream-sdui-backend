@@ -60,6 +60,7 @@ A `-` in the `Retry-After` column means the header is not listed for that code.
 | `SIGN_IN_REQUIRED`      | 401    | false     | -                     | Sign in required      | Sign in with your TMDB account to save favorites.                   | No bearer session on the account screen, `POST /api/favorite` or `DELETE /api/auth/session`                                           |
 | `SESSION_EXPIRED`       | 401    | false     | -                     | Session expired       | Please sign in again to keep using favorites.                       | The session is malformed, or TMDB rejects it                                                                                          |
 | `SIGN_IN_FAILED`        | 401    | false     | -                     | Sign-in didn't finish | We couldn't complete sign-in. Please try again.                     | `sign_in_secret` doesn't match the request token, or TMDB rejects the token or the account                                            |
+| `INVALID_MEDIA_ID`      | 400    | false     | -                     | Video unavailable     | We couldn't start this video. Please go back and try again.         | The playback `mediaId` doesn't match [its rule](#playback)                                                                            |
 
 ## Methods
 
@@ -84,6 +85,18 @@ In a JSON body, `movie_id` follows the same rule and must be a string, and `favo
 - An absent, `null` or empty `movie_id`, `request_token` or `sign_in_secret`, and an absent or `null` `favorite`, return `MISSING_PARAMETER`.
 - Any other value that breaks these rules returns `INVALID_PARAMETER`, and so does a body that is malformed JSON or not a JSON object. Send `Content-Type: application/json`.
 
+### Playback
+
+These apply to `GET /api/v1/playback/:mediaId`.
+
+A valid `mediaId` is a number that follows the `movie_id` rule, with or without the prefix `tmdb_`: `550` and `tmdb_550` name the same video.
+
+- Anything else returns `INVALID_MEDIA_ID`, including an empty or absent value, an array, a leading zero, `tmdb_` alone, another prefix, spaces or any other character.
+- `network` is `wifi` or `cellular`. Any other value, including an array, silently means `wifi`, which is also the default.
+- `lang` is `en` or `id`. Any other value, including an array, silently means `en`, which is also the default.
+
+A TMDB failure on this endpoint is not returned as an error: the response degrades the title and poster instead.
+
 ## Precedence
 
 When several errors apply, the first one in this list is returned:
@@ -92,12 +105,12 @@ When several errors apply, the first one in this list is returned:
 2. `SCREEN_NOT_FOUND` (404)
 3. `MAINTENANCE` (503)
 4. `SIGN_IN_REQUIRED` (401)
-5. Parameter errors (400): `MISSING_PARAMETER` and `INVALID_PARAMETER`
+5. Parameter errors (400): `MISSING_PARAMETER`, `INVALID_PARAMETER` and `INVALID_MEDIA_ID`
 6. Everything else
 
 ## Maintenance mode
 
-With `MAINTENANCE_MODE=true`, a request to a screen, favorite or auth endpoint returns `MAINTENANCE` before any validation or TMDB call.
+With `MAINTENANCE_MODE=true`, a request to a screen, favorite, auth or playback endpoint returns `MAINTENANCE` before any validation or TMDB call.
 
 The index health check stays 200. Its body has a `maintenance` field, `true` during maintenance and `false` otherwise.
 
