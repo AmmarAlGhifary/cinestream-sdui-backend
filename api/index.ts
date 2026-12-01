@@ -17,7 +17,9 @@ export default withErrorHandling(
                 home: "/api/home",
                 movie_detail_screen: "/api/movie_detail_screen",
                 movie_list_screen: "/api/movie_list_screen",
-                search: "/api/search"
+                search: "/api/search",
+                account_screen: "/api/account_screen",
+                playback: "/api/v1/playback/:mediaId"
             }
         });
     },
