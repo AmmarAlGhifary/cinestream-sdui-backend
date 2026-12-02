@@ -1,0 +1,265 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GET /api/movie_detail_screen for a TV show > returns the TV detail screen 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "description1": {
+          "text_content": "⭐ 8.5/10",
+          "type": "text",
+        },
+        "description2": {
+          "text_content": "2025-09-01",
+          "type": "text",
+        },
+        "description3": {
+          "text_content": "3 seasons",
+          "type": "text",
+        },
+        "image_url": "https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg",
+        "title": {
+          "title": {
+            "text_content": "Night Shift",
+            "type": "text",
+          },
+          "type": "section_header",
+        },
+        "type": "featured_hero_detail",
+      },
+      {
+        "title": {
+          "text_content": "Overview",
+          "type": "text",
+        },
+        "type": "section_header_detail",
+      },
+      {
+        "text_content": "Overview of show 77.",
+        "type": "text",
+      },
+      {
+        "action_button": {
+          "action": {
+            "destination": "movie_list_screen",
+            "params": {
+              "list_type": "similar",
+              "movie_id": "tv_77",
+            },
+            "type": "navigation_action",
+          },
+          "text": "See All",
+          "type": "text_button",
+        },
+        "title": {
+          "text_content": "Similar Shows",
+          "type": "text",
+        },
+        "type": "section_header",
+      },
+      {
+        "carousel_id": "similar_carousel",
+        "item_type": "movie_card",
+        "items": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_600",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_600",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-600.jpg",
+            "title": {
+              "text_content": "Show 600",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_602",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_602",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-602.jpg",
+            "title": {
+              "text_content": "Show 602",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_603",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_603",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-603.jpg",
+            "title": {
+              "text_content": "Show 603",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_604",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_604",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-604.jpg",
+            "title": {
+              "text_content": "Show 604",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_605",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_605",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-605.jpg",
+            "title": {
+              "text_content": "Show 605",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_606",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_606",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-606.jpg",
+            "title": {
+              "text_content": "Show 606",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_607",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_607",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-607.jpg",
+            "title": {
+              "text_content": "Show 607",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_608",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_608",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-608.jpg",
+            "title": {
+              "text_content": "Show 608",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_609",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_609",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-609.jpg",
+            "title": {
+              "text_content": "Show 609",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_610",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_610",
+            "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-610.jpg",
+            "title": {
+              "text_content": "Show 610",
+              "type": "text",
+            },
+            "type": "movie_card",
+          },
+        ],
+        "type": "movie_carousel",
+      },
+    ],
+    "type": "column",
+  },
+  "screen_id": "movie_detail_screen",
+  "toolbar": {
+    "actions": [
+      {
+        "action": {
+          "body": {
+            "favorite": true,
+            "movie_id": "tv_77",
+          },
+          "endpoint": "/api/favorite",
+          "method": "POST",
+          "type": "api_action",
+        },
+        "icon_name": "favorite_border",
+        "type": "icon_button",
+      },
+      {
+        "action": {
+          "content": "Check out Night Shift on CineStream!",
+          "type": "share_action",
+        },
+        "icon_name": "share",
+        "type": "icon_button",
+      },
+    ],
+    "title": {
+      "alignment": "start",
+      "style": "headline",
+      "text_content": "CineStream",
+      "type": "toolbar_title",
+    },
+    "type": "app_bar",
+  },
+  "type": "screen",
+}
+`;

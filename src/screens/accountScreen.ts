@@ -12,7 +12,7 @@ import {
     text,
 } from '../sdui/builders';
 import type { ColumnChild, FavoriteCard, Screen } from '../sdui/models';
-import { posterUrl } from './shared';
+import { posterUrl, tvContentId } from './shared';
 
 export interface AccountContent {
     account: TmdbAccount;
@@ -46,9 +46,15 @@ function movieFavorite(movie: TmdbFavorite): FavoriteCard {
     );
 }
 
-/** No action: there is no TV detail screen. */
+/** Opens the TV detail screen, by the show's `tv_` id. */
 function tvFavorite(show: TmdbFavorite): FavoriteCard {
-    return favoriteCard(show.id.toString(), optionalPosterUrl(show.poster_path), show.name || "");
+    const id = tvContentId(show.id);
+    return favoriteCard(
+        id,
+        optionalPosterUrl(show.poster_path),
+        show.name || "",
+        navigate("movie_detail_screen", { movie_id: id }),
+    );
 }
 
 function favorites(carouselId: string, cards: FavoriteCard[], emptyText: string): ColumnChild {

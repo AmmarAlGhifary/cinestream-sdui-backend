@@ -68,3 +68,23 @@ export const onTheAir = {
         ...Array.from({ length: 11 }, (_, i) => tvShow(502 + i)),
     ],
 };
+
+export const tvDetail = tvShow(77, {
+    name: 'Night Shift',
+    overview: 'Overview of show 77.',
+    vote_average: 8.456,
+    first_air_date: '2025-09-01',
+    number_of_seasons: 3,
+});
+
+/**
+ * 12 results. The second has no poster, so the detail carousel keeps shows 600
+ * and 602 to 610 (ten) and the list keeps all eleven that have one.
+ */
+export const similarTv = {
+    results: [
+        tvShow(600),
+        tvShow(601, { poster_path: null }),
+        ...Array.from({ length: 10 }, (_, i) => tvShow(602 + i)),
+    ],
+};

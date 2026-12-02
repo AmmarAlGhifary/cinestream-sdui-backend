@@ -67,7 +67,14 @@ exports[`GET /api/account_screen > returns the account screen 1`] = `
         "item_type": "movie_card",
         "items": [
           {
-            "movie_id": "1399",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_1399",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_1399",
             "poster_url": "https://image.tmdb.org/t/p/w500/show.jpg",
             "title": {
               "text_content": "A Show",
@@ -76,7 +83,14 @@ exports[`GET /api/account_screen > returns the account screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "66",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_66",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_66",
             "poster_url": null,
             "title": {
               "text_content": "Posterless Show",

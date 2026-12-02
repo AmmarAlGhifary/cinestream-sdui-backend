@@ -1,13 +1,16 @@
 import { readSessionId } from '../src/http/auth';
-import { parseMovieId } from '../src/http/params';
+import { parseContentId } from '../src/http/params';
 import { withErrorHandling } from '../src/http/withErrorHandling';
 import { getMovieDetailScreen } from '../src/usecases/getMovieDetailScreen';
+import { getTvDetailScreen } from '../src/usecases/getTvDetailScreen';
 
 export default withErrorHandling({ route: '/api/movie_detail_screen' }, async (req, res) => {
-    const movieId = parseMovieId(req.query.movie_id);
+    const content = parseContentId(req.query.movie_id);
     const sessionId = readSessionId(req);
 
-    const { screen, sessionInvalid } = await getMovieDetailScreen(movieId, sessionId);
+    const { screen, sessionInvalid } = content.kind === "tv"
+        ? await getTvDetailScreen(content.id, sessionId)
+        : await getMovieDetailScreen(content.id, sessionId);
 
     // A response that depends on a user's session must not be cached.
     if (sessionId !== undefined) {

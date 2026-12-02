@@ -8,6 +8,20 @@ export function isMovieId(value: string): boolean {
     return MOVIE_ID.test(value);
 }
 
+/** The prefix that marks a TV show where a movie id is expected. */
+const TV_PREFIX = "tv_";
+
+/** A movie or a TV show. `id` is its TMDB id, as digits, without any prefix. */
+export interface ContentId {
+    kind: "movie" | "tv";
+    id: string;
+}
+
+/** How a client writes the id: `550` for a movie, `tv_1399` for a TV show. */
+export function formatContentId({ kind, id }: ContentId): string {
+    return kind === "tv" ? `${TV_PREFIX}${id}` : id;
+}
+
 const MAX_QUERY_LENGTH = 200;
 
 /** TMDB request tokens are 40 characters; this leaves room without being open-ended. */
@@ -26,6 +40,25 @@ export function parseMovieId(value: string | string[] | undefined): string {
         throw new AppError("INVALID_PARAMETER", { detail: "Invalid movie_id parameter" });
     }
     return value;
+}
+
+/**
+ * Validate the `movie_id` query value of a screen that also shows TV shows:
+ * the digits of `parseMovieId`, with the exact lowercase prefix `tv_` for a
+ * show. Missing and invalid values are told apart as in `parseMovieId`.
+ */
+export function parseContentId(value: string | string[] | undefined): ContentId {
+    if (!value) {
+        throw new AppError("MISSING_PARAMETER", { detail: "Missing movie_id parameter" });
+    }
+    if (typeof value === "string") {
+        const isTv = value.startsWith(TV_PREFIX);
+        const digits = isTv ? value.slice(TV_PREFIX.length) : value;
+        if (isMovieId(digits)) {
+            return { kind: isTv ? "tv" : "movie", id: digits };
+        }
+    }
+    throw new AppError("INVALID_PARAMETER", { detail: "Invalid movie_id parameter" });
 }
 
 /**
@@ -51,6 +84,17 @@ export function parseBodyMovieId(value: unknown): string {
         throw new AppError("INVALID_PARAMETER", { detail: "Invalid movie_id parameter" });
     }
     return parseMovieId(value);
+}
+
+/** Validate `movie_id` from a JSON body like `parseContentId`, where it must be a string. */
+export function parseBodyContentId(value: unknown): ContentId {
+    if (value === undefined || value === null) {
+        return parseContentId(undefined);
+    }
+    if (typeof value !== "string") {
+        throw new AppError("INVALID_PARAMETER", { detail: "Invalid movie_id parameter" });
+    }
+    return parseContentId(value);
 }
 
 /** Validate the `favorite` body value: a JSON boolean, nothing that merely looks like one. */

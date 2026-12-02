@@ -27,6 +27,14 @@ export interface TmdbTvShow {
     id: number;
     name: string;
     poster_path: string | null;
+    first_air_date: string;
+    vote_average: number;
+}
+
+export interface TmdbTvDetail extends TmdbTvShow {
+    overview: string;
+    backdrop_path: string | null;
+    number_of_seasons: number;
 }
 
 export interface TmdbRequestToken {

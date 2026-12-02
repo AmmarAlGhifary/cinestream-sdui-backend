@@ -40,15 +40,20 @@ describe('GET /api/home', () => {
             expect(children.at(-1)).toMatchObject({ type: 'movie_carousel', carousel_id: 'tv_carousel', item_type: 'movie_card' });
         });
 
-        it('sends cards with a string TV id and poster, a title and no action', async () => {
+        it('sends cards with a tv_ id, a poster and title, and the action that opens the TV detail screen', async () => {
             const { children } = await tvSection({ results: [tvShow(77, { name: 'Night Shift' })] });
 
             expect(children.at(-1).items).toStrictEqual([
                 {
                     type: 'movie_card',
-                    movie_id: '77',
+                    movie_id: 'tv_77',
                     poster_url: 'https://image.tmdb.org/t/p/w500/tv-poster-77.jpg',
                     title: { type: 'text', text_content: 'Night Shift' },
+                    action: {
+                        type: 'navigation_action',
+                        destination: 'movie_detail_screen',
+                        params: { movie_id: 'tv_77' },
+                    },
                 },
             ]);
         });
@@ -57,7 +62,7 @@ describe('GET /api/home', () => {
             const { children } = await tvSection(onTheAir);
 
             expect(children.at(-1).items.map((card: any) => card.movie_id)).toEqual(
-                ['500', '502', '503', '504', '505', '506', '507', '508', '509', '510'],
+                ['500', '502', '503', '504', '505', '506', '507', '508', '509', '510'].map((id) => `tv_${id}`),
             );
         });
 
