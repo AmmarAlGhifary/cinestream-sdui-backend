@@ -174,13 +174,55 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
         expect(body).toEqual(errorBody('UPSTREAM_ERROR'));
     });
 
-    it('returns UPSTREAM_ERROR for a similar show without a name', async () => {
-        fakeTmdb.respond({ ...routes, '/tv/77/similar': { results: [tvShow(5, { name: undefined })] } });
+    describe('with unusable entries among the similar shows', () => {
+        const bad = [null, tvShow(1, { name: undefined }), tvShow(2, { name: '' }), tvShow(3, { id: 'abc' }), 'text', 7];
 
-        const { status, body } = await get();
+        it('shows the good shows and warns once with the count', async () => {
+            const warnings: string[] = [];
+            vi.spyOn(console, 'warn').mockImplementation((line) => warnings.push(String(line)));
+            fakeTmdb.respond({ ...routes, '/tv/77/similar': { results: [bad[0], tvShow(10), bad[1], bad[2], tvShow(11), bad[3], bad[4], bad[5]] } });
 
-        expect(status).toBe(502);
-        expect(body).toEqual(errorBody('UPSTREAM_ERROR'));
+            const { status, body } = await get();
+
+            expect(status).toBe(200);
+            expect(children(body)[4].items.map((card: any) => card.movie_id)).toEqual(['tv_10', 'tv_11']);
+            expect(warnings.filter((line) => line.includes('skipped'))).toHaveLength(1);
+            expect(warnings.find((line) => line.includes('skipped'))).toContain('skipped 6/8 shows');
+        });
+
+        it('takes ten good shows even when bad ones come first', async () => {
+            const good = Array.from({ length: 12 }, (_, i) => tvShow(100 + i));
+            fakeTmdb.respond({ ...routes, '/tv/77/similar': { results: [...bad, ...good] } });
+
+            const { status, body } = await get();
+
+            expect(status).toBe(200);
+            expect(children(body)[4].items.map((card: any) => card.movie_id)).toEqual(
+                good.slice(0, 10).map(({ id }) => `tv_${id}`),
+            );
+        });
+
+        it('leaves out the similar header and carousel when none is usable', async () => {
+            fakeTmdb.respond({ ...routes, '/tv/77/similar': { results: bad } });
+
+            const { status, body } = await get();
+
+            expect(status).toBe(200);
+            expect(children(body).map((child) => child.type)).toEqual([
+                'featured_hero_detail',
+                'section_header_detail',
+                'text',
+            ]);
+        });
+
+        it('still fails for a broken main show', async () => {
+            fakeTmdb.respond({ ...routes, '/tv/77': { ...tvDetail, name: undefined } });
+
+            const { status, body } = await get();
+
+            expect(status).toBe(502);
+            expect(body).toEqual(errorBody('UPSTREAM_ERROR'));
+        });
     });
 
     it.each(['tv_', 'tv_abc', 'tv_0', 'tv_01', 'TV_77', 'tv_77/../x'])(

@@ -74,9 +74,8 @@ describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
     });
 
     it.each([
-        ['a show without a rating', { results: [tvShow(1, { vote_average: undefined })] }],
-        ['a show without a name', { results: [tvShow(1, { name: undefined })] }],
         ['a response without results', {}],
+        ['results that are not a list', { results: 'x' }],
     ])('returns UPSTREAM_ERROR for %s', async (_label, similar) => {
         fakeTmdb.respond({ '/tv/77/similar': similar });
 
@@ -84,6 +83,41 @@ describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
 
         expect(status).toBe(502);
         expect(body).toEqual(errorBody('UPSTREAM_ERROR'));
+    });
+
+    describe('with unusable entries among the similar shows', () => {
+        const bad = [
+            null,
+            tvShow(1, { name: undefined }),
+            tvShow(2, { name: '' }),
+            tvShow(3, { id: 'abc' }),
+            tvShow(4, { vote_average: undefined }),
+            'text',
+            7,
+        ];
+
+        it('lists the good shows and warns once with the count', async () => {
+            const warnings: string[] = [];
+            vi.spyOn(console, 'warn').mockImplementation((line) => warnings.push(String(line)));
+            fakeTmdb.respond({ '/tv/77/similar': { results: [bad[0], tvShow(10), bad[1], bad[2], tvShow(11), ...bad.slice(3)] } });
+
+            const { status, body } = await get();
+
+            expect(status).toBe(200);
+            expect(body.body.items.map((item: any) => item.movie_id)).toEqual(['tv_10', 'tv_11']);
+            expect(warnings.filter((line) => line.includes('skipped'))).toHaveLength(1);
+            expect(warnings.find((line) => line.includes('skipped'))).toContain('skipped 7/9 shows');
+        });
+
+        it('returns the usual empty list when none is usable', async () => {
+            fakeTmdb.respond({ '/tv/77/similar': { results: bad } });
+
+            const { status, body } = await get();
+
+            expect(status).toBe(200);
+            expect(body.toolbar.title.text_content).toBe('Similar Shows');
+            expect(body.body).toStrictEqual({ type: 'vertical_list', list_id: 'movie_list', items: [] });
+        });
     });
 
     it.each([
