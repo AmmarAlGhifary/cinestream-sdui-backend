@@ -15,7 +15,7 @@ import { errorBody } from './helpers/errors';
 import { SIGN_IN_BODY, SIGNING_KEY } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
 import { invoke, type Handler } from './helpers/http';
-import { movie, movieDetail, similar, trending, upcoming } from './fixtures/movies';
+import { movie, movieDetail, onTheAir, similar, trending, upcoming } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
 
@@ -60,7 +60,7 @@ const SCENARIOS: Record<ErrorCode, Scenario> = {
     MOVIE_NOT_FOUND: { handler: detail, query: { movie_id: '42' }, arrange: () => fakeTmdb.failStatus(404) },
     CONTENT_UNAVAILABLE: {
         handler: home,
-        arrange: () => fakeTmdb.respond({ '/trending/movie/week': { results: [] }, '/movie/upcoming': upcoming }),
+        arrange: () => fakeTmdb.respond({ '/trending/movie/week': { results: [] }, '/movie/upcoming': upcoming, '/tv/on_the_air': onTheAir }),
     },
     RATE_LIMITED: { handler: home, arrange: () => fakeTmdb.failStatus(429) },
     UPSTREAM_TIMEOUT: { handler: home, arrange: () => fakeTmdb.failCode('ECONNABORTED') },
@@ -225,11 +225,11 @@ describe('TMDB failure mapping', () => {
     });
 
     it('gives every TMDB request an 8 second timeout', async () => {
-        fakeTmdb.respond({ '/trending/movie/week': trending, '/movie/upcoming': upcoming });
+        fakeTmdb.respond({ '/trending/movie/week': trending, '/movie/upcoming': upcoming, '/tv/on_the_air': onTheAir });
 
         await invoke(home);
 
-        expect(fakeTmdb.requestTimeouts()).toEqual([8000, 8000]);
+        expect(fakeTmdb.requestTimeouts()).toEqual([8000, 8000, 8000]);
     });
 
     const noId = { results: [{ ...movie(1), id: undefined }] };
@@ -237,7 +237,7 @@ describe('TMDB failure mapping', () => {
 
     it.each<[string, Handler, Record<string, string>, Record<string, unknown>]>([
         ['home results that are not an array', home, {}, { '/trending/movie/week': { results: 'x' } }],
-        ['a home movie without an id', home, {}, { '/trending/movie/week': noId, '/movie/upcoming': upcoming }],
+        ['a home movie without an id', home, {}, { '/trending/movie/week': noId, '/movie/upcoming': upcoming, '/tv/on_the_air': onTheAir }],
         ['an empty detail body', detail, { movie_id: '42' }, { '/movie/42': null }],
         ['a detail without a rating', detail, { movie_id: '42' }, { '/movie/42': { ...movieDetail, vote_average: undefined }, '/movie/42/similar': similar }],
         ['a similar movie without an id', detail, { movie_id: '42' }, { '/movie/42': movieDetail, '/movie/42/similar': noId }],
@@ -428,7 +428,7 @@ describe('HEAD', () => {
     );
 
     it('answers a screen like GET, without a body', async () => {
-        fakeTmdb.respond({ '/trending/movie/week': trending, '/movie/upcoming': upcoming });
+        fakeTmdb.respond({ '/trending/movie/week': trending, '/movie/upcoming': upcoming, '/tv/on_the_air': onTheAir });
 
         const head = await overHttp(home, 'HEAD', {});
 

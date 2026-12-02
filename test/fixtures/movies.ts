@@ -46,3 +46,25 @@ export const searchResults = {
         movie(402, { title: undefined, name: 'Named Only', vote_average: 0 }),
     ],
 };
+
+export const tvShow = (id: number, overrides: Record<string, unknown> = {}) => ({
+    id,
+    name: `Show ${id}`,
+    poster_path: `/tv-poster-${id}.jpg`,
+    backdrop_path: `/tv-backdrop-${id}.jpg`,
+    first_air_date: '2026-02-20',
+    vote_average: 6.5,
+    ...overrides,
+});
+
+/**
+ * 13 results, three more than the home carousel keeps. The second has no
+ * poster, so the carousel is shows 500 and 502 to 510.
+ */
+export const onTheAir = {
+    results: [
+        tvShow(500),
+        tvShow(501, { poster_path: null }),
+        ...Array.from({ length: 11 }, (_, i) => tvShow(502 + i)),
+    ],
+};

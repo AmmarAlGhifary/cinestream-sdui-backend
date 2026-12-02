@@ -22,6 +22,13 @@ export interface TmdbMoviePage {
     results: TmdbMovie[];
 }
 
+/** A TV show from a TMDB list: it has a `name` where a movie has a `title`. */
+export interface TmdbTvShow {
+    id: number;
+    name: string;
+    poster_path: string | null;
+}
+
 export interface TmdbRequestToken {
     request_token: string;
     /** For example `2016-08-26 17:04:39 UTC`. */

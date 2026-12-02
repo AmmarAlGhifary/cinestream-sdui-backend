@@ -1,5 +1,6 @@
-import { getTrending, getUpcoming } from '../data/tmdb/repository';
-import { requireMovieFields } from '../data/tmdb/validate';
+import type { TmdbTvShow } from '../data/tmdb/dtos';
+import { getOnTheAirTv, getTrending, getUpcoming } from '../data/tmdb/repository';
+import { isTvShow, requireMovieFields } from '../data/tmdb/validate';
 import { AppError } from '../errors/appError';
 import { logger } from '../logging/logger';
 import { logMissingImages } from '../logging/missingImages';
@@ -9,9 +10,52 @@ import type { Screen } from '../sdui/models';
 
 const CAROUSEL_SIZE = 10;
 
+function hasPoster(show: TmdbTvShow): boolean {
+    return typeof show.poster_path === "string" && show.poster_path !== "";
+}
+
+/**
+ * The shows for the Latest TV Shows row. The row is optional, so this never
+ * rejects: a failed request, a malformed response or an unusable show only
+ * leaves shows out, with a warning. An entry without an id or a name, or
+ * without a poster (the card has no placeholder), is skipped.
+ */
+async function loadTvShows(): Promise<TmdbTvShow[]> {
+    try {
+        // Inside this async function, so a synchronous throw (a missing key) is caught too.
+        const onTheAirTv = await getOnTheAirTv();
+        logMissingImages('home tv', onTheAirTv);
+
+        const identified = onTheAirTv.filter(isTvShow) as TmdbTvShow[];
+        if (identified.length < onTheAirTv.length) {
+            logger.warn(`home tv: skipped ${onTheAirTv.length - identified.length}/${onTheAirTv.length} shows without an id or a name`);
+        }
+        // Skip shows without a poster before taking the first ten, so the row stays full.
+        return identified.filter(hasPoster).slice(0, CAROUSEL_SIZE);
+    } catch (error) {
+        logger.warn('home tv: leaving out Latest TV Shows', {
+            reason: error instanceof Error ? error.message : String(error),
+        });
+        return [];
+    }
+}
+
 export async function getHomeScreen(): Promise<Screen> {
-    const trendingMovies = await getTrending();
-    const upcomingMovies = await getUpcoming();
+    // All three requests run at once. The TV row cannot fail, so only the
+    // two required lists are inspected below.
+    const tvRequest = loadTvShows();
+    const [trendingResult, upcomingResult] = await Promise.allSettled([getTrending(), getUpcoming()]);
+
+    // Same precedence as when they were awaited one after the other: trending's
+    // failure wins, then upcoming's, whichever happened to fail first.
+    if (trendingResult.status === "rejected") {
+        throw trendingResult.reason;
+    }
+    if (upcomingResult.status === "rejected") {
+        throw upcomingResult.reason;
+    }
+    const trendingMovies = trendingResult.value;
+    const upcomingMovies = upcomingResult.value;
 
     if (trendingMovies.length === 0) {
         throw new AppError("CONTENT_UNAVAILABLE", { detail: "TMDB returned no trending movies" });
@@ -24,15 +68,17 @@ export async function getHomeScreen(): Promise<Screen> {
     const hero = trendingMovies[0];
     const trending = trendingMovies.slice(1, CAROUSEL_SIZE + 1);
     const upcoming = upcomingMovies.slice(0, CAROUSEL_SIZE);
+    const tvShows = await tvRequest;
 
     requireMovieFields([hero, ...trending, ...upcoming]);
 
-    const homeScreen = buildHomeScreen({ hero, trending, upcoming });
+    const homeScreen = buildHomeScreen({ hero, trending, upcoming, tvShows });
 
     logger.info('Successfully generated SDUI blueprint', {
         hero: displayTitle(hero),
         trending: trending.length,
         upcoming: upcoming.length,
+        tvShows: tvShows.length,
     });
     return homeScreen;
 }
