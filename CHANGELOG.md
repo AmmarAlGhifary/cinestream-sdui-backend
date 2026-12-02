@@ -9,6 +9,28 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-01
+
+### Added
+
+- `GET /api/v1/playback/:mediaId` returns a playback session (`PlaybackSessionResponse`, `schemaVersion` 1)
+  for the player: the stream and its fallback, a buffering and bitrate policy for `network` (`wifi` or
+  `cellular`) and `lang` (`en` or `id`), skip-intro and credits markers, and telemetry settings. `mediaId` is
+  a TMDB movie id, with or without the `tmdb_` prefix. The streams are public test streams chosen from the
+  id. If TMDB fails, the title falls back to "CineStream Feature" and the poster to `null`; playback is never
+  refused because of it.
+- The error code `INVALID_MEDIA_ID` (400) for a malformed `mediaId`.
+- QA test modes `broken_primary` and `bad_policy` on the playback endpoint. They are honoured outside
+  production, or with the header `X-CineStream-Debug: true`.
+- The `play_video_action` SDUI action model. No screen sends it yet.
+- The status page shows the CineStream logo and has favicons and an Apple touch icon. Its
+  Content-Security-Policy now allows images from the site itself.
+
+### Fixed
+
+- The `/api/index` endpoint list now includes `account_screen` and `playback`, and the status page lists
+  the playback endpoint.
+
 ## [1.4.0] - 2026-11-30
 
 ### Added
@@ -111,7 +133,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.4.0...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.5.0...develop
+[1.5.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.5.0
 [1.4.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.4.0
 [1.3.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.3.0
 [1.2.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.2.0

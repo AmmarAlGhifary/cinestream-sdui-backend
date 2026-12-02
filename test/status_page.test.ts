@@ -31,9 +31,20 @@ describe('public/index.html', () => {
             ...tags('script').map((tag) => attribute(tag, 'src')),
             ...tags('link').map((tag) => attribute(tag, 'href')),
             ...tags('img').map((tag) => attribute(tag, 'src')),
+            ...tags('img').map((tag) => attribute(tag, 'srcset')?.replace(/ 2x$/, '')),
         ];
 
-        expect(loaded.sort()).toEqual(['/index.css', '/index.js']);
+        expect(loaded.sort()).toEqual([
+            '/apple-touch-icon.png',
+            '/favicon-16.png',
+            '/favicon-32.png',
+            '/favicon-48.png',
+            '/favicon.ico',
+            '/index.css',
+            '/index.js',
+            '/logo-2x.png',
+            '/logo.png',
+        ]);
         expect(loaded.every((path) => existsSync(publicFile(path!.slice(1))))).toBe(true);
     });
 
@@ -51,7 +62,7 @@ describe('public/index.html', () => {
     });
 
     it('lists every endpoint', () => {
-        const listed = [...html.matchAll(/<span class="method">(\w+)<\/span> <code>(\/api\/[a-z_/]+)/g)].map(
+        const listed = [...html.matchAll(/<span class="method">(\w+)<\/span> <code>(\/api(?:\/[a-z0-9_]+)+)/g)].map(
             ([, method, path]) => `${method} ${path}`,
         );
 
@@ -61,6 +72,7 @@ describe('public/index.html', () => {
             'GET /api/movie_list_screen',
             'GET /api/search',
             'GET /api/account_screen',
+            'GET /api/v1/playback',
             'POST /api/auth/request_token',
             'POST /api/auth/session',
             'DELETE /api/auth/session',
@@ -69,6 +81,33 @@ describe('public/index.html', () => {
         for (const [, path] of listed.map((entry) => entry.split(' '))) {
             expect(existsSync(new URL(`..${path}.ts`, import.meta.url))).toBe(true);
         }
+    });
+
+    it('shows the logo with its name as the alternative text', () => {
+        expect(tags('img')).toHaveLength(1);
+        expect(attribute(tags('img')[0], 'alt')).toBe('CineStream');
+    });
+
+    it.each<[string, number, number]>([
+        ['logo.png', 82, 72],
+        ['logo-2x.png', 164, 144],
+        ['favicon-16.png', 16, 16],
+        ['favicon-32.png', 32, 32],
+        ['favicon-48.png', 48, 48],
+        ['apple-touch-icon.png', 180, 180],
+    ])('has %s at %i by %i', (name, width, height) => {
+        // A PNG starts with its signature, then the IHDR chunk: width and height.
+        const png = readFileSync(publicFile(name));
+
+        expect(png.subarray(1, 4).toString()).toBe('PNG');
+        expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([width, height]);
+    });
+
+    it('holds the three icon sizes in favicon.ico', () => {
+        const ico = readFileSync(publicFile('favicon.ico'));
+        const count = ico.readUInt16LE(4);
+
+        expect(Array.from({ length: count }, (_, i) => ico.readUInt8(6 + 16 * i))).toEqual([16, 32, 48]);
     });
 
     it('stays small and self-contained', () => {
@@ -138,7 +177,7 @@ describe('public/index.js', () => {
 describe('vercel.json', () => {
     const expected = {
         'Content-Security-Policy':
-            "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+            "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'no-referrer',
     };

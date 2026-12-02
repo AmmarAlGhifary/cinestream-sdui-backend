@@ -13,6 +13,7 @@ A small TypeScript backend-for-frontend on Vercel. It turns movie data from TMDB
 | GET    | `/api/movie_list_screen`   | Movie list (`list_type`: `trending`, `upcoming`, or `similar` with `movie_id`) |
 | GET    | `/api/search`              | Search results (`query`)                                                       |
 | GET    | `/api/account_screen`      | Profile and favorites (Bearer)                                                 |
+| GET    | `/api/v1/playback/:mediaId` | Playback session for the player (`network`, `lang`)                            |
 | POST   | `/api/auth/request_token`  | Start a sign-in                                                                |
 | POST   | `/api/auth/session`        | Finish a sign-in (body: `request_token`, `sign_in_secret`)                     |
 | DELETE | `/api/auth/session`        | Sign out (Bearer)                                                              |
@@ -69,6 +70,7 @@ Neither needs the network or an API key. CI runs both on pull requests.
 - `src/data/tmdb`: TMDB client, repositories and response types
 - `src/screens`: pure functions that turn data into screens
 - `src/sdui`: SDUI component types and builders (the JSON contract)
+- `src/playback`: playback contract types, stream registry, validation, policy and test modes
 - `src/http`: request checks, logging and error responses
 - `src/errors`: error codes and messages
 - `src/config`: TMDB settings and environment variables

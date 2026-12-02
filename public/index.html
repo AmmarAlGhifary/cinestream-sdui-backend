@@ -6,11 +6,17 @@
 <meta name="color-scheme" content="light dark">
 <title>CineStream SDUI Backend</title>
 <meta name="description" content="Service status and endpoints of the backend for the CineStream Android app.">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/index.css">
 <script src="/index.js" defer></script>
 </head>
 <body>
 <header>
+  <img class="logo" src="/logo.png" srcset="/logo-2x.png 2x" width="82" height="72" alt="CineStream">
   <h1>CineStream SDUI Backend</h1>
   <p>The backend-for-frontend that turns TMDB movie data into server-driven UI screens for the CineStream Android app.</p>
 </header>
@@ -38,6 +44,13 @@
       <li><span class="method">GET</span> <code>/api/movie_list_screen?list_type=&hellip;</code> <span class="note"><code>trending</code>, <code>upcoming</code>, or <code>similar</code> with <code>movie_id</code></span></li>
       <li><span class="method">GET</span> <code>/api/search?query=&hellip;</code> <span class="note">Movie search results</span></li>
       <li><span class="method">GET</span> <code>/api/account_screen</code> <span class="note">Profile and favorites; sign-in required</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="playback-heading">
+    <h2 id="playback-heading">Playback</h2>
+    <ul class="endpoints">
+      <li><span class="method">GET</span> <code>/api/v1/playback/&lt;mediaId&gt;?network=&hellip;&amp;lang=&hellip;</code> <span class="note">Playback session for the player (stream, buffering, markers)</span></li>
     </ul>
   </section>
 

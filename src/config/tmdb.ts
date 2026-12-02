@@ -20,6 +20,9 @@ export const GRAVATAR_BASE_URL = "https://secure.gravatar.com/avatar";
 /** How long to wait for a TMDB request. */
 export const TMDB_TIMEOUT_MS = 8000;
 
+/** Shorter wait for a playback request's title and poster, which have fallbacks. */
+export const PLAYBACK_METADATA_TIMEOUT_MS = 2000;
+
 /**
  * Read when a request is built, not at import time, so a missing key surfaces
  * as a failed request that the endpoint can log and answer.

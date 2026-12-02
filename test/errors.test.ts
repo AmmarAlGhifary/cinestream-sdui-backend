@@ -9,6 +9,7 @@ import index from '../api/index';
 import list from '../api/movie_list_screen';
 import notFound from '../api/not_found';
 import search from '../api/search';
+import playback from '../api/v1/playback';
 import { ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
 import { errorBody } from './helpers/errors';
 import { SIGN_IN_BODY, SIGNING_KEY } from './helpers/account';
@@ -38,6 +39,7 @@ const TABLE: [ErrorCode, number, boolean, number | undefined, string, string][] 
     ['SIGN_IN_REQUIRED', 401, false, undefined, 'Sign in required', 'Sign in with your TMDB account to save favorites.'],
     ['SESSION_EXPIRED', 401, false, undefined, 'Session expired', 'Please sign in again to keep using favorites.'],
     ['SIGN_IN_FAILED', 401, false, undefined, "Sign-in didn't finish", "We couldn't complete sign-in. Please try again."],
+    ['INVALID_MEDIA_ID', 400, false, undefined, 'Video unavailable', "We couldn't start this video. Please go back and try again."],
 ];
 
 interface Scenario {
@@ -83,6 +85,7 @@ const SCENARIOS: Record<ErrorCode, Scenario> = {
             fakeTmdb.respond({ '/authentication/session/new': tmdbError(401, 17) });
         },
     },
+    INVALID_MEDIA_ID: { handler: playback, query: { mediaId: 'tmdb_abc' } },
 };
 
 /** Codes that are decided before TMDB is contacted. */
@@ -94,6 +97,7 @@ const NO_TMDB_CALL: ErrorCode[] = [
     'SERVICE_MISCONFIGURED',
     'MAINTENANCE',
     'SIGN_IN_REQUIRED',
+    'INVALID_MEDIA_ID',
 ];
 
 function run({ handler, query = {}, method, headers, body }: Scenario, extra: Record<string, string> = {}) {
@@ -156,6 +160,8 @@ describe('error matrix', () => {
                 'cache-control': 'no-store',
                 ...(retryAfter !== undefined && { 'retry-after': String(retryAfter) }),
                 ...(code === 'METHOD_NOT_ALLOWED' && { allow: 'GET, HEAD' }),
+                // The playback route sends this on every response.
+                ...(code === 'INVALID_MEDIA_ID' && { vary: 'X-CineStream-Debug' }),
             });
             if (NO_TMDB_CALL.includes(code)) {
                 expect(fakeTmdb.requestedPaths()).toEqual([]);

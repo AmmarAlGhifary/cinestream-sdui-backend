@@ -1,7 +1,7 @@
 import type { AxiosError } from 'axios';
-import { TMDB_BASE_URL, getTmdbApiKey } from '../../config/tmdb';
+import { PLAYBACK_METADATA_TIMEOUT_MS, TMDB_BASE_URL, getTmdbApiKey } from '../../config/tmdb';
 import { AppError } from '../../errors/appError';
-import { tmdbGet } from './client';
+import { tmdbGet, type TmdbRequestOptions } from './client';
 import type { TmdbMovie, TmdbMovieDetail, TmdbMoviePage } from './dtos';
 import { requireMovieFields } from './validate';
 
@@ -38,12 +38,26 @@ export function getUpcoming(): Promise<TmdbMovie[]> {
     return getMovies(endpoint('/movie/upcoming'));
 }
 
-export async function getMovie(movieId: string): Promise<TmdbMovieDetail> {
+export async function getMovie(movieId: string, options?: TmdbRequestOptions): Promise<TmdbMovieDetail> {
     const response = await forMovie(() =>
-        tmdbGet<TmdbMovieDetail>(endpoint(`/movie/${encodeURIComponent(movieId)}`)),
+        tmdbGet<TmdbMovieDetail>(endpoint(`/movie/${encodeURIComponent(movieId)}`), options),
     );
     requireMovieFields([response.data], { rating: true });
     return response.data;
+}
+
+/**
+ * A movie's title and poster for the player, fetched with the short playback
+ * timeout. Throws like `getMovie`, and also when there is no title.
+ */
+export async function getMoviePlaybackMetadata(
+    movieId: string,
+): Promise<Pick<TmdbMovie, "title" | "poster_path">> {
+    const { title, poster_path } = await getMovie(movieId, { timeoutMs: PLAYBACK_METADATA_TIMEOUT_MS });
+    if (typeof title !== "string" || !title) {
+        throw new AppError("UPSTREAM_ERROR", { detail: "TMDB returned a movie without a title" });
+    }
+    return { title, poster_path: typeof poster_path === "string" && poster_path ? poster_path : null };
 }
 
 export function getSimilar(movieId: string): Promise<TmdbMovie[]> {

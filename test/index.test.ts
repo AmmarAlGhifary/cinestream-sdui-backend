@@ -21,7 +21,7 @@ describe('GET /api/index', () => {
         expect(body).toEqual({
             status: 'ok',
             message: 'CineStream SDUI BFF is running!',
-            version: '1.4.0',
+            version: '1.5.0',
             environment: 'development',
             maintenance: false,
             timestamp: '2026-01-02T03:04:05.678Z',
@@ -30,6 +30,8 @@ describe('GET /api/index', () => {
                 movie_detail_screen: '/api/movie_detail_screen',
                 movie_list_screen: '/api/movie_list_screen',
                 search: '/api/search',
+                account_screen: '/api/account_screen',
+                playback: '/api/v1/playback/:mediaId',
             },
         });
     });
