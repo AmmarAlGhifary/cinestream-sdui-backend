@@ -23,6 +23,15 @@ class TmdbFailure {
     constructor(readonly status: number, readonly data: unknown) {}
 }
 
+/** A route value that makes the request fail with an axios error code, such as a timeout. */
+class TmdbCodeFailure {
+    constructor(readonly code: string) {}
+}
+
+export function tmdbFailsWith(code: string) {
+    return new TmdbCodeFailure(code);
+}
+
 export function tmdbError(status: number, statusCode?: number, extra: Record<string, unknown> = {}) {
     return new TmdbFailure(status, {
         success: false,
@@ -93,6 +102,9 @@ const adapter: AxiosAdapter = async (config) => {
         });
     }
     const route = routes[path];
+    if (route instanceof TmdbCodeFailure) {
+        throw new actual.AxiosError(`Request failed: ${route.code}`, route.code, config);
+    }
     if (route instanceof TmdbFailure) {
         const { status, data } = route;
         throw new actual.AxiosError(`Request failed with status code ${status}`, 'ERR_BAD_REQUEST', config, undefined, {

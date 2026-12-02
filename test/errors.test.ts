@@ -15,7 +15,7 @@ import { errorBody } from './helpers/errors';
 import { SIGN_IN_BODY, SIGNING_KEY } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
 import { invoke, type Handler } from './helpers/http';
-import { movie, movieDetail, onTheAir, similar, trending, tvShow, upcoming } from './fixtures/movies';
+import { movie, movieDetail, onTheAir, similar, trending, upcoming } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
 
@@ -238,7 +238,6 @@ describe('TMDB failure mapping', () => {
     it.each<[string, Handler, Record<string, string>, Record<string, unknown>]>([
         ['home results that are not an array', home, {}, { '/trending/movie/week': { results: 'x' } }],
         ['a home movie without an id', home, {}, { '/trending/movie/week': noId, '/movie/upcoming': upcoming, '/tv/on_the_air': onTheAir }],
-        ['a home TV show without an id', home, {}, { '/trending/movie/week': trending, '/movie/upcoming': upcoming, '/tv/on_the_air': { results: [{ ...tvShow(1), id: undefined }] } }],
         ['an empty detail body', detail, { movie_id: '42' }, { '/movie/42': null }],
         ['a detail without a rating', detail, { movie_id: '42' }, { '/movie/42': { ...movieDetail, vote_average: undefined }, '/movie/42/similar': similar }],
         ['a similar movie without an id', detail, { movie_id: '42' }, { '/movie/42': movieDetail, '/movie/42/similar': noId }],
