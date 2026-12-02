@@ -21,7 +21,7 @@ async function favoriteState(movieId: string, sessionId: string | undefined) {
         return { isFavorite: false, sessionInvalid: false };
     }
     try {
-        return { isFavorite: await getFavoriteState(movieId, sessionId), sessionInvalid: false };
+        return { isFavorite: await getFavoriteState({ kind: "movie", id: movieId }, sessionId), sessionInvalid: false };
     } catch (error) {
         if (error instanceof AppError && error.code === "SESSION_EXPIRED") {
             logger.warn(`Invalid session on detail ${movieId}, rendering signed out`);

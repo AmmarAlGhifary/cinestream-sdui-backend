@@ -61,7 +61,7 @@ A `-` in the `Retry-After` column means the header is not listed for that code.
 | `SESSION_EXPIRED`       | 401    | false     | -                     | Session expired       | Please sign in again to keep using favorites.                       | The session is malformed, or TMDB rejects it                                                                                          |
 | `SIGN_IN_FAILED`        | 401    | false     | -                     | Sign-in didn't finish | We couldn't complete sign-in. Please try again.                     | `sign_in_secret` doesn't match the request token, or TMDB rejects the token or the account                                            |
 | `INVALID_MEDIA_ID`      | 400    | false     | -                     | Video unavailable     | We couldn't start this video. Please go back and try again.         | The playback `mediaId` doesn't match [its rule](#playback)                                                                            |
-| `TV_NOT_FOUND`          | 404    | false     | -                     | Show not found        | We couldn't find this show. It may have been removed.               | TMDB returns 404 for the show on the TV detail screen or the similar shows list                                                       |
+| `TV_NOT_FOUND`          | 404    | false     | -                     | Show not found        | We couldn't find this show. It may have been removed.               | TMDB returns 404 for the show on the TV detail screen, the similar shows list or a favorite                                           |
 
 ## Methods
 
@@ -83,7 +83,7 @@ On the detail screen and the similar list it may also name a TV show: the lowerc
 - An absent or empty `movie_id` returns `MISSING_PARAMETER`.
 - Anything else that doesn't match returns `INVALID_PARAMETER`, including an array, `0`, a leading zero, a negative number, a decimal, spaces or any other character.
 
-In a JSON body, `movie_id` follows the same rule and must be a string, and `favorite` must be a boolean (`true` or `false`, not a string or a number). `request_token` must be a string of at most 256 characters, and `sign_in_secret` a string.
+In a JSON body, `movie_id` follows the same rule and must be a string, and `favorite` must be a boolean (`true` or `false`, not a string or a number). `request_token` must be a string of at most 256 characters, and `sign_in_secret` a string. `POST /api/favorite` also accepts a TV show as `movie_id`, written `tv_` and the digits, such as `tv_1399`; the prefix must be exactly lower case, and the response repeats the value as it was sent.
 
 - An absent, `null` or empty `movie_id`, `request_token` or `sign_in_secret`, and an absent or `null` `favorite`, return `MISSING_PARAMETER`.
 - Any other value that breaks these rules returns `INVALID_PARAMETER`, and so does a body that is malformed JSON or not a JSON object. Send `Content-Type: application/json`.
@@ -137,7 +137,8 @@ A request for TMDB's user data can be rejected for the user's session or for our
 | Any code, with HTTP 404                                | Deleting a session                          | `SESSION_EXPIRED`       |
 | 3, 14, 17, 31, 32, 33, 35, 41, 45                      | Exchanging a request token                  | `SIGN_IN_FAILED`        |
 | 7, 10, or any other code with HTTP 401 or 403          | Any request                                 | `SERVICE_MISCONFIGURED` |
-| Any other code with HTTP 404                           | A movie's account state or setting favorite | `MOVIE_NOT_FOUND`       |
+| Any other code with HTTP 404                           | A movie's account state or favorite         | `MOVIE_NOT_FOUND`       |
+| Any other code with HTTP 404                           | A show's account state or favorite          | `TV_NOT_FOUND`          |
 
 Rows are checked from the top.
 

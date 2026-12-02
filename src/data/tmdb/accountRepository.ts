@@ -15,6 +15,7 @@ import type {
     TmdbSession,
 } from './dtos';
 import { endpoint, forMovie } from './repository';
+import type { ContentId } from '../../http/params';
 
 /** TMDB `status_code`s for an account that is disabled (31), unverified (32) or suspended (45). */
 const USER_BLOCKED = [31, 32, 45];
@@ -67,6 +68,24 @@ async function asUser<T>(
     return rejecting(USER_BLOCKED, blockedCode, () =>
         rejecting(SESSION_REJECTED, "SESSION_EXPIRED", () => request(query)),
     );
+}
+
+/**
+ * Run a request about one title, where a TMDB 404 means the title does not
+ * exist: `MOVIE_NOT_FOUND` for a movie, `TV_NOT_FOUND` for a show.
+ */
+async function forContent<T>({ kind }: ContentId, request: () => Promise<T>): Promise<T> {
+    if (kind === "movie") {
+        return forMovie(request);
+    }
+    try {
+        return await request();
+    } catch (error) {
+        if ((error as AxiosError).response?.status === 404) {
+            throw new AppError("TV_NOT_FOUND", { cause: error });
+        }
+        throw error;
+    }
 }
 
 function unexpected(what: string): AppError {
@@ -142,13 +161,13 @@ export async function getFavorites(
     return data.results;
 }
 
-/** Whether the movie is in the user's favorites. */
-export async function getFavoriteState(movieId: string, sessionId: string): Promise<boolean> {
-    // A session rejection is recognised first, so it is never reported as a missing movie.
-    const { data } = await forMovie(() =>
+/** Whether the movie or show is in the user's favorites. */
+export async function getFavoriteState(content: ContentId, sessionId: string): Promise<boolean> {
+    // A session rejection is recognised first, so it is never reported as a missing title.
+    const { data } = await forContent(content, () =>
         asUser(sessionId, (session) =>
             tmdbGet<TmdbAccountStates>(
-                `${endpoint(`/movie/${encodeURIComponent(movieId)}/account_states`)}${session}`,
+                `${endpoint(`/${content.kind}/${encodeURIComponent(content.id)}/account_states`)}${session}`,
             ),
         ),
     );
@@ -161,14 +180,14 @@ export async function getFavoriteState(movieId: string, sessionId: string): Prom
 export async function setFavorite(
     accountId: number,
     sessionId: string,
-    movieId: string,
+    content: ContentId,
     favorite: boolean,
 ): Promise<void> {
-    await forMovie(() =>
+    await forContent(content, () =>
         asUser(sessionId, (session) =>
             tmdbRequest('POST', `${endpoint(`/account/${accountId}/favorite`)}${session}`, {
-                media_type: "movie",
-                media_id: Number(movieId),
+                media_type: content.kind,
+                media_id: Number(content.id),
                 favorite,
             }),
         ),
