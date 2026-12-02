@@ -9,6 +9,21 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+### Added
+
+- A TV detail screen, with no client change. A TV show is addressed as `movie_id` `tv_<id>` (for example
+  `tv_1399`), which released clients pass along unchanged: `GET /api/movie_detail_screen?movie_id=tv_1399`
+  returns the movie detail layout with the show's rating, first air date and season count, the overview, a
+  "Similar Shows" row with "See All" (left out when there are none), and the favorite heart and share button.
+- `GET /api/movie_list_screen?list_type=similar&movie_id=tv_<id>` returns the similar shows as a list.
+- The error code `TV_NOT_FOUND` (404), the show counterpart of `MOVIE_NOT_FOUND`.
+
+### Changed
+
+- TV show cards on the home screen (`tv_carousel`) and the account screen (`favorite_tv_carousel`) now have
+  the `movie_id` `tv_<id>` and a navigation action that opens the TV detail screen. They had the plain id and
+  no action. Cards on the home, similar and list screens never have a null poster: shows without one are skipped.
+
 ## [1.6.0] - 2026-12-02
 
 ### Added

@@ -78,6 +78,8 @@ Any other method gets `METHOD_NOT_ALLOWED` with an `Allow` header listing the ac
 
 A valid `movie_id` is a single positive integer of 1 to 10 digits without a leading zero: `^[1-9][0-9]{0,9}$`.
 
+On the detail screen and the similar list it may also name a TV show: the lowercase prefix `tv_` followed by such an integer, for example `tv_1399`. `tv_` alone, `tv_0`, `tv_01`, `TV_1` and any other prefix are invalid.
+
 - An absent or empty `movie_id` returns `MISSING_PARAMETER`.
 - Anything else that doesn't match returns `INVALID_PARAMETER`, including an array, `0`, a leading zero, a negative number, a decimal, spaces or any other character.
 

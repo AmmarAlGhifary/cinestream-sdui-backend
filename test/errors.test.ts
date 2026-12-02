@@ -10,8 +10,7 @@ import list from '../api/movie_list_screen';
 import notFound from '../api/not_found';
 import search from '../api/search';
 import playback from '../api/v1/playback';
-import { AppError, ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
-import { withErrorHandling } from '../src/http/withErrorHandling';
+import { ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
 import { errorBody } from './helpers/errors';
 import { SIGN_IN_BODY, SIGNING_KEY } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
@@ -88,8 +87,7 @@ const SCENARIOS: Record<ErrorCode, Scenario> = {
         },
     },
     INVALID_MEDIA_ID: { handler: playback, query: { mediaId: 'tmdb_abc' } },
-    // Stands in until a route can reach it.
-    TV_NOT_FOUND: { handler: withErrorHandling({ route: 'tv' }, () => { throw new AppError('TV_NOT_FOUND'); }) },
+    TV_NOT_FOUND: { handler: detail, query: { movie_id: 'tv_42' }, arrange: () => fakeTmdb.failStatus(404) },
 };
 
 /** Codes that are decided before TMDB is contacted. */

@@ -1,0 +1,111 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import handler from '../api/movie_list_screen';
+import { fakeTmdb } from './helpers/axiosMock';
+import { errorBody } from './helpers/errors';
+import { invoke } from './helpers/http';
+import { similarTv, trending, tvShow } from './fixtures/movies';
+
+vi.mock('axios', () => import('./helpers/axiosMock'));
+
+/** `null` leaves `movie_id` out. */
+const get = (movieId: string | null = 'tv_77', listType = 'similar') =>
+    invoke(handler, { list_type: listType, ...(movieId !== null && { movie_id: movieId }) });
+
+describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
+    beforeEach(() => fakeTmdb.reset());
+
+    it('returns the list of similar shows', async () => {
+        fakeTmdb.respond({ '/tv/77/similar': similarTv });
+
+        const { status, body } = await get();
+
+        expect(status).toBe(200);
+        expect(body).toMatchSnapshot();
+        expect(fakeTmdb.requestedPaths()).toEqual(['/tv/77/similar']);
+    });
+
+    it('titles the screen "Similar Shows" and lists every show that has a poster', async () => {
+        fakeTmdb.respond({ '/tv/77/similar': similarTv });
+
+        const { body } = await get();
+
+        expect(body.screen_id).toBe('movie_list_screen');
+        expect(body.toolbar.title.text_content).toBe('Similar Shows');
+        expect(body.body.type).toBe('vertical_list');
+        expect(body.body.list_id).toBe('movie_list');
+        expect(body.body.items.map((item: any) => item.movie_id)).toEqual(
+            ['600', ...Array.from({ length: 10 }, (_, i) => String(602 + i))].map((id) => `tv_${id}`),
+        );
+    });
+
+    it('sends items with a tv_ id, a poster, a title, a rating and date subtitle and the detail action', async () => {
+        fakeTmdb.respond({ '/tv/77/similar': { results: [tvShow(9, { vote_average: 7.25, first_air_date: '2024-05-06' })] } });
+
+        const { body } = await get();
+
+        expect(body.body.items).toStrictEqual([
+            {
+                type: 'movie_list_item',
+                movie_id: 'tv_9',
+                poster_url: 'https://image.tmdb.org/t/p/w500/tv-poster-9.jpg',
+                title: { type: 'text', text_content: 'Show 9' },
+                subtitle: { type: 'text', text_content: '7.3 | 2024-05-06' },
+                action: { type: 'navigation_action', destination: 'movie_detail_screen', params: { movie_id: 'tv_9' } },
+            },
+        ]);
+    });
+
+    it('returns an empty list when no similar show has a poster', async () => {
+        fakeTmdb.respond({ '/tv/77/similar': { results: [tvShow(1, { poster_path: null })] } });
+
+        const { status, body } = await get();
+
+        expect(status).toBe(200);
+        expect(body.body.items).toEqual([]);
+    });
+
+    it('returns TV_NOT_FOUND when TMDB answers 404', async () => {
+        fakeTmdb.respond({});
+
+        const { status, body } = await get();
+
+        expect(status).toBe(404);
+        expect(body).toEqual(errorBody('TV_NOT_FOUND'));
+    });
+
+    it.each([
+        ['a show without a rating', { results: [tvShow(1, { vote_average: undefined })] }],
+        ['a show without a name', { results: [tvShow(1, { name: undefined })] }],
+        ['a response without results', {}],
+    ])('returns UPSTREAM_ERROR for %s', async (_label, similar) => {
+        fakeTmdb.respond({ '/tv/77/similar': similar });
+
+        const { status, body } = await get();
+
+        expect(status).toBe(502);
+        expect(body).toEqual(errorBody('UPSTREAM_ERROR'));
+    });
+
+    it.each([
+        ['absent', null, 'MISSING_PARAMETER'],
+        ['tv_', 'tv_', 'INVALID_PARAMETER'],
+        ['tv_abc', 'tv_abc', 'INVALID_PARAMETER'],
+        ['TV_77', 'TV_77', 'INVALID_PARAMETER'],
+    ] as const)('returns %s as %s without calling TMDB', async (_label, movieId, code) => {
+        const { status, body } = await get(movieId);
+
+        expect(status).toBe(400);
+        expect(body).toEqual(errorBody(code));
+        expect(fakeTmdb.requestedPaths()).toEqual([]);
+    });
+
+    it('ignores a tv_ id on the other lists', async () => {
+        fakeTmdb.respond({ '/trending/movie/week': trending });
+
+        const { status, body } = await get('tv_77', 'trending');
+
+        expect(status).toBe(200);
+        expect(body.toolbar.title.text_content).toBe('Trending Movies');
+        expect(fakeTmdb.requestedPaths()).toEqual(['/trending/movie/week']);
+    });
+});

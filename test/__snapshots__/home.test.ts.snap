@@ -415,7 +415,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
         "item_type": "movie_card",
         "items": [
           {
-            "movie_id": "500",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_500",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_500",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-500.jpg",
             "title": {
               "text_content": "Show 500",
@@ -424,7 +431,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "502",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_502",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_502",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-502.jpg",
             "title": {
               "text_content": "Show 502",
@@ -433,7 +447,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "503",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_503",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_503",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-503.jpg",
             "title": {
               "text_content": "Show 503",
@@ -442,7 +463,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "504",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_504",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_504",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-504.jpg",
             "title": {
               "text_content": "Show 504",
@@ -451,7 +479,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "505",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_505",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_505",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-505.jpg",
             "title": {
               "text_content": "Show 505",
@@ -460,7 +495,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "506",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_506",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_506",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-506.jpg",
             "title": {
               "text_content": "Show 506",
@@ -469,7 +511,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "507",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_507",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_507",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-507.jpg",
             "title": {
               "text_content": "Show 507",
@@ -478,7 +527,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "508",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_508",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_508",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-508.jpg",
             "title": {
               "text_content": "Show 508",
@@ -487,7 +543,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "509",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_509",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_509",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-509.jpg",
             "title": {
               "text_content": "Show 509",
@@ -496,7 +559,14 @@ exports[`GET /api/home > returns the home screen 1`] = `
             "type": "movie_card",
           },
           {
-            "movie_id": "510",
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_510",
+              },
+              "type": "navigation_action",
+            },
+            "movie_id": "tv_510",
             "poster_url": "https://image.tmdb.org/t/p/w500/tv-poster-510.jpg",
             "title": {
               "text_content": "Show 510",

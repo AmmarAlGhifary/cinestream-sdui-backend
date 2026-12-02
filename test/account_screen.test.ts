@@ -94,14 +94,11 @@ describe('GET /api/account_screen', () => {
             item_type: 'movie_card',
             items,
         });
-        const card = (id: string, poster: string | null, title: string) => ({
+        const movieCard = (id: string, poster: string | null, title: string) => ({
             type: 'movie_card',
             movie_id: id,
             poster_url: poster,
             title: text(title),
-        });
-        const movieCard = (id: string, poster: string | null, title: string) => ({
-            ...card(id, poster, title),
             action: { type: 'navigation_action', destination: 'movie_detail_screen', params: { movie_id: id } },
         });
         const expected = {
@@ -128,8 +125,8 @@ describe('GET /api/account_screen', () => {
                     ]),
                     header('Favorite TV shows'),
                     carousel('favorite_tv_carousel', [
-                        card('1399', 'https://image.tmdb.org/t/p/w500/show.jpg', 'A Show'),
-                        card('66', null, 'Posterless Show'),
+                        movieCard('tv_1399', 'https://image.tmdb.org/t/p/w500/show.jpg', 'A Show'),
+                        movieCard('tv_66', null, 'Posterless Show'),
                     ]),
                 ],
             },
@@ -137,11 +134,15 @@ describe('GET /api/account_screen', () => {
         expect(JSON.stringify(body)).toBe(JSON.stringify(expected));
     });
 
-    it('gives TV cards no action key', async () => {
+    it('gives TV cards a tv_ id and the action that opens the TV detail screen', async () => {
         const [, , , , tv] = await children();
 
-        expect(tv.items).toHaveLength(2);
-        expect(tv.items.some((item: object) => 'action' in item)).toBe(false);
+        expect(tv.items.map((item: any) => [item.movie_id, item.action])).toEqual(
+            ['tv_1399', 'tv_66'].map((id) => [
+                id,
+                { type: 'navigation_action', destination: 'movie_detail_screen', params: { movie_id: id } },
+            ]),
+        );
     });
 
     it('never sends the email', async () => {

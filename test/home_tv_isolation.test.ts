@@ -104,7 +104,7 @@ describe('GET /api/home with malformed TV items', () => {
         const { status, body } = await invoke(handler);
 
         expect(status).toBe(200);
-        expect(tvCards(body)).toEqual(['9', '10']);
+        expect(tvCards(body)).toEqual(['tv_9', 'tv_10']);
         expect(warnings.some((line) => line.includes('skipped 9/13 shows without an id or a name'))).toBe(true);
     });
 
@@ -124,7 +124,7 @@ describe('GET /api/home with malformed TV items', () => {
 
         const { body } = await invoke(handler);
 
-        expect(tvCards(body)).toEqual(Array.from({ length: 10 }, (_, i) => String(100 + i)));
+        expect(tvCards(body)).toEqual(Array.from({ length: 10 }, (_, i) => `tv_${100 + i}`));
     });
 
     it('still fails the screen for a malformed movie', async () => {
