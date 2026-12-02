@@ -9,6 +9,12 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+### Added
+
+- The home screen has a "Latest TV Shows" row after "Coming Soon": a section header with no "See All" and a
+  `tv_carousel` of up to 10 shows that are on the air, from TMDB. Shows without a poster are skipped, the
+  cards have no action (there is no TV detail screen), and the row is left out when there are no shows.
+
 ## [1.5.0] - 2026-12-01
 
 ### Added

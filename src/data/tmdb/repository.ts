@@ -2,20 +2,24 @@ import type { AxiosError } from 'axios';
 import { PLAYBACK_METADATA_TIMEOUT_MS, TMDB_BASE_URL, getTmdbApiKey } from '../../config/tmdb';
 import { AppError } from '../../errors/appError';
 import { tmdbGet, type TmdbRequestOptions } from './client';
-import type { TmdbMovie, TmdbMovieDetail, TmdbMoviePage } from './dtos';
+import type { TmdbMovie, TmdbMovieDetail, TmdbTvShow } from './dtos';
 import { requireMovieFields } from './validate';
 
 export function endpoint(path: string): string {
     return `${TMDB_BASE_URL}${path}?api_key=${getTmdbApiKey()}`;
 }
 
-async function getMovies(url: string): Promise<TmdbMovie[]> {
-    const response = await tmdbGet<TmdbMoviePage>(url);
+async function getResults<T>(url: string): Promise<T[]> {
+    const response = await tmdbGet<{ results: T[] }>(url);
     const results = response.data?.results;
     if (!Array.isArray(results)) {
         throw new AppError("UPSTREAM_ERROR", { detail: "TMDB response has no results array" });
     }
     return results;
+}
+
+function getMovies(url: string): Promise<TmdbMovie[]> {
+    return getResults<TmdbMovie>(url);
 }
 
 /** For requests about one movie, where a TMDB 404 means the movie does not exist. */
@@ -36,6 +40,11 @@ export function getTrending(): Promise<TmdbMovie[]> {
 
 export function getUpcoming(): Promise<TmdbMovie[]> {
     return getMovies(endpoint('/movie/upcoming'));
+}
+
+/** TV shows that have an episode airing in the coming week. */
+export function getOnTheAirTv(): Promise<TmdbTvShow[]> {
+    return getResults<TmdbTvShow>(endpoint('/tv/on_the_air'));
 }
 
 export async function getMovie(movieId: string, options?: TmdbRequestOptions): Promise<TmdbMovieDetail> {
