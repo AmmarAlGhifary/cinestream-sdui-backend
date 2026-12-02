@@ -9,6 +9,8 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-02
+
 ### Added
 
 - A TV detail screen, with no client change. A TV show is addressed as `movie_id` `tv_<id>` (for example
@@ -25,6 +27,8 @@ body root type the Android client does not support yet) is a major version.
 - TV show cards on the home screen (`tv_carousel`) and the account screen (`favorite_tv_carousel`) now have
   the `movie_id` `tv_<id>` and a navigation action that opens the TV detail screen. They had the plain id and
   no action. Cards on the home, similar and list screens never have a null poster: shows without one are skipped.
+- A malformed entry in a show's similar results (for example one without a name) is skipped with a warning
+  instead of failing the TV detail screen or the Similar Shows list.
 
 ## [1.6.0] - 2026-12-02
 
@@ -165,7 +169,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.6.0...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.7.0...develop
+[1.7.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.7.0
 [1.6.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.6.0
 [1.5.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.5.0
 [1.4.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.4.0
