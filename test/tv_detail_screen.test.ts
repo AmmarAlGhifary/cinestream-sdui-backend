@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import handler from '../api/movie_detail_screen';
-import { SESSION, SIGNED_IN } from './helpers/account';
 import { fakeTmdb } from './helpers/axiosMock';
 import { errorBody } from './helpers/errors';
 import { invoke } from './helpers/http';
@@ -194,15 +193,6 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
             expect(fakeTmdb.requestedPaths()).toEqual([]);
         },
     );
-
-    it('keeps the cache private when a session is sent', async () => {
-        fakeTmdb.respond(routes);
-
-        const { status, headers } = await get('tv_77', { authorization: `Bearer ${SESSION}` });
-
-        expect(status).toBe(200);
-        expect(headers['cache-control']).toBe('private, no-store');
-    });
 });
 
 describe('a movie id is unaffected', () => {

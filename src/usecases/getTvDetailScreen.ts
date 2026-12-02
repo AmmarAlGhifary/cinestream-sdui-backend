@@ -4,12 +4,13 @@ import { logger } from '../logging/logger';
 import { logMissingImages } from '../logging/missingImages';
 import { buildTvDetailScreen } from '../screens/tvDetailScreen';
 import { tvContentId } from '../screens/shared';
+import { favoriteState } from './favoriteState';
 import type { MovieDetailResult } from './getMovieDetailScreen';
 
 const SIMILAR_LIMIT = 10;
 
 /** @param tvId the show's TMDB id, as digits. */
-export async function getTvDetailScreen(tvId: string, _sessionId?: string): Promise<MovieDetailResult> {
+export async function getTvDetailScreen(tvId: string, sessionId?: string): Promise<MovieDetailResult> {
     const contentId = tvContentId(tvId);
     logger.info(`Fetching details for show: ${contentId}`);
 
@@ -23,9 +24,10 @@ export async function getTvDetailScreen(tvId: string, _sessionId?: string): Prom
     const similar = similarShows.filter(hasPoster).slice(0, SIMILAR_LIMIT);
     requireTvFields(similar);
 
-    // The favorite state is not read yet, so the heart always starts empty.
-    const detailScreen = buildTvDetailScreen(contentId, show, similar, false);
+    const { isFavorite, sessionInvalid } = await favoriteState({ kind: "tv", id: tvId }, sessionId);
+
+    const detailScreen = buildTvDetailScreen(contentId, show, similar, isFavorite);
 
     logger.info(`Successfully generated Detail blueprint for ${contentId}`);
-    return { screen: detailScreen, sessionInvalid: false };
+    return { screen: detailScreen, sessionInvalid };
 }

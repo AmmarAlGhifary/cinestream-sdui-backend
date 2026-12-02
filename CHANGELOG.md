@@ -16,6 +16,8 @@ body root type the Android client does not support yet) is a major version.
   returns the movie detail layout with the show's rating, first air date and season count, the overview, a
   "Similar Shows" row with "See All" (left out when there are none), and the favorite heart and share button.
 - `GET /api/movie_list_screen?list_type=similar&movie_id=tv_<id>` returns the similar shows as a list.
+- `POST /api/favorite` accepts `movie_id` `tv_<id>` to favorite or unfavorite a show, and the TV detail
+  screen's heart shows whether the signed-in user saved it, with the same session handling as for movies.
 - The error code `TV_NOT_FOUND` (404), the show counterpart of `MOVIE_NOT_FOUND`.
 
 ### Changed
