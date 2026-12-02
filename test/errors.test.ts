@@ -10,7 +10,8 @@ import list from '../api/movie_list_screen';
 import notFound from '../api/not_found';
 import search from '../api/search';
 import playback from '../api/v1/playback';
-import { ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
+import { AppError, ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
+import { withErrorHandling } from '../src/http/withErrorHandling';
 import { errorBody } from './helpers/errors';
 import { SIGN_IN_BODY, SIGNING_KEY } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
@@ -40,6 +41,7 @@ const TABLE: [ErrorCode, number, boolean, number | undefined, string, string][] 
     ['SESSION_EXPIRED', 401, false, undefined, 'Session expired', 'Please sign in again to keep using favorites.'],
     ['SIGN_IN_FAILED', 401, false, undefined, "Sign-in didn't finish", "We couldn't complete sign-in. Please try again."],
     ['INVALID_MEDIA_ID', 400, false, undefined, 'Video unavailable', "We couldn't start this video. Please go back and try again."],
+    ['TV_NOT_FOUND', 404, false, undefined, 'Show not found', "We couldn't find this show. It may have been removed."],
 ];
 
 interface Scenario {
@@ -86,6 +88,8 @@ const SCENARIOS: Record<ErrorCode, Scenario> = {
         },
     },
     INVALID_MEDIA_ID: { handler: playback, query: { mediaId: 'tmdb_abc' } },
+    // Stands in until a route can reach it.
+    TV_NOT_FOUND: { handler: withErrorHandling({ route: 'tv' }, () => { throw new AppError('TV_NOT_FOUND'); }) },
 };
 
 /** Codes that are decided before TMDB is contacted. */

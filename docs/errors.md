@@ -61,6 +61,7 @@ A `-` in the `Retry-After` column means the header is not listed for that code.
 | `SESSION_EXPIRED`       | 401    | false     | -                     | Session expired       | Please sign in again to keep using favorites.                       | The session is malformed, or TMDB rejects it                                                                                          |
 | `SIGN_IN_FAILED`        | 401    | false     | -                     | Sign-in didn't finish | We couldn't complete sign-in. Please try again.                     | `sign_in_secret` doesn't match the request token, or TMDB rejects the token or the account                                            |
 | `INVALID_MEDIA_ID`      | 400    | false     | -                     | Video unavailable     | We couldn't start this video. Please go back and try again.         | The playback `mediaId` doesn't match [its rule](#playback)                                                                            |
+| `TV_NOT_FOUND`          | 404    | false     | -                     | Show not found        | We couldn't find this show. It may have been removed.               | TMDB returns 404 for the show on the TV detail screen or the similar shows list                                                       |
 
 ## Methods
 

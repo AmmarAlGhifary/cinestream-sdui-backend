@@ -19,7 +19,8 @@ export type ErrorCode =
     | "SIGN_IN_REQUIRED"
     | "SESSION_EXPIRED"
     | "SIGN_IN_FAILED"
-    | "INVALID_MEDIA_ID";
+    | "INVALID_MEDIA_ID"
+    | "TV_NOT_FOUND";
 
 export interface ErrorSpec {
     readonly status: number;
@@ -133,6 +134,12 @@ export const ERROR_CATALOG: Readonly<Record<ErrorCode, ErrorSpec>> = Object.free
         retryable: false,
         title: "Video unavailable",
         message: "We couldn't start this video. Please go back and try again.",
+    }),
+    TV_NOT_FOUND: entry({
+        status: 404,
+        retryable: false,
+        title: "Show not found",
+        message: "We couldn't find this show. It may have been removed.",
     }),
 });
 
