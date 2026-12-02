@@ -1,9 +1,10 @@
 import type { TmdbMovie } from '../data/tmdb/dtos';
-import { getSimilar, getTrending, getUpcoming } from '../data/tmdb/repository';
-import { requireMovieFields } from '../data/tmdb/validate';
+import { getSimilar, getSimilarTv, getTrending, getUpcoming } from '../data/tmdb/repository';
+import { hasPoster, requireMovieFields, requireTvFields } from '../data/tmdb/validate';
+import type { ContentId } from '../http/params';
 import { logger } from '../logging/logger';
 import { logMissingImages } from '../logging/missingImages';
-import { buildMovieListScreen } from '../screens/movieListScreen';
+import { buildMovieListScreen, buildTvListScreen } from '../screens/movieListScreen';
 import type { Screen } from '../sdui/models';
 
 export type ListType = "trending" | "upcoming" | "similar";
@@ -31,13 +32,35 @@ export function isListType(value: unknown): value is ListType {
     return typeof value === "string" && Object.hasOwn(LIST_SOURCES, value);
 }
 
-/** `movieId` is required by the "similar" list, already validated, and unused by the others. */
+async function getSimilarShowsScreen(tvId: string): Promise<Screen> {
+    const shows = await getSimilarTv(tvId);
+
+    logMissingImages('list similar shows', shows);
+
+    // A card has no placeholder for a missing poster, so those shows are left out.
+    const withPoster = shows.filter(hasPoster);
+    requireTvFields(withPoster, { rating: true });
+
+    const listScreen = buildTvListScreen("Similar Shows", withPoster);
+
+    logger.info('Successfully generated List blueprint for similar shows', { items: withPoster.length });
+    return listScreen;
+}
+
+/**
+ * `content` is required by the "similar" list, already validated, and unused by
+ * the others. A TV show gets the list of similar shows.
+ */
 export async function getMovieListScreen(
     listType: ListType,
-    movieId?: string,
+    content?: ContentId,
 ): Promise<Screen> {
+    if (listType === "similar" && content?.kind === "tv") {
+        return getSimilarShowsScreen(content.id);
+    }
+
     const { pageTitle, fetch } = LIST_SOURCES[listType];
-    const movies = await fetch(movieId);
+    const movies = await fetch(content?.id);
 
     logMissingImages(`list ${listType}`, movies);
 

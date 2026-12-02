@@ -16,6 +16,33 @@ export function isTvShow(show: unknown): show is { id: number; name: string; pos
     return typeof id === "number" && Number.isFinite(id) && typeof name === "string" && name !== "";
 }
 
+/** Whether a movie or show has a poster; a card for one without it would have a broken image. */
+export function hasPoster(show: { poster_path?: unknown }): boolean {
+    return typeof show.poster_path === "string" && show.poster_path !== "";
+}
+
+/**
+ * Throw `UPSTREAM_ERROR` unless every show has what its screen cannot be built
+ * without: an `id` and a `name`, plus a numeric `vote_average` when `rating`
+ * is set. Check only the shows that are actually shown.
+ */
+export function requireTvFields(shows: unknown[], { rating = false } = {}) {
+    const usable = shows.every(
+        (show) => isTvShow(show) && (!rating || typeof (show as { vote_average?: unknown }).vote_average === "number"),
+    );
+    if (!usable) {
+        throw new AppError("UPSTREAM_ERROR", { detail: "TMDB returned a show without the expected fields" });
+    }
+}
+
+/** `requireTvFields` with a rating, plus the season count that the detail screen shows. */
+export function requireTvDetailFields(show: unknown) {
+    requireTvFields([show], { rating: true });
+    if (!Number.isInteger((show as { number_of_seasons?: unknown }).number_of_seasons)) {
+        throw new AppError("UPSTREAM_ERROR", { detail: "TMDB returned a show without a season count" });
+    }
+}
+
 /**
  * Throw `UPSTREAM_ERROR` unless every movie has what its screen cannot be built
  * without: an `id`, plus a numeric `vote_average` when `rating` is set.

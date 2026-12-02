@@ -1,11 +1,10 @@
-import { getFavoriteState } from '../data/tmdb/accountRepository';
 import { getMovie, getSimilar } from '../data/tmdb/repository';
 import { requireMovieFields } from '../data/tmdb/validate';
-import { AppError } from '../errors/appError';
 import { logger } from '../logging/logger';
 import { logMissingImages } from '../logging/missingImages';
 import { buildMovieDetailScreen } from '../screens/movieDetailScreen';
 import type { Screen } from '../sdui/models';
+import { favoriteState } from './favoriteState';
 
 const SIMILAR_LIMIT = 10;
 
@@ -13,22 +12,6 @@ export interface MovieDetailResult {
     screen: Screen;
     /** A session was sent and TMDB rejected it, so the screen is the signed-out one. */
     sessionInvalid: boolean;
-}
-
-/** A rejected session never fails the screen; other failures do. */
-async function favoriteState(movieId: string, sessionId: string | undefined) {
-    if (sessionId === undefined) {
-        return { isFavorite: false, sessionInvalid: false };
-    }
-    try {
-        return { isFavorite: await getFavoriteState(movieId, sessionId), sessionInvalid: false };
-    } catch (error) {
-        if (error instanceof AppError && error.code === "SESSION_EXPIRED") {
-            logger.warn(`Invalid session on detail ${movieId}, rendering signed out`);
-            return { isFavorite: false, sessionInvalid: true };
-        }
-        throw error;
-    }
 }
 
 export async function getMovieDetailScreen(movieId: string, sessionId?: string): Promise<MovieDetailResult> {
@@ -43,7 +26,7 @@ export async function getMovieDetailScreen(movieId: string, sessionId?: string):
     const similar = similarMovies.slice(0, SIMILAR_LIMIT);
     requireMovieFields(similar);
 
-    const { isFavorite, sessionInvalid } = await favoriteState(movieId, sessionId);
+    const { isFavorite, sessionInvalid } = await favoriteState({ kind: "movie", id: movieId }, sessionId);
 
     const detailScreen = buildMovieDetailScreen(movieId, movie, similar, isFavorite);
 

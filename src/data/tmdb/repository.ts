@@ -2,8 +2,8 @@ import type { AxiosError } from 'axios';
 import { PLAYBACK_METADATA_TIMEOUT_MS, TMDB_BASE_URL, getTmdbApiKey } from '../../config/tmdb';
 import { AppError } from '../../errors/appError';
 import { tmdbGet, type TmdbRequestOptions } from './client';
-import type { TmdbMovie, TmdbMovieDetail, TmdbTvShow } from './dtos';
-import { requireMovieFields } from './validate';
+import type { TmdbMovie, TmdbMovieDetail, TmdbTvDetail, TmdbTvShow } from './dtos';
+import { requireMovieFields, requireTvDetailFields } from './validate';
 
 export function endpoint(path: string): string {
     return `${TMDB_BASE_URL}${path}?api_key=${getTmdbApiKey()}`;
@@ -34,6 +34,18 @@ export async function forMovie<T>(request: () => Promise<T>): Promise<T> {
     }
 }
 
+/** For requests about one TV show, where a TMDB 404 means the show does not exist. */
+export async function forTv<T>(request: () => Promise<T>): Promise<T> {
+    try {
+        return await request();
+    } catch (error) {
+        if ((error as AxiosError).response?.status === 404) {
+            throw new AppError("TV_NOT_FOUND", { cause: error });
+        }
+        throw error;
+    }
+}
+
 export function getTrending(): Promise<TmdbMovie[]> {
     return getMovies(endpoint('/trending/movie/week'));
 }
@@ -53,6 +65,16 @@ export async function getMovie(movieId: string, options?: TmdbRequestOptions): P
     );
     requireMovieFields([response.data], { rating: true });
     return response.data;
+}
+
+export async function getTv(tvId: string): Promise<TmdbTvDetail> {
+    const response = await forTv(() => tmdbGet<TmdbTvDetail>(endpoint(`/tv/${encodeURIComponent(tvId)}`)));
+    requireTvDetailFields(response.data);
+    return response.data;
+}
+
+export function getSimilarTv(tvId: string): Promise<TmdbTvShow[]> {
+    return forTv(() => getResults<TmdbTvShow>(endpoint(`/tv/${encodeURIComponent(tvId)}/similar`)));
 }
 
 /**

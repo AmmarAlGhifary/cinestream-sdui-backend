@@ -1,6 +1,6 @@
 import type { TmdbTvShow } from '../data/tmdb/dtos';
 import { getOnTheAirTv, getTrending, getUpcoming } from '../data/tmdb/repository';
-import { isTvShow, requireMovieFields } from '../data/tmdb/validate';
+import { hasPoster, isTvShow, requireMovieFields } from '../data/tmdb/validate';
 import { AppError } from '../errors/appError';
 import { logger } from '../logging/logger';
 import { logMissingImages } from '../logging/missingImages';
@@ -9,10 +9,6 @@ import { displayTitle } from '../screens/shared';
 import type { Screen } from '../sdui/models';
 
 const CAROUSEL_SIZE = 10;
-
-function hasPoster(show: TmdbTvShow): boolean {
-    return typeof show.poster_path === "string" && show.poster_path !== "";
-}
 
 /**
  * The shows for the Latest TV Shows row. The row is optional, so this never

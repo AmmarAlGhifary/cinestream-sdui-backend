@@ -40,6 +40,7 @@ const TABLE: [ErrorCode, number, boolean, number | undefined, string, string][] 
     ['SESSION_EXPIRED', 401, false, undefined, 'Session expired', 'Please sign in again to keep using favorites.'],
     ['SIGN_IN_FAILED', 401, false, undefined, "Sign-in didn't finish", "We couldn't complete sign-in. Please try again."],
     ['INVALID_MEDIA_ID', 400, false, undefined, 'Video unavailable', "We couldn't start this video. Please go back and try again."],
+    ['TV_NOT_FOUND', 404, false, undefined, 'Show not found', "We couldn't find this show. It may have been removed."],
 ];
 
 interface Scenario {
@@ -86,6 +87,7 @@ const SCENARIOS: Record<ErrorCode, Scenario> = {
         },
     },
     INVALID_MEDIA_ID: { handler: playback, query: { mediaId: 'tmdb_abc' } },
+    TV_NOT_FOUND: { handler: detail, query: { movie_id: 'tv_42' }, arrange: () => fakeTmdb.failStatus(404) },
 };
 
 /** Codes that are decided before TMDB is contacted. */

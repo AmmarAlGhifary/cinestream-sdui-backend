@@ -3,7 +3,6 @@ import {
     appBar,
     button,
     column,
-    favoriteCard,
     featuredHero,
     iconButton,
     movieCarousel,
@@ -13,8 +12,8 @@ import {
     text,
     textButton,
 } from '../sdui/builders';
-import type { ColumnChild, FavoriteCard, Screen } from '../sdui/models';
-import { APP_TITLE, backdropUrl, displayTitle, posterUrl, toMovieCard } from './shared';
+import type { ColumnChild, Screen } from '../sdui/models';
+import { APP_TITLE, backdropUrl, displayTitle, toMovieCard, toTvCard } from './shared';
 
 export interface HomeContent {
     hero: TmdbMovie;
@@ -26,11 +25,6 @@ export interface HomeContent {
 
 function seeAll(listType: "trending" | "upcoming") {
     return textButton("See All", navigate("movie_list_screen", { list_type: listType }));
-}
-
-/** No action: there is no TV detail screen, and a TV id is not a movie id. */
-function toTvCard(show: TmdbTvShow): FavoriteCard {
-    return favoriteCard(show.id.toString(), posterUrl(show.poster_path), show.name);
 }
 
 /** Nothing at all when there are no shows, not even the header. */
