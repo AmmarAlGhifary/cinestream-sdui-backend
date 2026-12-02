@@ -1,6 +1,6 @@
 import type { TmdbMovie } from '../data/tmdb/dtos';
 import { getSimilar, getSimilarTv, getTrending, getUpcoming } from '../data/tmdb/repository';
-import { hasPoster, requireMovieFields, requireTvFields } from '../data/tmdb/validate';
+import { requireMovieFields, usableTvShows } from '../data/tmdb/validate';
 import type { ContentId } from '../http/params';
 import { logger } from '../logging/logger';
 import { logMissingImages } from '../logging/missingImages';
@@ -37,13 +37,12 @@ async function getSimilarShowsScreen(tvId: string): Promise<Screen> {
 
     logMissingImages('list similar shows', shows);
 
-    // A card has no placeholder for a missing poster, so those shows are left out.
-    const withPoster = shows.filter(hasPoster);
-    requireTvFields(withPoster, { rating: true });
+    // A card has no placeholder for a missing poster, so those shows are left out too.
+    const usable = usableTvShows('list similar shows', shows, { rating: true });
 
-    const listScreen = buildTvListScreen("Similar Shows", withPoster);
+    const listScreen = buildTvListScreen("Similar Shows", usable);
 
-    logger.info('Successfully generated List blueprint for similar shows', { items: withPoster.length });
+    logger.info('Successfully generated List blueprint for similar shows', { items: usable.length });
     return listScreen;
 }
 

@@ -1,5 +1,5 @@
 import { getSimilarTv, getTv } from '../data/tmdb/repository';
-import { hasPoster, requireTvFields } from '../data/tmdb/validate';
+import { usableTvShows } from '../data/tmdb/validate';
 import { logger } from '../logging/logger';
 import { logMissingImages } from '../logging/missingImages';
 import { buildTvDetailScreen } from '../screens/tvDetailScreen';
@@ -20,9 +20,8 @@ export async function getTvDetailScreen(tvId: string, sessionId?: string): Promi
     logMissingImages(`detail ${contentId}`, [show], ['poster_path', 'backdrop_path']);
     logMissingImages(`detail ${contentId} similar`, similarShows);
 
-    // Skip shows without a poster before taking the first ten, so the row stays full.
-    const similar = similarShows.filter(hasPoster).slice(0, SIMILAR_LIMIT);
-    requireTvFields(similar);
+    // Skip unusable shows before taking the first ten, so the row stays full.
+    const similar = usableTvShows(`detail ${contentId} similar`, similarShows).slice(0, SIMILAR_LIMIT);
 
     const { isFavorite, sessionInvalid } = await favoriteState({ kind: "tv", id: tvId }, sessionId);
 

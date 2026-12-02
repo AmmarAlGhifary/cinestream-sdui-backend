@@ -1,4 +1,6 @@
 import { AppError } from '../../errors/appError';
+import { logger } from '../../logging/logger';
+import type { TmdbTvShow } from './dtos';
 
 /** The fields checked, on a movie or TV show. */
 interface Shown {
@@ -19,6 +21,24 @@ export function isTvShow(show: unknown): show is { id: number; name: string; pos
 /** Whether a movie or show has a poster; a card for one without it would have a broken image. */
 export function hasPoster(show: { poster_path?: unknown }): boolean {
     return typeof show.poster_path === "string" && show.poster_path !== "";
+}
+
+/**
+ * The entries of a TMDB list that a card can be made from: an object with an
+ * id and a name (and a numeric rating when `rating` is set), then a poster.
+ * Anything else is left out, and one warning counts the entries that were
+ * malformed, so a single bad entry never fails the screen.
+ */
+export function usableTvShows(label: string, shows: unknown[], { rating = false } = {}): TmdbTvShow[] {
+    const complete = shows.filter(
+        (show) => isTvShow(show) && (!rating || typeof (show as { vote_average?: unknown }).vote_average === "number"),
+    ) as TmdbTvShow[];
+    if (complete.length < shows.length) {
+        logger.warn(
+            `${label}: skipped ${shows.length - complete.length}/${shows.length} shows without an id, a name${rating ? " or a rating" : ""}`,
+        );
+    }
+    return complete.filter(hasPoster);
 }
 
 /**

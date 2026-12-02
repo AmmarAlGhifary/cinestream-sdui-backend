@@ -9,8 +9,8 @@ A small TypeScript backend-for-frontend on Vercel. It turns movie data from TMDB
 | GET    | `/`                        | Status page                                                                    |
 | GET    | `/api/index`               | Health check JSON                                                              |
 | GET    | `/api/home`                | Home screen: featured, trending and upcoming movies                            |
-| GET    | `/api/movie_detail_screen` | One movie and similar ones (`movie_id`; Bearer optional, for favorite state)   |
-| GET    | `/api/movie_list_screen`   | Movie list (`list_type`: `trending`, `upcoming`, or `similar` with `movie_id`) |
+| GET    | `/api/movie_detail_screen` | One movie and similar ones (`movie_id`, or `tv_<id>` for a show; Bearer optional) |
+| GET    | `/api/movie_list_screen`   | Movie list (`list_type`: `trending`, `upcoming`, or `similar` with `movie_id`, which may be `tv_<id>`) |
 | GET    | `/api/search`              | Search results (`query`)                                                       |
 | GET    | `/api/account_screen`      | Profile and favorites (Bearer)                                                 |
 | GET    | `/api/v1/playback/:mediaId` | Playback session for the player (`network`, `lang`)                            |
