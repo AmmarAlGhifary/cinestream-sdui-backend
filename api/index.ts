@@ -9,7 +9,7 @@ export default withErrorHandling(
         res.status(200).json({
             status: "ok",
             message: "CineStream SDUI BFF is running!",
-            version: "1.5.0",
+            version: "1.6.0",
             environment: process.env.VERCEL_ENV || "development",
             maintenance: isMaintenanceMode(),
             timestamp: new Date().toISOString(),
