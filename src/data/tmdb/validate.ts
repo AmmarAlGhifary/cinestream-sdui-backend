@@ -7,6 +7,16 @@ interface Shown {
 }
 
 /**
+ * Whether a TV list entry has what a card needs: an object with a numeric `id`
+ * and a non-empty `name`. The TV row is optional, so the caller skips an entry
+ * that fails this check instead of failing the screen.
+ */
+export function isTvShow(show: unknown): show is { id: number; name: string; poster_path?: unknown } {
+    const { id, name } = (show ?? {}) as { id?: unknown; name?: unknown };
+    return typeof id === "number" && Number.isFinite(id) && typeof name === "string" && name !== "";
+}
+
+/**
  * Throw `UPSTREAM_ERROR` unless every movie has what its screen cannot be built
  * without: an `id`, plus a numeric `vote_average` when `rating` is set.
  * Check only the movies that are actually shown.

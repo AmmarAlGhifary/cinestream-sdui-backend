@@ -9,6 +9,21 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-02
+
+### Added
+
+- The home screen has a "Latest TV Shows" row after "Coming Soon": a section header with no "See All" and a
+  `tv_carousel` of up to 10 shows that are on the air, from TMDB. Shows without a poster are skipped, the
+  cards have no action (there is no TV detail screen), and the row is left out when there are no shows.
+  The row is optional: if the TV request fails or a show is unusable, the home screen is still returned
+  without it (or without that show), and a warning is logged.
+
+### Changed
+
+- The home screen asks TMDB for trending, upcoming and TV shows at the same time instead of one after the
+  other. Errors for trending and upcoming are unchanged.
+
 ## [1.5.0] - 2026-12-01
 
 ### Added
@@ -133,7 +148,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.5.0...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.6.0...develop
+[1.6.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.6.0
 [1.5.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.5.0
 [1.4.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.4.0
 [1.3.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.3.0
