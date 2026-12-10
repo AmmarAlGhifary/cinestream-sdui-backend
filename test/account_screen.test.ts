@@ -58,12 +58,21 @@ async function children(overrides: Record<string, unknown> = {}) {
     return body.body.children;
 }
 
-function expectError(response: Awaited<ReturnType<typeof invoke>>, code: ErrorCode, extra: Record<string, string> = {}) {
+/** On every response the handler itself answers; 405 and maintenance come before it. */
+const NEGOTIATED = { vary: 'X-SDUI-Schema, X-Blueprint-Version', 'x-sdui-schema': '1' };
+
+function expectError(
+    response: Awaited<ReturnType<typeof invoke>>,
+    code: ErrorCode,
+    extra: Record<string, string> = {},
+    negotiated: Record<string, string> = NEGOTIATED,
+) {
     expect(response.status).toBe(ERROR_CATALOG[code].status);
     expect(response.body).toStrictEqual(errorBody(code));
     expect(response.headers).toStrictEqual({
         'content-type': 'application/json; charset=utf-8',
         'cache-control': 'no-store',
+        ...negotiated,
         ...extra,
     });
 }
@@ -77,7 +86,7 @@ describe('GET /api/account_screen', () => {
         const { status, body, headers } = await get();
 
         expect(status).toBe(200);
-        expect(headers).toStrictEqual({ 'cache-control': 'private, no-store' });
+        expect(headers).toStrictEqual({ ...NEGOTIATED, 'cache-control': 'private, no-store' });
         expect(body).toMatchSnapshot();
     });
 
@@ -269,7 +278,7 @@ describe('account screen TMDB calls', () => {
         const { status, headers } = await get(SIGNED_IN, 'HEAD');
 
         expect(status).toBe(200);
-        expect(headers).toStrictEqual({ 'cache-control': 'private, no-store' });
+        expect(headers).toStrictEqual({ ...NEGOTIATED, 'cache-control': 'private, no-store' });
     });
 });
 
@@ -357,12 +366,12 @@ describe('account screen errors', () => {
     it('is closed during maintenance', async () => {
         vi.stubEnv('MAINTENANCE_MODE', 'true');
 
-        expectError(await get(), 'MAINTENANCE', { 'retry-after': '300' });
+        expectError(await get(), 'MAINTENANCE', { 'retry-after': '300' }, {});
         expect(fakeTmdb.calls()).toEqual([]);
     });
 
     it.each(['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])('rejects %s', async (method) => {
-        expectError(await get(SIGNED_IN, method), 'METHOD_NOT_ALLOWED', { allow: 'GET, HEAD' });
+        expectError(await get(SIGNED_IN, method), 'METHOD_NOT_ALLOWED', { allow: 'GET, HEAD' }, {});
         expect(fakeTmdb.calls()).toEqual([]);
     });
 

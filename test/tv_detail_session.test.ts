@@ -13,6 +13,9 @@ const STATES = '/tv/77/account_states';
 const tvRoutes = { '/tv/77': tvDetail, '/tv/77/similar': similarTv };
 const states = (favorite: boolean) => ({ ...tvRoutes, [STATES]: { id: 77, favorite, rated: false } });
 
+/** The handler's own responses say what they vary on and which format was negotiated. */
+const NEGOTIATED = { vary: 'X-SDUI-Schema, X-Blueprint-Version', 'x-sdui-schema': '1' };
+
 const get = (headers: Record<string, string> = {}) => invoke(handler, { movie_id: 'tv_77' }, '/', { headers });
 
 const heart = (body: any) => body.toolbar.actions[0];
@@ -39,7 +42,7 @@ describe('GET /api/movie_detail_screen for a TV show with a session', () => {
 
         expect(response.status).toBe(200);
         expect(heart(response.body)).toStrictEqual(button('favorite_border', true));
-        expect(response.headers).toStrictEqual({});
+        expect(response.headers).toStrictEqual(NEGOTIATED);
         expect(fakeTmdb.requestedPaths()).toEqual(['/tv/77', '/tv/77/similar']);
     });
 
@@ -53,7 +56,7 @@ describe('GET /api/movie_detail_screen for a TV show with a session', () => {
 
         expect(response.status).toBe(200);
         expect(heart(response.body)).toStrictEqual(button(icon, !isFavorite));
-        expect(response.headers).toStrictEqual({ 'cache-control': 'private, no-store' });
+        expect(response.headers).toStrictEqual({ ...NEGOTIATED, 'cache-control': 'private, no-store' });
         expect(fakeTmdb.calls()[2]).toStrictEqual({ method: 'GET', path: STATES, query: { session_id: SESSION } });
         expect(fakeTmdb.calls()).toHaveLength(3);
     });
@@ -68,7 +71,7 @@ describe('GET /api/movie_detail_screen for a TV show with a session', () => {
         expect(signedIn).toStrictEqual(signedOut);
     });
 
-    const invalidHeaders = { 'cache-control': 'private, no-store', 'x-session-invalid': 'true' };
+    const invalidHeaders = { ...NEGOTIATED, 'cache-control': 'private, no-store', 'x-session-invalid': 'true' };
 
     it.each([
         [401, 3],

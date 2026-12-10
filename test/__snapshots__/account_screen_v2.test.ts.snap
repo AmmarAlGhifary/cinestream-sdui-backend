@@ -1,0 +1,865 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GET /api/account_screen as Blueprint v2 > returns the account screen with favorite movies and shows 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "children": [
+          {
+            "content_description": "answer fan",
+            "fallback": {
+              "color": "@primary",
+              "text": "AF",
+            },
+            "id": "profile_avatar",
+            "modifier": {
+              "alignment": "center",
+              "height": {
+                "type": "exact",
+                "value": 96,
+              },
+              "width": {
+                "type": "exact",
+                "value": 96,
+              },
+            },
+            "scale": "crop",
+            "shape": "circle",
+            "type": "image",
+            "url": "https://image.tmdb.org/t/p/w185/avatar.jpg",
+          },
+          {
+            "id": "profile_gap",
+            "size": 12,
+            "type": "spacer",
+          },
+          {
+            "id": "profile_username",
+            "modifier": {
+              "alignment": "center",
+            },
+            "style": "title",
+            "text": "answer fan",
+            "type": "text",
+          },
+        ],
+        "id": "profile",
+        "modifier": {
+          "padding": {
+            "all": 16,
+          },
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "column",
+      },
+      {
+        "id": "favorite_movie_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Favorite movies",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "42",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "The Answer",
+                    "id": "favorite_movie_42_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/answer.jpg",
+                  },
+                  {
+                    "id": "favorite_movie_42_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "The Answer",
+                    "type": "text",
+                  },
+                ],
+                "id": "favorite_movie_42_column",
+                "type": "column",
+              },
+            ],
+            "id": "favorite_movie_42",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "7",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "No Poster",
+                    "fallback": {
+                      "color": "@surface_container_high",
+                      "text": "NP",
+                    },
+                    "id": "favorite_movie_7_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": null,
+                  },
+                  {
+                    "id": "favorite_movie_7_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "No Poster",
+                    "type": "text",
+                  },
+                ],
+                "id": "favorite_movie_7_column",
+                "type": "column",
+              },
+            ],
+            "id": "favorite_movie_7",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "favorite_movie_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+      {
+        "id": "favorite_tv_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Favorite TV shows",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_1399",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "A Show",
+                    "id": "favorite_tv_tv_1399_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/show.jpg",
+                  },
+                  {
+                    "id": "favorite_tv_tv_1399_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "A Show",
+                    "type": "text",
+                  },
+                ],
+                "id": "favorite_tv_tv_1399_column",
+                "type": "column",
+              },
+            ],
+            "id": "favorite_tv_tv_1399",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_66",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "fallback": {
+                      "color": "@surface_container_high",
+                      "text": "?",
+                    },
+                    "id": "favorite_tv_tv_66_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": null,
+                  },
+                  {
+                    "id": "favorite_tv_tv_66_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "",
+                    "type": "text",
+                  },
+                ],
+                "id": "favorite_tv_tv_66_column",
+                "type": "column",
+              },
+            ],
+            "id": "favorite_tv_tv_66",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "favorite_tv_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+    ],
+    "id": "account",
+    "scrollable": true,
+    "type": "column",
+  },
+  "screen_id": "account_screen",
+  "top_bar": {
+    "alignment": "start",
+    "id": "account_top_bar",
+    "navigation_icon": {
+      "action": {
+        "destination": "back",
+        "type": "navigate",
+      },
+      "content_description": "Back",
+      "icon": "arrow_back",
+      "id": "account_back",
+      "type": "icon_button",
+    },
+    "title": {
+      "id": "account_title",
+      "style": "headline",
+      "text": "Account",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;
+
+exports[`GET /api/account_screen as Blueprint v2 > returns the account screen with no favorites 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "children": [
+          {
+            "content_description": "answer fan",
+            "fallback": {
+              "color": "@primary",
+              "text": "AF",
+            },
+            "id": "profile_avatar",
+            "modifier": {
+              "alignment": "center",
+              "height": {
+                "type": "exact",
+                "value": 96,
+              },
+              "width": {
+                "type": "exact",
+                "value": 96,
+              },
+            },
+            "scale": "crop",
+            "shape": "circle",
+            "type": "image",
+            "url": "https://image.tmdb.org/t/p/w185/avatar.jpg",
+          },
+          {
+            "id": "profile_gap",
+            "size": 12,
+            "type": "spacer",
+          },
+          {
+            "id": "profile_username",
+            "modifier": {
+              "alignment": "center",
+            },
+            "style": "title",
+            "text": "answer fan",
+            "type": "text",
+          },
+        ],
+        "id": "profile",
+        "modifier": {
+          "padding": {
+            "all": 16,
+          },
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "column",
+      },
+      {
+        "id": "favorite_movie_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Favorite movies",
+        "type": "text",
+      },
+      {
+        "id": "favorite_movie_empty",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+          "text_color": "@on_surface_variant",
+        },
+        "text": "No favorite movies yet",
+        "type": "text",
+      },
+      {
+        "id": "favorite_tv_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Favorite TV shows",
+        "type": "text",
+      },
+      {
+        "id": "favorite_tv_empty",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+          "text_color": "@on_surface_variant",
+        },
+        "text": "No favorite TV shows yet",
+        "type": "text",
+      },
+    ],
+    "id": "account",
+    "scrollable": true,
+    "type": "column",
+  },
+  "screen_id": "account_screen",
+  "top_bar": {
+    "alignment": "start",
+    "id": "account_top_bar",
+    "navigation_icon": {
+      "action": {
+        "destination": "back",
+        "type": "navigate",
+      },
+      "content_description": "Back",
+      "icon": "arrow_back",
+      "id": "account_back",
+      "type": "icon_button",
+    },
+    "title": {
+      "id": "account_title",
+      "style": "headline",
+      "text": "Account",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;
+
+exports[`GET /api/account_screen as Blueprint v2 > returns the account screen without an avatar 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "children": [
+          {
+            "content_description": "answer fan",
+            "fallback": {
+              "color": "@primary",
+              "text": "AF",
+            },
+            "id": "profile_avatar",
+            "modifier": {
+              "alignment": "center",
+              "height": {
+                "type": "exact",
+                "value": 96,
+              },
+              "width": {
+                "type": "exact",
+                "value": 96,
+              },
+            },
+            "scale": "crop",
+            "shape": "circle",
+            "type": "image",
+            "url": null,
+          },
+          {
+            "id": "profile_gap",
+            "size": 12,
+            "type": "spacer",
+          },
+          {
+            "id": "profile_username",
+            "modifier": {
+              "alignment": "center",
+            },
+            "style": "title",
+            "text": "answer fan",
+            "type": "text",
+          },
+        ],
+        "id": "profile",
+        "modifier": {
+          "padding": {
+            "all": 16,
+          },
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "column",
+      },
+      {
+        "id": "favorite_movie_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Favorite movies",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "42",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "The Answer",
+                    "id": "favorite_movie_42_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/answer.jpg",
+                  },
+                  {
+                    "id": "favorite_movie_42_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "The Answer",
+                    "type": "text",
+                  },
+                ],
+                "id": "favorite_movie_42_column",
+                "type": "column",
+              },
+            ],
+            "id": "favorite_movie_42",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "7",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "No Poster",
+                    "fallback": {
+                      "color": "@surface_container_high",
+                      "text": "NP",
+                    },
+                    "id": "favorite_movie_7_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": null,
+                  },
+                  {
+                    "id": "favorite_movie_7_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "No Poster",
+                    "type": "text",
+                  },
+                ],
+                "id": "favorite_movie_7_column",
+                "type": "column",
+              },
+            ],
+            "id": "favorite_movie_7",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "favorite_movie_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+      {
+        "id": "favorite_tv_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Favorite TV shows",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_1399",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "A Show",
+                    "id": "favorite_tv_tv_1399_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/show.jpg",
+                  },
+                  {
+                    "id": "favorite_tv_tv_1399_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "A Show",
+                    "type": "text",
+                  },
+                ],
+                "id": "favorite_tv_tv_1399_column",
+                "type": "column",
+              },
+            ],
+            "id": "favorite_tv_tv_1399",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_66",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "fallback": {
+                      "color": "@surface_container_high",
+                      "text": "?",
+                    },
+                    "id": "favorite_tv_tv_66_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": null,
+                  },
+                  {
+                    "id": "favorite_tv_tv_66_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "",
+                    "type": "text",
+                  },
+                ],
+                "id": "favorite_tv_tv_66_column",
+                "type": "column",
+              },
+            ],
+            "id": "favorite_tv_tv_66",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "favorite_tv_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+    ],
+    "id": "account",
+    "scrollable": true,
+    "type": "column",
+  },
+  "screen_id": "account_screen",
+  "top_bar": {
+    "alignment": "start",
+    "id": "account_top_bar",
+    "navigation_icon": {
+      "action": {
+        "destination": "back",
+        "type": "navigate",
+      },
+      "content_description": "Back",
+      "icon": "arrow_back",
+      "id": "account_back",
+      "type": "icon_button",
+    },
+    "title": {
+      "id": "account_title",
+      "style": "headline",
+      "text": "Account",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;

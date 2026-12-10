@@ -1,0 +1,4675 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > patches the heart on screen by the same id and in both directions 1`] = `
+{
+  "is_favorite": true,
+  "movie_id": "42",
+  "patch": [
+    {
+      "id": "favorite_42",
+      "node": {
+        "action": {
+          "body": {
+            "favorite": false,
+            "movie_id": "42",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Remove from favorites",
+        "icon": "favorite",
+        "id": "favorite_42",
+        "type": "icon_button",
+      },
+    },
+  ],
+}
+`;
+
+exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > patches the heart on screen by the same id and in both directions 2`] = `
+{
+  "is_favorite": false,
+  "movie_id": "42",
+  "patch": [
+    {
+      "id": "favorite_42",
+      "node": {
+        "action": {
+          "body": {
+            "favorite": true,
+            "movie_id": "42",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Add to favorites",
+        "icon": "favorite_border",
+        "id": "favorite_42",
+        "type": "icon_button",
+      },
+    },
+  ],
+}
+`;
+
+exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns the screen signed in, a favorite 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "children": [
+          {
+            "content_description": "The Answer",
+            "id": "hero_image",
+            "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
+              "width": {
+                "type": "fill",
+              },
+            },
+            "placeholder_color": "@surface_variant",
+            "scale": "crop",
+            "type": "image",
+            "url": "https://image.tmdb.org/t/p/w780/backdrop-42.jpg",
+          },
+          {
+            "children": [
+              {
+                "id": "hero_title",
+                "style": "title",
+                "text": "The Answer",
+                "type": "text",
+              },
+              {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
+                "id": "hero_fact_1",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "⭐ 8.5/10",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_2",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "2026-01-15",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_3",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "118 minutes",
+                "type": "text",
+              },
+            ],
+            "id": "hero_text",
+            "modifier": {
+              "padding": {
+                "all": 10,
+              },
+            },
+            "type": "column",
+          },
+        ],
+        "id": "hero",
+        "modifier": {
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "column",
+      },
+      {
+        "id": "overview_title",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Overview",
+        "type": "text",
+      },
+      {
+        "id": "overview",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+          },
+        },
+        "text": "Overview of movie 42.",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "id": "similar_title",
+            "modifier": {
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Similar Movies",
+            "type": "text",
+          },
+          {
+            "action": {
+              "destination": "movie_list_screen",
+              "params": {
+                "list_type": "similar",
+                "movie_id": "42",
+              },
+              "type": "navigate",
+            },
+            "id": "similar_see_all",
+            "text": "See All",
+            "type": "button",
+            "variant": "text",
+          },
+        ],
+        "id": "similar_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "row",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "300",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 300",
+                    "id": "similar_300_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-300.jpg",
+                  },
+                  {
+                    "id": "similar_300_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 300",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_300_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_300",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "301",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 301",
+                    "id": "similar_301_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-301.jpg",
+                  },
+                  {
+                    "id": "similar_301_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 301",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_301_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_301",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "302",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 302",
+                    "id": "similar_302_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-302.jpg",
+                  },
+                  {
+                    "id": "similar_302_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 302",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_302_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_302",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "303",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 303",
+                    "id": "similar_303_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-303.jpg",
+                  },
+                  {
+                    "id": "similar_303_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 303",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_303_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_303",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "304",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 304",
+                    "id": "similar_304_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-304.jpg",
+                  },
+                  {
+                    "id": "similar_304_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 304",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_304_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_304",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "305",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 305",
+                    "id": "similar_305_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-305.jpg",
+                  },
+                  {
+                    "id": "similar_305_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 305",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_305_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_305",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "306",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 306",
+                    "id": "similar_306_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-306.jpg",
+                  },
+                  {
+                    "id": "similar_306_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 306",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_306_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_306",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "307",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 307",
+                    "id": "similar_307_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-307.jpg",
+                  },
+                  {
+                    "id": "similar_307_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 307",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_307_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_307",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "308",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 308",
+                    "id": "similar_308_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-308.jpg",
+                  },
+                  {
+                    "id": "similar_308_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 308",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_308_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_308",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "309",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 309",
+                    "id": "similar_309_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-309.jpg",
+                  },
+                  {
+                    "id": "similar_309_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 309",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_309_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_309",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "similar_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+    ],
+    "id": "detail",
+    "scrollable": true,
+    "type": "column",
+  },
+  "screen_id": "movie_detail_screen",
+  "top_bar": {
+    "actions": [
+      {
+        "action": {
+          "body": {
+            "favorite": false,
+            "movie_id": "42",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Remove from favorites",
+        "icon": "favorite",
+        "id": "favorite_42",
+        "type": "icon_button",
+      },
+      {
+        "action": {
+          "content": "Check out The Answer on CineStream!",
+          "type": "share_action",
+        },
+        "content_description": "Share",
+        "icon": "share",
+        "id": "share",
+        "type": "icon_button",
+      },
+    ],
+    "alignment": "start",
+    "id": "detail_top_bar",
+    "title": {
+      "id": "detail_title",
+      "style": "headline",
+      "text": "CineStream",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;
+
+exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns the screen signed in, not a favorite 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "children": [
+          {
+            "content_description": "The Answer",
+            "id": "hero_image",
+            "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
+              "width": {
+                "type": "fill",
+              },
+            },
+            "placeholder_color": "@surface_variant",
+            "scale": "crop",
+            "type": "image",
+            "url": "https://image.tmdb.org/t/p/w780/backdrop-42.jpg",
+          },
+          {
+            "children": [
+              {
+                "id": "hero_title",
+                "style": "title",
+                "text": "The Answer",
+                "type": "text",
+              },
+              {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
+                "id": "hero_fact_1",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "⭐ 8.5/10",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_2",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "2026-01-15",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_3",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "118 minutes",
+                "type": "text",
+              },
+            ],
+            "id": "hero_text",
+            "modifier": {
+              "padding": {
+                "all": 10,
+              },
+            },
+            "type": "column",
+          },
+        ],
+        "id": "hero",
+        "modifier": {
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "column",
+      },
+      {
+        "id": "overview_title",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Overview",
+        "type": "text",
+      },
+      {
+        "id": "overview",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+          },
+        },
+        "text": "Overview of movie 42.",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "id": "similar_title",
+            "modifier": {
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Similar Movies",
+            "type": "text",
+          },
+          {
+            "action": {
+              "destination": "movie_list_screen",
+              "params": {
+                "list_type": "similar",
+                "movie_id": "42",
+              },
+              "type": "navigate",
+            },
+            "id": "similar_see_all",
+            "text": "See All",
+            "type": "button",
+            "variant": "text",
+          },
+        ],
+        "id": "similar_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "row",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "300",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 300",
+                    "id": "similar_300_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-300.jpg",
+                  },
+                  {
+                    "id": "similar_300_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 300",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_300_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_300",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "301",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 301",
+                    "id": "similar_301_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-301.jpg",
+                  },
+                  {
+                    "id": "similar_301_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 301",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_301_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_301",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "302",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 302",
+                    "id": "similar_302_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-302.jpg",
+                  },
+                  {
+                    "id": "similar_302_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 302",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_302_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_302",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "303",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 303",
+                    "id": "similar_303_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-303.jpg",
+                  },
+                  {
+                    "id": "similar_303_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 303",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_303_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_303",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "304",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 304",
+                    "id": "similar_304_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-304.jpg",
+                  },
+                  {
+                    "id": "similar_304_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 304",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_304_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_304",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "305",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 305",
+                    "id": "similar_305_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-305.jpg",
+                  },
+                  {
+                    "id": "similar_305_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 305",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_305_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_305",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "306",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 306",
+                    "id": "similar_306_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-306.jpg",
+                  },
+                  {
+                    "id": "similar_306_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 306",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_306_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_306",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "307",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 307",
+                    "id": "similar_307_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-307.jpg",
+                  },
+                  {
+                    "id": "similar_307_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 307",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_307_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_307",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "308",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 308",
+                    "id": "similar_308_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-308.jpg",
+                  },
+                  {
+                    "id": "similar_308_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 308",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_308_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_308",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "309",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 309",
+                    "id": "similar_309_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-309.jpg",
+                  },
+                  {
+                    "id": "similar_309_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 309",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_309_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_309",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "similar_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+    ],
+    "id": "detail",
+    "scrollable": true,
+    "type": "column",
+  },
+  "screen_id": "movie_detail_screen",
+  "top_bar": {
+    "actions": [
+      {
+        "action": {
+          "body": {
+            "favorite": true,
+            "movie_id": "42",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Add to favorites",
+        "icon": "favorite_border",
+        "id": "favorite_42",
+        "type": "icon_button",
+      },
+      {
+        "action": {
+          "content": "Check out The Answer on CineStream!",
+          "type": "share_action",
+        },
+        "content_description": "Share",
+        "icon": "share",
+        "id": "share",
+        "type": "icon_button",
+      },
+    ],
+    "alignment": "start",
+    "id": "detail_top_bar",
+    "title": {
+      "id": "detail_title",
+      "style": "headline",
+      "text": "CineStream",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;
+
+exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns the screen signed out 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "children": [
+          {
+            "content_description": "The Answer",
+            "id": "hero_image",
+            "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
+              "width": {
+                "type": "fill",
+              },
+            },
+            "placeholder_color": "@surface_variant",
+            "scale": "crop",
+            "type": "image",
+            "url": "https://image.tmdb.org/t/p/w780/backdrop-42.jpg",
+          },
+          {
+            "children": [
+              {
+                "id": "hero_title",
+                "style": "title",
+                "text": "The Answer",
+                "type": "text",
+              },
+              {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
+                "id": "hero_fact_1",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "⭐ 8.5/10",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_2",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "2026-01-15",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_3",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "118 minutes",
+                "type": "text",
+              },
+            ],
+            "id": "hero_text",
+            "modifier": {
+              "padding": {
+                "all": 10,
+              },
+            },
+            "type": "column",
+          },
+        ],
+        "id": "hero",
+        "modifier": {
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "column",
+      },
+      {
+        "id": "overview_title",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Overview",
+        "type": "text",
+      },
+      {
+        "id": "overview",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+          },
+        },
+        "text": "Overview of movie 42.",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "id": "similar_title",
+            "modifier": {
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Similar Movies",
+            "type": "text",
+          },
+          {
+            "action": {
+              "destination": "movie_list_screen",
+              "params": {
+                "list_type": "similar",
+                "movie_id": "42",
+              },
+              "type": "navigate",
+            },
+            "id": "similar_see_all",
+            "text": "See All",
+            "type": "button",
+            "variant": "text",
+          },
+        ],
+        "id": "similar_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "row",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "300",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 300",
+                    "id": "similar_300_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-300.jpg",
+                  },
+                  {
+                    "id": "similar_300_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 300",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_300_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_300",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "301",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 301",
+                    "id": "similar_301_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-301.jpg",
+                  },
+                  {
+                    "id": "similar_301_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 301",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_301_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_301",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "302",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 302",
+                    "id": "similar_302_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-302.jpg",
+                  },
+                  {
+                    "id": "similar_302_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 302",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_302_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_302",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "303",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 303",
+                    "id": "similar_303_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-303.jpg",
+                  },
+                  {
+                    "id": "similar_303_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 303",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_303_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_303",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "304",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 304",
+                    "id": "similar_304_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-304.jpg",
+                  },
+                  {
+                    "id": "similar_304_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 304",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_304_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_304",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "305",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 305",
+                    "id": "similar_305_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-305.jpg",
+                  },
+                  {
+                    "id": "similar_305_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 305",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_305_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_305",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "306",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 306",
+                    "id": "similar_306_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-306.jpg",
+                  },
+                  {
+                    "id": "similar_306_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 306",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_306_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_306",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "307",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 307",
+                    "id": "similar_307_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-307.jpg",
+                  },
+                  {
+                    "id": "similar_307_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 307",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_307_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_307",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "308",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 308",
+                    "id": "similar_308_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-308.jpg",
+                  },
+                  {
+                    "id": "similar_308_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 308",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_308_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_308",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "309",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Movie 309",
+                    "id": "similar_309_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/poster-309.jpg",
+                  },
+                  {
+                    "id": "similar_309_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Movie 309",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_309_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_309",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "similar_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+    ],
+    "id": "detail",
+    "scrollable": true,
+    "type": "column",
+  },
+  "screen_id": "movie_detail_screen",
+  "top_bar": {
+    "actions": [
+      {
+        "action": {
+          "body": {
+            "favorite": true,
+            "movie_id": "42",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Add to favorites",
+        "icon": "favorite_border",
+        "id": "favorite_42",
+        "type": "icon_button",
+      },
+      {
+        "action": {
+          "content": "Check out The Answer on CineStream!",
+          "type": "share_action",
+        },
+        "content_description": "Share",
+        "icon": "share",
+        "id": "share",
+        "type": "icon_button",
+      },
+    ],
+    "alignment": "start",
+    "id": "detail_top_bar",
+    "title": {
+      "id": "detail_title",
+      "style": "headline",
+      "text": "CineStream",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;
+
+exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > patches the heart on screen by the same id and in both directions 1`] = `
+{
+  "is_favorite": true,
+  "movie_id": "tv_77",
+  "patch": [
+    {
+      "id": "favorite_tv_77",
+      "node": {
+        "action": {
+          "body": {
+            "favorite": false,
+            "movie_id": "tv_77",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Remove from favorites",
+        "icon": "favorite",
+        "id": "favorite_tv_77",
+        "type": "icon_button",
+      },
+    },
+  ],
+}
+`;
+
+exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > patches the heart on screen by the same id and in both directions 2`] = `
+{
+  "is_favorite": false,
+  "movie_id": "tv_77",
+  "patch": [
+    {
+      "id": "favorite_tv_77",
+      "node": {
+        "action": {
+          "body": {
+            "favorite": true,
+            "movie_id": "tv_77",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Add to favorites",
+        "icon": "favorite_border",
+        "id": "favorite_tv_77",
+        "type": "icon_button",
+      },
+    },
+  ],
+}
+`;
+
+exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns the screen signed in, a favorite 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "children": [
+          {
+            "content_description": "Night Shift",
+            "id": "hero_image",
+            "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
+              "width": {
+                "type": "fill",
+              },
+            },
+            "placeholder_color": "@surface_variant",
+            "scale": "crop",
+            "type": "image",
+            "url": "https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg",
+          },
+          {
+            "children": [
+              {
+                "id": "hero_title",
+                "style": "title",
+                "text": "Night Shift",
+                "type": "text",
+              },
+              {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
+                "id": "hero_fact_1",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "⭐ 8.5/10",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_2",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "2025-09-01",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_3",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "3 seasons",
+                "type": "text",
+              },
+            ],
+            "id": "hero_text",
+            "modifier": {
+              "padding": {
+                "all": 10,
+              },
+            },
+            "type": "column",
+          },
+        ],
+        "id": "hero",
+        "modifier": {
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "column",
+      },
+      {
+        "id": "overview_title",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Overview",
+        "type": "text",
+      },
+      {
+        "id": "overview",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+          },
+        },
+        "text": "Overview of show 77.",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "id": "similar_title",
+            "modifier": {
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Similar Shows",
+            "type": "text",
+          },
+          {
+            "action": {
+              "destination": "movie_list_screen",
+              "params": {
+                "list_type": "similar",
+                "movie_id": "tv_77",
+              },
+              "type": "navigate",
+            },
+            "id": "similar_see_all",
+            "text": "See All",
+            "type": "button",
+            "variant": "text",
+          },
+        ],
+        "id": "similar_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "row",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_600",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 600",
+                    "id": "similar_tv_600_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-600.jpg",
+                  },
+                  {
+                    "id": "similar_tv_600_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 600",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_600_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_600",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_602",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 602",
+                    "id": "similar_tv_602_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-602.jpg",
+                  },
+                  {
+                    "id": "similar_tv_602_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 602",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_602_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_602",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_603",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 603",
+                    "id": "similar_tv_603_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-603.jpg",
+                  },
+                  {
+                    "id": "similar_tv_603_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 603",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_603_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_603",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_604",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 604",
+                    "id": "similar_tv_604_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-604.jpg",
+                  },
+                  {
+                    "id": "similar_tv_604_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 604",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_604_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_604",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_605",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 605",
+                    "id": "similar_tv_605_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-605.jpg",
+                  },
+                  {
+                    "id": "similar_tv_605_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 605",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_605_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_605",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_606",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 606",
+                    "id": "similar_tv_606_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-606.jpg",
+                  },
+                  {
+                    "id": "similar_tv_606_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 606",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_606_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_606",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_607",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 607",
+                    "id": "similar_tv_607_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-607.jpg",
+                  },
+                  {
+                    "id": "similar_tv_607_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 607",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_607_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_607",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_608",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 608",
+                    "id": "similar_tv_608_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-608.jpg",
+                  },
+                  {
+                    "id": "similar_tv_608_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 608",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_608_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_608",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_609",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 609",
+                    "id": "similar_tv_609_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-609.jpg",
+                  },
+                  {
+                    "id": "similar_tv_609_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 609",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_609_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_609",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_610",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 610",
+                    "id": "similar_tv_610_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-610.jpg",
+                  },
+                  {
+                    "id": "similar_tv_610_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 610",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_610_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_610",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "similar_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+    ],
+    "id": "detail",
+    "scrollable": true,
+    "type": "column",
+  },
+  "screen_id": "movie_detail_screen",
+  "top_bar": {
+    "actions": [
+      {
+        "action": {
+          "body": {
+            "favorite": false,
+            "movie_id": "tv_77",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Remove from favorites",
+        "icon": "favorite",
+        "id": "favorite_tv_77",
+        "type": "icon_button",
+      },
+      {
+        "action": {
+          "content": "Check out Night Shift on CineStream!",
+          "type": "share_action",
+        },
+        "content_description": "Share",
+        "icon": "share",
+        "id": "share",
+        "type": "icon_button",
+      },
+    ],
+    "alignment": "start",
+    "id": "detail_top_bar",
+    "title": {
+      "id": "detail_title",
+      "style": "headline",
+      "text": "CineStream",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;
+
+exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns the screen signed in, not a favorite 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "children": [
+          {
+            "content_description": "Night Shift",
+            "id": "hero_image",
+            "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
+              "width": {
+                "type": "fill",
+              },
+            },
+            "placeholder_color": "@surface_variant",
+            "scale": "crop",
+            "type": "image",
+            "url": "https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg",
+          },
+          {
+            "children": [
+              {
+                "id": "hero_title",
+                "style": "title",
+                "text": "Night Shift",
+                "type": "text",
+              },
+              {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
+                "id": "hero_fact_1",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "⭐ 8.5/10",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_2",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "2025-09-01",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_3",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "3 seasons",
+                "type": "text",
+              },
+            ],
+            "id": "hero_text",
+            "modifier": {
+              "padding": {
+                "all": 10,
+              },
+            },
+            "type": "column",
+          },
+        ],
+        "id": "hero",
+        "modifier": {
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "column",
+      },
+      {
+        "id": "overview_title",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Overview",
+        "type": "text",
+      },
+      {
+        "id": "overview",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+          },
+        },
+        "text": "Overview of show 77.",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "id": "similar_title",
+            "modifier": {
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Similar Shows",
+            "type": "text",
+          },
+          {
+            "action": {
+              "destination": "movie_list_screen",
+              "params": {
+                "list_type": "similar",
+                "movie_id": "tv_77",
+              },
+              "type": "navigate",
+            },
+            "id": "similar_see_all",
+            "text": "See All",
+            "type": "button",
+            "variant": "text",
+          },
+        ],
+        "id": "similar_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "row",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_600",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 600",
+                    "id": "similar_tv_600_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-600.jpg",
+                  },
+                  {
+                    "id": "similar_tv_600_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 600",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_600_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_600",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_602",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 602",
+                    "id": "similar_tv_602_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-602.jpg",
+                  },
+                  {
+                    "id": "similar_tv_602_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 602",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_602_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_602",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_603",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 603",
+                    "id": "similar_tv_603_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-603.jpg",
+                  },
+                  {
+                    "id": "similar_tv_603_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 603",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_603_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_603",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_604",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 604",
+                    "id": "similar_tv_604_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-604.jpg",
+                  },
+                  {
+                    "id": "similar_tv_604_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 604",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_604_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_604",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_605",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 605",
+                    "id": "similar_tv_605_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-605.jpg",
+                  },
+                  {
+                    "id": "similar_tv_605_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 605",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_605_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_605",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_606",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 606",
+                    "id": "similar_tv_606_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-606.jpg",
+                  },
+                  {
+                    "id": "similar_tv_606_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 606",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_606_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_606",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_607",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 607",
+                    "id": "similar_tv_607_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-607.jpg",
+                  },
+                  {
+                    "id": "similar_tv_607_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 607",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_607_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_607",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_608",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 608",
+                    "id": "similar_tv_608_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-608.jpg",
+                  },
+                  {
+                    "id": "similar_tv_608_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 608",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_608_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_608",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_609",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 609",
+                    "id": "similar_tv_609_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-609.jpg",
+                  },
+                  {
+                    "id": "similar_tv_609_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 609",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_609_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_609",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_610",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 610",
+                    "id": "similar_tv_610_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-610.jpg",
+                  },
+                  {
+                    "id": "similar_tv_610_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 610",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_610_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_610",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "similar_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+    ],
+    "id": "detail",
+    "scrollable": true,
+    "type": "column",
+  },
+  "screen_id": "movie_detail_screen",
+  "top_bar": {
+    "actions": [
+      {
+        "action": {
+          "body": {
+            "favorite": true,
+            "movie_id": "tv_77",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Add to favorites",
+        "icon": "favorite_border",
+        "id": "favorite_tv_77",
+        "type": "icon_button",
+      },
+      {
+        "action": {
+          "content": "Check out Night Shift on CineStream!",
+          "type": "share_action",
+        },
+        "content_description": "Share",
+        "icon": "share",
+        "id": "share",
+        "type": "icon_button",
+      },
+    ],
+    "alignment": "start",
+    "id": "detail_top_bar",
+    "title": {
+      "id": "detail_title",
+      "style": "headline",
+      "text": "CineStream",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;
+
+exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns the screen signed out 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "children": [
+          {
+            "content_description": "Night Shift",
+            "id": "hero_image",
+            "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
+              "width": {
+                "type": "fill",
+              },
+            },
+            "placeholder_color": "@surface_variant",
+            "scale": "crop",
+            "type": "image",
+            "url": "https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg",
+          },
+          {
+            "children": [
+              {
+                "id": "hero_title",
+                "style": "title",
+                "text": "Night Shift",
+                "type": "text",
+              },
+              {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
+                "id": "hero_fact_1",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "⭐ 8.5/10",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_2",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "2025-09-01",
+                "type": "text",
+              },
+              {
+                "id": "hero_fact_3",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
+                "text": "3 seasons",
+                "type": "text",
+              },
+            ],
+            "id": "hero_text",
+            "modifier": {
+              "padding": {
+                "all": 10,
+              },
+            },
+            "type": "column",
+          },
+        ],
+        "id": "hero",
+        "modifier": {
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "column",
+      },
+      {
+        "id": "overview_title",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "style": "title",
+        "text": "Overview",
+        "type": "text",
+      },
+      {
+        "id": "overview",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+          },
+        },
+        "text": "Overview of show 77.",
+        "type": "text",
+      },
+      {
+        "children": [
+          {
+            "id": "similar_title",
+            "modifier": {
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Similar Shows",
+            "type": "text",
+          },
+          {
+            "action": {
+              "destination": "movie_list_screen",
+              "params": {
+                "list_type": "similar",
+                "movie_id": "tv_77",
+              },
+              "type": "navigate",
+            },
+            "id": "similar_see_all",
+            "text": "See All",
+            "type": "button",
+            "variant": "text",
+          },
+        ],
+        "id": "similar_header",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+          "width": {
+            "type": "fill",
+          },
+        },
+        "type": "row",
+      },
+      {
+        "children": [
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_600",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 600",
+                    "id": "similar_tv_600_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-600.jpg",
+                  },
+                  {
+                    "id": "similar_tv_600_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 600",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_600_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_600",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_602",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 602",
+                    "id": "similar_tv_602_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-602.jpg",
+                  },
+                  {
+                    "id": "similar_tv_602_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 602",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_602_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_602",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_603",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 603",
+                    "id": "similar_tv_603_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-603.jpg",
+                  },
+                  {
+                    "id": "similar_tv_603_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 603",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_603_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_603",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_604",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 604",
+                    "id": "similar_tv_604_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-604.jpg",
+                  },
+                  {
+                    "id": "similar_tv_604_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 604",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_604_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_604",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_605",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 605",
+                    "id": "similar_tv_605_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-605.jpg",
+                  },
+                  {
+                    "id": "similar_tv_605_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 605",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_605_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_605",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_606",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 606",
+                    "id": "similar_tv_606_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-606.jpg",
+                  },
+                  {
+                    "id": "similar_tv_606_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 606",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_606_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_606",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_607",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 607",
+                    "id": "similar_tv_607_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-607.jpg",
+                  },
+                  {
+                    "id": "similar_tv_607_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 607",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_607_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_607",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_608",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 608",
+                    "id": "similar_tv_608_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-608.jpg",
+                  },
+                  {
+                    "id": "similar_tv_608_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 608",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_608_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_608",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_609",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 609",
+                    "id": "similar_tv_609_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-609.jpg",
+                  },
+                  {
+                    "id": "similar_tv_609_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 609",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_609_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_609",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+          {
+            "action": {
+              "destination": "movie_detail_screen",
+              "params": {
+                "movie_id": "tv_610",
+              },
+              "type": "navigate",
+            },
+            "children": [
+              {
+                "children": [
+                  {
+                    "content_description": "Show 610",
+                    "id": "similar_tv_610_poster",
+                    "modifier": {
+                      "height": {
+                        "type": "exact",
+                        "value": 180,
+                      },
+                      "width": {
+                        "type": "fill",
+                      },
+                    },
+                    "scale": "crop",
+                    "type": "image",
+                    "url": "https://image.tmdb.org/t/p/w500/tv-poster-610.jpg",
+                  },
+                  {
+                    "id": "similar_tv_610_title",
+                    "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
+                    "style": "label",
+                    "text": "Show 610",
+                    "type": "text",
+                  },
+                ],
+                "id": "similar_tv_610_column",
+                "type": "column",
+              },
+            ],
+            "id": "similar_tv_610",
+            "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
+              "width": {
+                "type": "exact",
+                "value": 130,
+              },
+            },
+            "type": "card",
+          },
+        ],
+        "content_padding": {
+          "end": 12,
+          "start": 12,
+        },
+        "id": "similar_carousel",
+        "orientation": "horizontal",
+        "spacing": 16,
+        "type": "list",
+      },
+    ],
+    "id": "detail",
+    "scrollable": true,
+    "type": "column",
+  },
+  "screen_id": "movie_detail_screen",
+  "top_bar": {
+    "actions": [
+      {
+        "action": {
+          "body": {
+            "favorite": true,
+            "movie_id": "tv_77",
+          },
+          "endpoint": "api/favorite",
+          "method": "POST",
+          "type": "api_call",
+        },
+        "content_description": "Add to favorites",
+        "icon": "favorite_border",
+        "id": "favorite_tv_77",
+        "type": "icon_button",
+      },
+      {
+        "action": {
+          "content": "Check out Night Shift on CineStream!",
+          "type": "share_action",
+        },
+        "content_description": "Share",
+        "icon": "share",
+        "id": "share",
+        "type": "icon_button",
+      },
+    ],
+    "alignment": "start",
+    "id": "detail_top_bar",
+    "title": {
+      "id": "detail_title",
+      "style": "headline",
+      "text": "CineStream",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;

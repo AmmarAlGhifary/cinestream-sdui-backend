@@ -47,7 +47,11 @@ describe('POST /api/favorite', () => {
                 },
             },
         });
-        expect(headers).toStrictEqual({ 'cache-control': 'private, no-store' });
+        expect(headers).toStrictEqual({
+            vary: 'X-SDUI-Schema, X-Blueprint-Version',
+            'x-sdui-schema': '1',
+            'cache-control': 'private, no-store',
+        });
         expect(fakeTmdb.calls()).toStrictEqual([
             { method: 'GET', path: '/account', query: { session_id: SESSION } },
             {
