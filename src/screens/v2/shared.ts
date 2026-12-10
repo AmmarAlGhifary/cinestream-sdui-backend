@@ -1,6 +1,7 @@
 /** The pieces the v2 screens share. */
-import { card, column, iconButton, image, list, navigate, row, spacer, text, topBar } from '../../sdui/blueprint/builders';
-import type { BlueprintColor, BlueprintComponent, BlueprintModifier, CardComponent, ImageComponent, ListComponent, TopBarComponent } from '../../sdui/blueprint/types';
+import { box, button, card, column, gradient, iconButton, image, list, navigate, row, spacer, text, topBar } from '../../sdui/blueprint/builders';
+import { backdropUrl } from '../shared';
+import type { BlueprintColor, BlueprintComponent, BlueprintModifier, CardComponent, ImageComponent, ListComponent, NavigateAction, TopBarComponent } from '../../sdui/blueprint/types';
 
 // The sizes of the v1 components in the app.
 const ROW_POSTER_WIDTH = 100;
@@ -9,6 +10,9 @@ const CARD_WIDTH = 130;
 const CARD_POSTER_HEIGHT = 180;
 const CORNER_RADIUS = 12;
 const PLACEHOLDER_COLOR = "@surface_container_high";
+/** TMDB backdrops are 16:9. */
+const BACKDROP_RATIO = 1.778;
+export const SECTION_PADDING = { horizontal: 16, vertical: 8 };
 
 export interface CardEntry {
     /** The id the detail screen opens, `tv_` included. */
@@ -146,4 +150,35 @@ export function posterCarousel(id: string, prefix: string, entries: CardEntry[])
         spacing: 16,
         content_padding: { start: 12, end: 12 },
     });
+}
+
+/** A backdrop with its title and `children` over the bottom, on a gradient into the page. */
+export function hero(backdropPath: string | null, title: string, children: BlueprintComponent[]): BlueprintComponent {
+    return box("hero", [
+        image("hero_image", backdropPath ? backdropUrl(backdropPath) : null, {
+            content_description: title,
+            scale: "crop",
+            aspect_ratio: BACKDROP_RATIO,
+            ...(!backdropPath && { fallback: { color: PLACEHOLDER_COLOR } }),
+            modifier: { width: { type: "fill" } },
+        }),
+        gradient("hero_scrim", {
+            direction: "vertical",
+            stops: [{ offset: 0, color: "@background", alpha: 0 }, { offset: 1, color: "@background", alpha: 1 }],
+        }),
+        column(
+            "hero_text",
+            [text("hero_title", title, { style: "headline" }), ...children],
+            { modifier: { alignment: "bottom_start", padding: { all: 16 } } },
+        ),
+    ], { modifier: { width: { type: "fill" } } });
+}
+
+/** A section title and, with `seeAll`, the button that opens the whole list. */
+export function sectionHeader(prefix: string, title: string, seeAll?: NavigateAction): BlueprintComponent {
+    const children: BlueprintComponent[] = [text(`${prefix}_title`, title, { style: "title", modifier: { weight: 1 } })];
+    if (seeAll) {
+        children.push(button(`${prefix}_see_all`, "See All", seeAll, { variant: "text" }));
+    }
+    return row(`${prefix}_header`, children, { modifier: { width: { type: "fill" }, padding: SECTION_PADDING } });
 }

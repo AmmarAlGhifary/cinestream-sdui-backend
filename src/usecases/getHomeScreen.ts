@@ -2,10 +2,13 @@ import type { TmdbTvShow } from '../data/tmdb/dtos';
 import { getOnTheAirTv, getTrending, getUpcoming } from '../data/tmdb/repository';
 import { hasPoster, isTvShow, requireMovieFields } from '../data/tmdb/validate';
 import { AppError } from '../errors/appError';
+import type { SchemaVersion } from '../http/schemaNegotiation';
 import { logger } from '../logging/logger';
 import { logMissingImages } from '../logging/missingImages';
 import { buildHomeScreen } from '../screens/homeScreen';
 import { displayTitle } from '../screens/shared';
+import { buildHomeScreenV2 } from '../screens/v2/homeScreen';
+import type { BlueprintScreen } from '../sdui/blueprint/types';
 import type { Screen } from '../sdui/models';
 
 const CAROUSEL_SIZE = 10;
@@ -36,7 +39,7 @@ async function loadTvShows(): Promise<TmdbTvShow[]> {
     }
 }
 
-export async function getHomeScreen(): Promise<Screen> {
+export async function getHomeScreen(schema: SchemaVersion = 1): Promise<Screen | BlueprintScreen> {
     // All three requests run at once. The TV row cannot fail, so only the
     // two required lists are inspected below.
     const tvRequest = loadTvShows();
@@ -68,7 +71,7 @@ export async function getHomeScreen(): Promise<Screen> {
 
     requireMovieFields([hero, ...trending, ...upcoming]);
 
-    const homeScreen = buildHomeScreen({ hero, trending, upcoming, tvShows });
+    const homeScreen = (schema === 2 ? buildHomeScreenV2 : buildHomeScreen)({ hero, trending, upcoming, tvShows });
 
     logger.info('Successfully generated SDUI blueprint', {
         hero: displayTitle(hero),
