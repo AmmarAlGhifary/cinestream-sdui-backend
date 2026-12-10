@@ -81,6 +81,15 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
             "children": [
               {
                 "id": "hero_title",
+                "modifier": {
+                  "font_size": 22,
+                  "font_weight": 700,
+                  "padding": {
+                    "start": 3,
+                    "top": 5,
+                  },
+                  "text_color": "@on_background",
+                },
                 "style": "title",
                 "text": "The Answer",
                 "type": "text",
@@ -138,12 +147,14 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
       {
         "id": "overview_title",
         "modifier": {
+          "font_size": 16,
           "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+            "start": 10,
+            "top": 5,
           },
+          "text_color": "@on_background",
         },
-        "style": "title",
+        "style": "body",
         "text": "Overview",
         "type": "text",
       },
@@ -162,6 +173,14 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
           {
             "id": "similar_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -178,6 +197,10 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
               "type": "navigate",
             },
             "id": "similar_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -185,10 +208,6 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
         ],
         "id": "similar_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -228,12 +247,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_300_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 300",
                     "type": "text",
                   },
@@ -284,12 +304,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_301_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 301",
                     "type": "text",
                   },
@@ -340,12 +361,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_302_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 302",
                     "type": "text",
                   },
@@ -396,12 +418,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_303_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 303",
                     "type": "text",
                   },
@@ -452,12 +475,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_304_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 304",
                     "type": "text",
                   },
@@ -508,12 +532,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_305_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 305",
                     "type": "text",
                   },
@@ -564,12 +589,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_306_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 306",
                     "type": "text",
                   },
@@ -620,12 +646,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_307_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 307",
                     "type": "text",
                   },
@@ -676,12 +703,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_308_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 308",
                     "type": "text",
                   },
@@ -732,12 +760,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_309_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 309",
                     "type": "text",
                   },
@@ -805,6 +834,10 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "CineStream",
       "type": "text",
@@ -842,6 +875,15 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
             "children": [
               {
                 "id": "hero_title",
+                "modifier": {
+                  "font_size": 22,
+                  "font_weight": 700,
+                  "padding": {
+                    "start": 3,
+                    "top": 5,
+                  },
+                  "text_color": "@on_background",
+                },
                 "style": "title",
                 "text": "The Answer",
                 "type": "text",
@@ -899,12 +941,14 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
       {
         "id": "overview_title",
         "modifier": {
+          "font_size": 16,
           "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+            "start": 10,
+            "top": 5,
           },
+          "text_color": "@on_background",
         },
-        "style": "title",
+        "style": "body",
         "text": "Overview",
         "type": "text",
       },
@@ -923,6 +967,14 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
           {
             "id": "similar_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -939,6 +991,10 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
               "type": "navigate",
             },
             "id": "similar_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -946,10 +1002,6 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
         ],
         "id": "similar_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -989,12 +1041,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_300_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 300",
                     "type": "text",
                   },
@@ -1045,12 +1098,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_301_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 301",
                     "type": "text",
                   },
@@ -1101,12 +1155,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_302_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 302",
                     "type": "text",
                   },
@@ -1157,12 +1212,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_303_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 303",
                     "type": "text",
                   },
@@ -1213,12 +1269,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_304_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 304",
                     "type": "text",
                   },
@@ -1269,12 +1326,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_305_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 305",
                     "type": "text",
                   },
@@ -1325,12 +1383,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_306_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 306",
                     "type": "text",
                   },
@@ -1381,12 +1440,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_307_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 307",
                     "type": "text",
                   },
@@ -1437,12 +1497,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_308_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 308",
                     "type": "text",
                   },
@@ -1493,12 +1554,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_309_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 309",
                     "type": "text",
                   },
@@ -1566,6 +1628,10 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "CineStream",
       "type": "text",
@@ -1603,6 +1669,15 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
             "children": [
               {
                 "id": "hero_title",
+                "modifier": {
+                  "font_size": 22,
+                  "font_weight": 700,
+                  "padding": {
+                    "start": 3,
+                    "top": 5,
+                  },
+                  "text_color": "@on_background",
+                },
                 "style": "title",
                 "text": "The Answer",
                 "type": "text",
@@ -1660,12 +1735,14 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
       {
         "id": "overview_title",
         "modifier": {
+          "font_size": 16,
           "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+            "start": 10,
+            "top": 5,
           },
+          "text_color": "@on_background",
         },
-        "style": "title",
+        "style": "body",
         "text": "Overview",
         "type": "text",
       },
@@ -1684,6 +1761,14 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
           {
             "id": "similar_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -1700,6 +1785,10 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
               "type": "navigate",
             },
             "id": "similar_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -1707,10 +1796,6 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
         ],
         "id": "similar_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -1750,12 +1835,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_300_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 300",
                     "type": "text",
                   },
@@ -1806,12 +1892,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_301_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 301",
                     "type": "text",
                   },
@@ -1862,12 +1949,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_302_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 302",
                     "type": "text",
                   },
@@ -1918,12 +2006,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_303_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 303",
                     "type": "text",
                   },
@@ -1974,12 +2063,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_304_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 304",
                     "type": "text",
                   },
@@ -2030,12 +2120,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_305_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 305",
                     "type": "text",
                   },
@@ -2086,12 +2177,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_306_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 306",
                     "type": "text",
                   },
@@ -2142,12 +2234,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_307_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 307",
                     "type": "text",
                   },
@@ -2198,12 +2291,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_308_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 308",
                     "type": "text",
                   },
@@ -2254,12 +2348,13 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
                     "id": "similar_309_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 309",
                     "type": "text",
                   },
@@ -2327,6 +2422,10 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "CineStream",
       "type": "text",
@@ -2418,6 +2517,15 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
             "children": [
               {
                 "id": "hero_title",
+                "modifier": {
+                  "font_size": 22,
+                  "font_weight": 700,
+                  "padding": {
+                    "start": 3,
+                    "top": 5,
+                  },
+                  "text_color": "@on_background",
+                },
                 "style": "title",
                 "text": "Night Shift",
                 "type": "text",
@@ -2475,12 +2583,14 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
       {
         "id": "overview_title",
         "modifier": {
+          "font_size": 16,
           "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+            "start": 10,
+            "top": 5,
           },
+          "text_color": "@on_background",
         },
-        "style": "title",
+        "style": "body",
         "text": "Overview",
         "type": "text",
       },
@@ -2499,6 +2609,14 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
           {
             "id": "similar_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -2515,6 +2633,10 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
               "type": "navigate",
             },
             "id": "similar_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -2522,10 +2644,6 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
         ],
         "id": "similar_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -2565,12 +2683,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_600_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 600",
                     "type": "text",
                   },
@@ -2621,12 +2740,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_602_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 602",
                     "type": "text",
                   },
@@ -2677,12 +2797,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_603_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 603",
                     "type": "text",
                   },
@@ -2733,12 +2854,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_604_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 604",
                     "type": "text",
                   },
@@ -2789,12 +2911,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_605_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 605",
                     "type": "text",
                   },
@@ -2845,12 +2968,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_606_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 606",
                     "type": "text",
                   },
@@ -2901,12 +3025,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_607_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 607",
                     "type": "text",
                   },
@@ -2957,12 +3082,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_608_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 608",
                     "type": "text",
                   },
@@ -3013,12 +3139,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_609_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 609",
                     "type": "text",
                   },
@@ -3069,12 +3196,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_610_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 610",
                     "type": "text",
                   },
@@ -3142,6 +3270,10 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "CineStream",
       "type": "text",
@@ -3179,6 +3311,15 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
             "children": [
               {
                 "id": "hero_title",
+                "modifier": {
+                  "font_size": 22,
+                  "font_weight": 700,
+                  "padding": {
+                    "start": 3,
+                    "top": 5,
+                  },
+                  "text_color": "@on_background",
+                },
                 "style": "title",
                 "text": "Night Shift",
                 "type": "text",
@@ -3236,12 +3377,14 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
       {
         "id": "overview_title",
         "modifier": {
+          "font_size": 16,
           "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+            "start": 10,
+            "top": 5,
           },
+          "text_color": "@on_background",
         },
-        "style": "title",
+        "style": "body",
         "text": "Overview",
         "type": "text",
       },
@@ -3260,6 +3403,14 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
           {
             "id": "similar_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -3276,6 +3427,10 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
               "type": "navigate",
             },
             "id": "similar_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -3283,10 +3438,6 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
         ],
         "id": "similar_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -3326,12 +3477,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_600_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 600",
                     "type": "text",
                   },
@@ -3382,12 +3534,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_602_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 602",
                     "type": "text",
                   },
@@ -3438,12 +3591,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_603_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 603",
                     "type": "text",
                   },
@@ -3494,12 +3648,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_604_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 604",
                     "type": "text",
                   },
@@ -3550,12 +3705,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_605_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 605",
                     "type": "text",
                   },
@@ -3606,12 +3762,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_606_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 606",
                     "type": "text",
                   },
@@ -3662,12 +3819,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_607_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 607",
                     "type": "text",
                   },
@@ -3718,12 +3876,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_608_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 608",
                     "type": "text",
                   },
@@ -3774,12 +3933,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_609_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 609",
                     "type": "text",
                   },
@@ -3830,12 +3990,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_610_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 610",
                     "type": "text",
                   },
@@ -3903,6 +4064,10 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "CineStream",
       "type": "text",
@@ -3940,6 +4105,15 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
             "children": [
               {
                 "id": "hero_title",
+                "modifier": {
+                  "font_size": 22,
+                  "font_weight": 700,
+                  "padding": {
+                    "start": 3,
+                    "top": 5,
+                  },
+                  "text_color": "@on_background",
+                },
                 "style": "title",
                 "text": "Night Shift",
                 "type": "text",
@@ -3997,12 +4171,14 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
       {
         "id": "overview_title",
         "modifier": {
+          "font_size": 16,
           "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+            "start": 10,
+            "top": 5,
           },
+          "text_color": "@on_background",
         },
-        "style": "title",
+        "style": "body",
         "text": "Overview",
         "type": "text",
       },
@@ -4021,6 +4197,14 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
           {
             "id": "similar_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -4037,6 +4221,10 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
               "type": "navigate",
             },
             "id": "similar_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -4044,10 +4232,6 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
         ],
         "id": "similar_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -4087,12 +4271,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_600_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 600",
                     "type": "text",
                   },
@@ -4143,12 +4328,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_602_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 602",
                     "type": "text",
                   },
@@ -4199,12 +4385,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_603_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 603",
                     "type": "text",
                   },
@@ -4255,12 +4442,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_604_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 604",
                     "type": "text",
                   },
@@ -4311,12 +4499,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_605_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 605",
                     "type": "text",
                   },
@@ -4367,12 +4556,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_606_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 606",
                     "type": "text",
                   },
@@ -4423,12 +4613,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_607_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 607",
                     "type": "text",
                   },
@@ -4479,12 +4670,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_608_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 608",
                     "type": "text",
                   },
@@ -4535,12 +4727,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_609_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 609",
                     "type": "text",
                   },
@@ -4591,12 +4784,13 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
                     "id": "similar_tv_610_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 610",
                     "type": "text",
                   },
@@ -4664,6 +4858,10 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "CineStream",
       "type": "text",

@@ -12,7 +12,9 @@ const CORNER_RADIUS = 12;
 const PLACEHOLDER_COLOR = "@surface_container_high";
 const HERO_HEIGHT = 250;
 const HERO_PLACEHOLDER_COLOR = "@surface_variant";
-export const SECTION_PADDING = { horizontal: 16, vertical: 8 };
+/** The v1 app's bold 22sp headings: Material's titleLarge size. */
+const HEADING: BlueprintModifier = { font_size: 22, font_weight: 700, text_color: "@on_background" };
+const HEADING_PADDING = { top: 5, start: 3 };
 
 export interface CardEntry {
     /** The id the detail screen opens, `tv_` included. */
@@ -38,15 +40,19 @@ export function initialsFallback(name: string, color: BlueprintColor = PLACEHOLD
 
 /**
  * The app bar of every v2 screen: the page title, with `back` the button that
- * goes back, and the screen's own actions.
+ * goes back, and the screen's own actions. `brand` is the heavier title of the
+ * screens headed by the app's name.
  */
 export function appTopBar<A extends { type: string } = never>(
     prefix: string,
     title: string,
-    { back = false, actions }: { back?: boolean; actions?: BlueprintComponent<never, A>[] } = {},
+    { back = false, brand = false, actions }: { back?: boolean; brand?: boolean; actions?: BlueprintComponent<never, A>[] } = {},
 ): TopBarComponent<never, A> {
     return topBar<A>(`${prefix}_top_bar`, {
-        title: text(`${prefix}_title`, title, { style: "headline" }),
+        title: text(`${prefix}_title`, title, {
+            style: "headline",
+            ...(brand && { modifier: { font_weight: 700, text_color: "@on_background" } }),
+        }),
         navigation_icon: back ? iconButton(`${prefix}_back`, "arrow_back", "Back", navigate("back")) : undefined,
         alignment: "start",
         actions,
@@ -126,9 +132,9 @@ function posterCard(id: string, entry: CardEntry): CardComponent {
                     height: { type: "exact", value: CARD_POSTER_HEIGHT },
                 }),
                 text(`${id}_title`, entry.title, {
-                    style: "label",
+                    style: "body",
                     max_lines: 2,
-                    modifier: { padding: { horizontal: 8, vertical: 12 } },
+                    modifier: { font_weight: 600, padding: { horizontal: 8, vertical: 12 } },
                 }),
             ]),
         ],
@@ -164,7 +170,11 @@ export function hero(backdropPath: string | null, title: string, details: Bluepr
         }),
         column(
             "hero_text",
-            [text("hero_title", title, { style: "title" }), spacer("hero_gap", 5), ...details],
+            [
+                text("hero_title", title, { style: "title", modifier: { ...HEADING, padding: HEADING_PADDING } }),
+                spacer("hero_gap", 5),
+                ...details,
+            ],
             { modifier: { padding: { all: 10 } } },
         ),
     ], { modifier: { width: { type: "fill" } } });
@@ -177,9 +187,17 @@ export function heroDescription(id: string, content: string): BlueprintComponent
 
 /** A section title and, with `seeAll`, the button that opens the whole list. */
 export function sectionHeader(prefix: string, title: string, seeAll?: NavigateAction): BlueprintComponent {
-    const children: BlueprintComponent[] = [text(`${prefix}_title`, title, { style: "title", modifier: { weight: 1 } })];
+    const children: BlueprintComponent[] = [
+        text(`${prefix}_title`, title, {
+            style: "title",
+            modifier: { ...HEADING, weight: 1, alignment: "center", padding: HEADING_PADDING },
+        }),
+    ];
     if (seeAll) {
-        children.push(button(`${prefix}_see_all`, "See All", seeAll, { variant: "text" }));
+        children.push(button(`${prefix}_see_all`, "See All", seeAll, {
+            variant: "text",
+            modifier: { alignment: "center", text_color: "@secondary" },
+        }));
     }
-    return row(`${prefix}_header`, children, { modifier: { width: { type: "fill" }, padding: SECTION_PADDING } });
+    return row(`${prefix}_header`, children, { modifier: { width: { type: "fill" } } });
 }
