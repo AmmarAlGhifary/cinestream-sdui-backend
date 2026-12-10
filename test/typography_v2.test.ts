@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import account from '../api/account_screen';
 import detail from '../api/movie_detail_screen';
 import home from '../api/home';
 import list from '../api/movie_list_screen';
+import { account as tmdbAccount, SIGNED_IN } from './helpers/account';
 import { fakeTmdb } from './helpers/axiosMock';
 import { expectValidBlueprint } from './helpers/blueprintSchema';
 import { invoke } from './helpers/http';
@@ -10,7 +12,7 @@ import { movieDetail, onTheAir, similar, trending, upcoming } from './fixtures/m
 vi.mock('axios', () => import('./helpers/axiosMock'));
 
 const BLUEPRINT = { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.7.0' };
-const BRAND = { style: 'headline', modifier: { font_weight: 700, text_color: '@on_background' } };
+const TOP_BAR_TITLE = { style: 'headline', modifier: { font_weight: 700, text_color: '@on_background' } };
 const HEADING = { font_size: 22, font_weight: 700, text_color: '@on_background', padding: { top: 5, start: 3 } };
 
 /** The node with this `id`, at any depth. */
@@ -33,12 +35,22 @@ async function detailBody() {
     return (await invoke(detail, { movie_id: '42' }, '/', { headers: BLUEPRINT })).body;
 }
 
-describe('v1 typography on v2 home and detail', () => {
+async function signedInAccount() {
+    fakeTmdb.respond({
+        '/account': tmdbAccount,
+        '/account/548/favorite/movies': { results: [] },
+        '/account/548/favorite/tv': { results: [] },
+    });
+    return (await invoke(account, {}, '/', { headers: { ...BLUEPRINT, ...SIGNED_IN } })).body;
+}
+
+describe('v1 typography on v2 screens', () => {
     beforeEach(() => fakeTmdb.reset());
 
-    it('weighs the app name and the hero title', async () => {
+    it('weighs the top bar title and the hero title', async () => {
         for (const body of [await homeBody(), await detailBody()]) {
-            expect(body.top_bar.title).toMatchObject(BRAND);
+            expect(body.top_bar.title).toMatchObject(TOP_BAR_TITLE);
+            expect(body.top_bar.background_color).toBe('@background');
             expect(find(body, 'hero_title').modifier).toEqual(HEADING);
             expectValidBlueprint(body);
         }
@@ -72,11 +84,24 @@ describe('v1 typography on v2 home and detail', () => {
         expect(title).toMatchObject({ style: 'body', max_lines: 2, modifier: { font_weight: 600 } });
     });
 
-    it('leaves the other app bars as they were', async () => {
+    it('gives the list and account top bars the same title style and background', async () => {
         fakeTmdb.respond({ '/trending/movie/week': trending });
+        const listBody = (await invoke(list, { list_type: 'trending' }, '/', { headers: BLUEPRINT })).body;
+        const accountBody = await signedInAccount();
 
-        const { body } = await invoke(list, { list_type: 'trending' }, '/', { headers: BLUEPRINT });
+        for (const body of [listBody, accountBody]) {
+            expect(body.top_bar.title).toMatchObject(TOP_BAR_TITLE);
+            expect(body.top_bar.background_color).toBe('@background');
+            expectValidBlueprint(body);
+        }
+    });
 
-        expect(body.top_bar.title).not.toHaveProperty('modifier');
+    it('draws the account section titles like the home ones', async () => {
+        const body = await signedInAccount();
+
+        for (const [prefix, title] of [['favorite_movie', 'Favorite movies'], ['favorite_tv', 'Favorite TV shows']]) {
+            expect(find(body, `${prefix}_header`).modifier).toEqual({ width: { type: 'fill' } });
+            expect(find(body, `${prefix}_title`)).toMatchObject({ text: title, modifier: { ...HEADING, alignment: 'center' } });
+        }
     });
 });

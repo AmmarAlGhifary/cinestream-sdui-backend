@@ -831,6 +831,7 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
       },
     ],
     "alignment": "start",
+    "background_color": "@background",
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
@@ -1625,6 +1626,7 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
       },
     ],
     "alignment": "start",
+    "background_color": "@background",
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
@@ -2419,6 +2421,7 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
       },
     ],
     "alignment": "start",
+    "background_color": "@background",
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
@@ -3267,6 +3270,7 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
       },
     ],
     "alignment": "start",
+    "background_color": "@background",
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
@@ -4061,6 +4065,7 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
       },
     ],
     "alignment": "start",
+    "background_color": "@background",
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",
@@ -4855,6 +4860,7 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
       },
     ],
     "alignment": "start",
+    "background_color": "@background",
     "id": "detail_top_bar",
     "title": {
       "id": "detail_title",

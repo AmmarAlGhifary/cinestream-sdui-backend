@@ -15,6 +15,7 @@ const HERO_PLACEHOLDER_COLOR = "@surface_variant";
 /** The v1 app's bold 22sp headings: Material's titleLarge size. */
 const HEADING: BlueprintModifier = { font_size: 22, font_weight: 700, text_color: "@on_background" };
 const HEADING_PADDING = { top: 5, start: 3 };
+const TOP_BAR_TITLE: BlueprintModifier = { font_weight: 700, text_color: "@on_background" };
 
 export interface CardEntry {
     /** The id the detail screen opens, `tv_` included. */
@@ -40,21 +41,18 @@ export function initialsFallback(name: string, color: BlueprintColor = PLACEHOLD
 
 /**
  * The app bar of every v2 screen: the page title, with `back` the button that
- * goes back, and the screen's own actions. `brand` is the heavier title of the
- * screens headed by the app's name.
+ * goes back, and the screen's own actions.
  */
 export function appTopBar<A extends { type: string } = never>(
     prefix: string,
     title: string,
-    { back = false, brand = false, actions }: { back?: boolean; brand?: boolean; actions?: BlueprintComponent<never, A>[] } = {},
+    { back = false, actions }: { back?: boolean; actions?: BlueprintComponent<never, A>[] } = {},
 ): TopBarComponent<never, A> {
     return topBar<A>(`${prefix}_top_bar`, {
-        title: text(`${prefix}_title`, title, {
-            style: "headline",
-            ...(brand && { modifier: { font_weight: 700, text_color: "@on_background" } }),
-        }),
+        title: text(`${prefix}_title`, title, { style: "headline", modifier: TOP_BAR_TITLE }),
         navigation_icon: back ? iconButton(`${prefix}_back`, "arrow_back", "Back", navigate("back")) : undefined,
         alignment: "start",
+        background_color: "@background",
         actions,
     });
 }
