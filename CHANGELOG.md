@@ -9,6 +9,14 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-10
+
+### Fixed
+
+- Blueprint v2 top bars now match v1 on every screen: the `@background` container and a bold title. The
+  account screen's "Favorite movies" and "Favorite TV shows" headers use the same bold section header style
+  as home. v1 responses are unchanged.
+
 ## [1.8.1] - 2026-12-10
 
 ### Fixed
@@ -195,7 +203,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.1...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.2...develop
+[1.8.2]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.7.0
