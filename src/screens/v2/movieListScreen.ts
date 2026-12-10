@@ -1,8 +1,8 @@
 import type { TmdbMovie, TmdbTvShow } from '../../data/tmdb/dtos';
-import { list, screen, text, topBar } from '../../sdui/blueprint/builders';
+import { list, screen } from '../../sdui/blueprint/builders';
 import type { BlueprintScreen } from '../../sdui/blueprint/types';
 import { displayTitle, posterUrl, tvContentId } from '../shared';
-import { type ListEntry, listItems } from './shared';
+import { appTopBar, type ListEntry, listItems } from './shared';
 
 function toMovieEntry(movie: TmdbMovie): ListEntry {
     return {
@@ -23,15 +23,12 @@ function toTvEntry(show: TmdbTvShow): ListEntry {
     };
 }
 
-/** The v1 app bar is a title only, so the top bar has no actions or back button either. */
+/** The v1 app bar is a title only, so the top bar has no back button either. */
 function listScreen(pageTitle: string, entries: ListEntry[]): BlueprintScreen {
     return screen(
         "movie_list_screen",
         list("movie_list", listItems("list_item", entries)),
-        topBar("list_top_bar", {
-            title: text("list_title", pageTitle, { style: "headline" }),
-            alignment: "start",
-        }),
+        appTopBar("list", pageTitle),
     );
 }
 
