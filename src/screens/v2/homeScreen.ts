@@ -1,9 +1,9 @@
 import type { TmdbMovie, TmdbTvShow } from '../../data/tmdb/dtos';
-import { button, column, iconButton, navigate, row, screen, text } from '../../sdui/blueprint/builders';
+import { button, column, iconButton, navigate, row, screen } from '../../sdui/blueprint/builders';
 import type { BlueprintComponent, BlueprintScreen } from '../../sdui/blueprint/types';
 import type { HomeContent } from '../homeScreen';
 import { APP_TITLE, displayTitle, posterUrl, tvContentId } from '../shared';
-import { appTopBar, type CardEntry, hero, posterCarousel, sectionHeader } from './shared';
+import { appTopBar, type CardEntry, hero, heroDescription, posterCarousel, sectionHeader } from './shared';
 
 function toMovieEntry(movie: TmdbMovie): CardEntry {
     return {
@@ -19,11 +19,10 @@ function toTvEntry(show: TmdbTvShow): CardEntry {
 
 function featured(movie: TmdbMovie): BlueprintComponent {
     return hero(movie.backdrop_path ?? null, displayTitle(movie), [
-        // Three lines keep the text inside the backdrop.
-        text("hero_description", movie.overview!, { max_lines: 3 }),
+        heroDescription("hero_description", movie.overview!),
         row("hero_buttons", [
             button("hero_view_details", "View Details", navigate("movie_detail_screen", { movie_id: movie.id.toString() })),
-        ]),
+        ], { modifier: { padding: { top: 16 } } }),
     ]);
 }
 

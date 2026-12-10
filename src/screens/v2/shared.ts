@@ -1,5 +1,5 @@
 /** The pieces the v2 screens share. */
-import { box, button, card, column, gradient, iconButton, image, list, navigate, row, spacer, text, topBar } from '../../sdui/blueprint/builders';
+import { button, card, column, iconButton, image, list, navigate, row, spacer, text, topBar } from '../../sdui/blueprint/builders';
 import { backdropUrl } from '../shared';
 import type { BlueprintColor, BlueprintComponent, BlueprintModifier, CardComponent, ImageComponent, ListComponent, NavigateAction, TopBarComponent } from '../../sdui/blueprint/types';
 
@@ -10,8 +10,8 @@ const CARD_WIDTH = 130;
 const CARD_POSTER_HEIGHT = 180;
 const CORNER_RADIUS = 12;
 const PLACEHOLDER_COLOR = "@surface_container_high";
-/** TMDB backdrops are 16:9. */
-const BACKDROP_RATIO = 1.778;
+const HERO_HEIGHT = 250;
+const HERO_PLACEHOLDER_COLOR = "@surface_variant";
 export const SECTION_PADDING = { horizontal: 16, vertical: 8 };
 
 export interface CardEntry {
@@ -152,26 +152,27 @@ export function posterCarousel(id: string, prefix: string, entries: CardEntry[])
     });
 }
 
-/** A backdrop with its title and `children` over the bottom, on a gradient into the page. */
-export function hero(backdropPath: string | null, title: string, children: BlueprintComponent[]): BlueprintComponent {
-    return box("hero", [
+/** The backdrop, then the title and the screen's own `details` under it. */
+export function hero(backdropPath: string | null, title: string, details: BlueprintComponent[]): BlueprintComponent {
+    return column("hero", [
         image("hero_image", backdropPath ? backdropUrl(backdropPath) : null, {
             content_description: title,
             scale: "crop",
-            aspect_ratio: BACKDROP_RATIO,
-            ...(!backdropPath && { fallback: { color: PLACEHOLDER_COLOR } }),
-            modifier: { width: { type: "fill" } },
-        }),
-        gradient("hero_scrim", {
-            direction: "vertical",
-            stops: [{ offset: 0, color: "@background", alpha: 0 }, { offset: 1, color: "@background", alpha: 1 }],
+            placeholder_color: HERO_PLACEHOLDER_COLOR,
+            ...(!backdropPath && { fallback: { color: HERO_PLACEHOLDER_COLOR } }),
+            modifier: { width: { type: "fill" }, height: { type: "exact", value: HERO_HEIGHT } },
         }),
         column(
             "hero_text",
-            [text("hero_title", title, { style: "headline" }), ...children],
-            { modifier: { alignment: "bottom_start", padding: { all: 16 } } },
+            [text("hero_title", title, { style: "title" }), spacer("hero_gap", 5), ...details],
+            { modifier: { padding: { all: 10 } } },
         ),
     ], { modifier: { width: { type: "fill" } } });
+}
+
+/** A line under the hero title, shown in full. */
+export function heroDescription(id: string, content: string): BlueprintComponent {
+    return text(id, content, { style: "body", modifier: { text_color: "@on_background" } });
 }
 
 /** A section title and, with `seeAll`, the button that opens the whole list. */
