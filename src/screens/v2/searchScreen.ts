@@ -1,8 +1,8 @@
 import type { TmdbMovie } from '../../data/tmdb/dtos';
-import { column, list, screen } from '../../sdui/blueprint/builders';
+import { column, screen } from '../../sdui/blueprint/builders';
 import type { BlueprintScreen } from '../../sdui/blueprint/types';
 import { displayTitle, posterUrl } from '../shared';
-import { type ListEntry, listItems } from './shared';
+import { type ListEntry, verticalList } from './shared';
 
 function toSearchResult(movie: TmdbMovie): ListEntry {
     return {
@@ -19,5 +19,5 @@ export function buildEmptySearchScreenV2(): BlueprintScreen {
 }
 
 export function buildSearchScreenV2(movies: TmdbMovie[]): BlueprintScreen {
-    return screen("search_screen", list("search_results", listItems("search_item", movies.map(toSearchResult))));
+    return screen("search_screen", verticalList("search_results", "search_item", movies.map(toSearchResult)));
 }

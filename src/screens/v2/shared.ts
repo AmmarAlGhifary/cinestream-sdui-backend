@@ -1,12 +1,14 @@
 /** The pieces the v2 screens share. */
 import { card, column, iconButton, image, list, navigate, row, spacer, text, topBar } from '../../sdui/blueprint/builders';
-import type { CardComponent, ImageComponent, ListComponent, TopBarComponent } from '../../sdui/blueprint/types';
+import type { BlueprintColor, BlueprintComponent, BlueprintModifier, CardComponent, ImageComponent, ListComponent, TopBarComponent } from '../../sdui/blueprint/types';
 
-const POSTER_WIDTH = 80;
-const POSTER_HEIGHT = 120;
+// The sizes of the v1 components in the app.
+const ROW_POSTER_WIDTH = 100;
+const ROW_POSTER_HEIGHT = 150;
+const CARD_WIDTH = 130;
+const CARD_POSTER_HEIGHT = 180;
+const CORNER_RADIUS = 12;
 const PLACEHOLDER_COLOR = "@surface_container_high";
-const CARD_WIDTH = 120;
-const CARD_HEIGHT = 180;
 
 export interface CardEntry {
     /** The id the detail screen opens, `tv_` included. */
@@ -26,19 +28,24 @@ export function initials(title: string): string {
 }
 
 /** What an image shows without a picture. */
-export function initialsFallback(name: string): ImageComponent["fallback"] {
-    return { text: initials(name), color: PLACEHOLDER_COLOR };
+export function initialsFallback(name: string, color: BlueprintColor = PLACEHOLDER_COLOR): ImageComponent["fallback"] {
+    return { text: initials(name), color };
 }
 
 /**
- * The app bar of every v2 screen: the page title and, with `back`, the button
- * that goes back.
+ * The app bar of every v2 screen: the page title, with `back` the button that
+ * goes back, and the screen's own actions.
  */
-export function appTopBar(prefix: string, title: string, { back = false } = {}): TopBarComponent {
-    return topBar(`${prefix}_top_bar`, {
+export function appTopBar<A extends { type: string } = never>(
+    prefix: string,
+    title: string,
+    { back = false, actions }: { back?: boolean; actions?: BlueprintComponent<never, A>[] } = {},
+): TopBarComponent<never, A> {
+    return topBar<A>(`${prefix}_top_bar`, {
         title: text(`${prefix}_title`, title, { style: "headline" }),
         navigation_icon: back ? iconButton(`${prefix}_back`, "arrow_back", "Back", navigate("back")) : undefined,
         alignment: "start",
+        actions,
     });
 }
 
@@ -55,11 +62,11 @@ function entryIds(prefix: string, entries: { movieId: string }[]): string[] {
     });
 }
 
-function poster(id: string, { title, posterUrl }: CardEntry, width: number, height: number): ImageComponent {
+function poster(id: string, { title, posterUrl }: CardEntry, modifier: BlueprintModifier): ImageComponent {
     return image(id, posterUrl, {
         content_description: title || undefined,
         scale: "crop",
-        modifier: { width: { type: "exact", value: width }, height: { type: "exact", value: height }, corner_radius: 8 },
+        modifier,
         ...(posterUrl === null && { fallback: initialsFallback(title) }),
     });
 }
@@ -73,25 +80,33 @@ function listItem(id: string, entry: ListEntry): CardComponent {
         navigate("movie_detail_screen", { movie_id: movieId }),
         [
             row(`${id}_row`, [
-                poster(`${id}_poster`, entry, POSTER_WIDTH, POSTER_HEIGHT),
+                poster(`${id}_poster`, entry, {
+                    width: { type: "exact", value: ROW_POSTER_WIDTH },
+                    height: { type: "exact", value: ROW_POSTER_HEIGHT },
+                    corner_radius: 8,
+                }),
                 column(
                     `${id}_text`,
                     [
                         text(`${id}_title`, title, { style: "title", max_lines: 2 }),
-                        spacer(`${id}_gap`, 4),
+                        spacer(`${id}_gap`, 8),
                         text(`${id}_subtitle`, subtitle, { modifier: { text_color: "@on_surface_variant" } }),
                     ],
-                    { modifier: { weight: 1, padding: { start: 12 } } },
+                    { modifier: { weight: 1, padding: { start: 16 } } },
                 ),
             ]),
         ],
-        { modifier: { padding: { horizontal: 16, vertical: 8 } } },
+        { modifier: { corner_radius: CORNER_RADIUS, padding: { all: 8 } } },
     );
 }
 
-export function listItems(prefix: string, entries: ListEntry[]): CardComponent[] {
+/** A vertical list of rows, one per entry. */
+export function verticalList(id: string, prefix: string, entries: ListEntry[]): ListComponent {
     const ids = entryIds(prefix, entries);
-    return entries.map((entry, index) => listItem(ids[index], entry));
+    return list(id, entries.map((entry, index) => listItem(ids[index], entry)), {
+        spacing: 12,
+        content_padding: { all: 16 },
+    });
 }
 
 /** A card of a horizontal list: the poster above the title, opening the detail screen. */
@@ -101,12 +116,25 @@ function posterCard(id: string, entry: CardEntry): CardComponent {
         navigate("movie_detail_screen", { movie_id: entry.movieId }),
         [
             column(`${id}_column`, [
-                poster(`${id}_poster`, entry, CARD_WIDTH, CARD_HEIGHT),
-                spacer(`${id}_gap`, 4),
-                text(`${id}_title`, entry.title, { style: "label", max_lines: 2 }),
+                // No radius of its own: the card's corner clips the top.
+                poster(`${id}_poster`, entry, {
+                    width: { type: "fill" },
+                    height: { type: "exact", value: CARD_POSTER_HEIGHT },
+                }),
+                text(`${id}_title`, entry.title, {
+                    style: "label",
+                    max_lines: 2,
+                    modifier: { padding: { horizontal: 8, vertical: 12 } },
+                }),
             ]),
         ],
-        { modifier: { width: { type: "exact", value: CARD_WIDTH } } },
+        {
+            modifier: {
+                width: { type: "exact", value: CARD_WIDTH },
+                corner_radius: CORNER_RADIUS,
+                background_color: "@surface_variant",
+            },
+        },
     );
 }
 
@@ -115,7 +143,7 @@ export function posterCarousel(id: string, prefix: string, entries: CardEntry[])
     const ids = entryIds(prefix, entries);
     return list(id, entries.map((entry, index) => posterCard(ids[index], entry)), {
         orientation: "horizontal",
-        spacing: 12,
-        content_padding: { horizontal: 16 },
+        spacing: 16,
+        content_padding: { start: 12, end: 12 },
     });
 }

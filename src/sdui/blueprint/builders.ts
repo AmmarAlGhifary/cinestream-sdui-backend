@@ -5,6 +5,7 @@ import type {
     BlueprintComponent,
     BlueprintScreen,
     BoxComponent,
+    ButtonComponent,
     CardComponent,
     ColumnComponent,
     GradientComponent,
@@ -21,6 +22,13 @@ import type {
 
 type Props<T> = Partial<Omit<T, "type" | "id">>;
 
+/*
+ * `A` is the type of a host app's own actions (CineStream's share), which the
+ * builders that hold actions or children carry through; it is `never` otherwise.
+ */
+type Custom = { type: string };
+type Node<A extends Custom> = BlueprintComponent<never, A>;
+
 /** `{ type, id, ...props }` without the props that are undefined. */
 function node<T extends { type: string }>(type: T["type"], id: string, props: object = {}): T {
     const defined = Object.entries(props).filter(([, value]) => value !== undefined);
@@ -35,28 +43,44 @@ export function image(id: string, url: string | null, props: Props<ImageComponen
     return node("image", id, { url, ...props });
 }
 
-export function column(id: string, children: BlueprintComponent[], props: Props<ColumnComponent> = {}): ColumnComponent {
+export function column<A extends Custom = never>(
+    id: string,
+    children: Node<A>[],
+    props: Props<ColumnComponent<never, A>> = {},
+): ColumnComponent<never, A> {
     return node("column", id, { children, ...props });
 }
 
-export function row(id: string, children: BlueprintComponent[], props: Props<RowComponent> = {}): RowComponent {
+export function row<A extends Custom = never>(
+    id: string,
+    children: Node<A>[],
+    props: Props<RowComponent<never, A>> = {},
+): RowComponent<never, A> {
     return node("row", id, { children, ...props });
 }
 
-export function box(id: string, children: BlueprintComponent[], props: Props<BoxComponent> = {}): BoxComponent {
+export function box<A extends Custom = never>(
+    id: string,
+    children: Node<A>[],
+    props: Props<BoxComponent<never, A>> = {},
+): BoxComponent<never, A> {
     return node("box", id, { children, ...props });
 }
 
-export function card(
+export function card<A extends Custom = never>(
     id: string,
-    action: BlueprintAction | undefined,
-    children: BlueprintComponent[],
-    props: Props<CardComponent> = {},
-): CardComponent {
+    action: BlueprintAction<NoInfer<A>> | undefined,
+    children: Node<A>[],
+    props: Props<CardComponent<never, A>> = {},
+): CardComponent<never, A> {
     return node("card", id, { action, children, ...props });
 }
 
-export function list(id: string, children: BlueprintComponent[], props: Props<ListComponent> = {}): ListComponent {
+export function list<A extends Custom = never>(
+    id: string,
+    children: Node<A>[],
+    props: Props<ListComponent<never, A>> = {},
+): ListComponent<never, A> {
     return node("list", id, { children, ...props });
 }
 
@@ -68,17 +92,29 @@ export function icon(id: string, name: string, props: Props<IconComponent> = {})
     return node("icon", id, { icon: name, ...props });
 }
 
-export function iconButton(
+export function button<A extends Custom = never>(
+    id: string,
+    label: string,
+    action?: BlueprintAction<NoInfer<A>>,
+    props: Props<ButtonComponent<A>> = {},
+): ButtonComponent<A> {
+    return node("button", id, { text: label, action, ...props });
+}
+
+export function iconButton<A extends Custom = never>(
     id: string,
     name: string,
     contentDescription: string,
-    action?: BlueprintAction,
-    props: Props<IconButtonComponent> = {},
-): IconButtonComponent {
+    action?: BlueprintAction<NoInfer<A>>,
+    props: Props<IconButtonComponent<A>> = {},
+): IconButtonComponent<A> {
     return node("icon_button", id, { icon: name, content_description: contentDescription, action, ...props });
 }
 
-export function topBar(id: string, props: Props<TopBarComponent> = {}): TopBarComponent {
+export function topBar<A extends Custom = never>(
+    id: string,
+    props: Props<TopBarComponent<never, A>> = {},
+): TopBarComponent<never, A> {
     return node("top_bar", id, props);
 }
 
@@ -95,6 +131,10 @@ export function apiCall(method: ApiCallAction["method"], endpoint: string, body?
 }
 
 /** A v2 screen: `version` 2 and no `schema_version`. */
-export function screen(screenId: string, body: BlueprintComponent, top?: TopBarComponent): BlueprintScreen {
+export function screen<A extends Custom = never>(
+    screenId: string,
+    body: Node<A>,
+    top?: TopBarComponent<never, A>,
+): BlueprintScreen<never, A> {
     return { screen_id: screenId, version: 2, ...(top && { top_bar: top }), body };
 }
