@@ -9,6 +9,24 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-10
+
+### Added
+
+- Blueprint v2 screens. A client that sends `X-SDUI-Schema: 2` and `X-Blueprint-Version` 0.7.0 or newer
+  (numeric semver compare) gets every screen as a [Blueprint](https://github.com/AmmarAlGhifary/blueprint)
+  0.7.0 payload built only from stock components: search, the movie, TV and similar lists, account, movie and
+  TV detail, and home. Every other request, including all released apps, gets the existing format unchanged.
+- In v2, the favorite heart is an `icon_button` with id `favorite_<movie_id>` and an `api_call` to
+  `api/favorite`. For a v2 client, `POST /api/favorite` also returns `patch: [{id, node}]`, which replaces
+  the heart in place.
+- Every v2 payload is validated in tests against the schema published with Blueprint v0.7.0.
+
+### Changed
+
+- Every screen route and `POST /api/favorite` now send `Vary: X-SDUI-Schema, X-Blueprint-Version` and
+  echo the format served in the response header `X-SDUI-Schema` (`1` or `2`). The v1 bodies are unchanged.
+
 ## [1.7.0] - 2026-12-02
 
 ### Added
@@ -169,7 +187,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.7.0...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.0...develop
+[1.8.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.7.0
 [1.6.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.6.0
 [1.5.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.5.0
