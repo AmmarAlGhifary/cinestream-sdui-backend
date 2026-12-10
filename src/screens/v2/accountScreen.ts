@@ -4,7 +4,7 @@ import { column, image, screen, spacer, text } from '../../sdui/blueprint/builde
 import type { BlueprintComponent, BlueprintScreen } from '../../sdui/blueprint/types';
 import type { AccountContent } from '../accountScreen';
 import { posterUrl, tvContentId } from '../shared';
-import { appTopBar, type CardEntry, initialsFallback, posterCarousel } from './shared';
+import { appTopBar, type CardEntry, initialsFallback, posterCarousel, sectionHeader } from './shared';
 
 const AVATAR_SIZE = 96;
 
@@ -46,7 +46,7 @@ function toEntry(movieId: string, favorite: TmdbFavorite, title: string): CardEn
 function section(prefix: string, header: string, entries: CardEntry[], emptyText: string): BlueprintComponent[] {
     const padding = { horizontal: 16, vertical: 8 };
     return [
-        text(`${prefix}_header`, header, { style: "title", modifier: { padding } }),
+        sectionHeader(prefix, header),
         entries.length > 0
             ? posterCarousel(`${prefix}_carousel`, prefix, entries)
             : text(`${prefix}_empty`, emptyText, { modifier: { padding, text_color: "@on_surface_variant" } }),

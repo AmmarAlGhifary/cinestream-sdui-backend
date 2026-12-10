@@ -840,9 +840,14 @@ exports[`GET /api/movie_list_screen as Blueprint v2 > returns the similar movies
   "screen_id": "movie_list_screen",
   "top_bar": {
     "alignment": "start",
+    "background_color": "@background",
     "id": "list_top_bar",
     "title": {
       "id": "list_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "Similar Movies",
       "type": "text",
@@ -1693,9 +1698,14 @@ exports[`GET /api/movie_list_screen as Blueprint v2 > returns the similar shows 
   "screen_id": "movie_list_screen",
   "top_bar": {
     "alignment": "start",
+    "background_color": "@background",
     "id": "list_top_bar",
     "title": {
       "id": "list_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "Similar Shows",
       "type": "text",
@@ -2625,9 +2635,14 @@ exports[`GET /api/movie_list_screen as Blueprint v2 > returns the trending list 
   "screen_id": "movie_list_screen",
   "top_bar": {
     "alignment": "start",
+    "background_color": "@background",
     "id": "list_top_bar",
     "title": {
       "id": "list_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "Trending Movies",
       "type": "text",
@@ -3478,9 +3493,14 @@ exports[`GET /api/movie_list_screen as Blueprint v2 > returns the upcoming list 
   "screen_id": "movie_list_screen",
   "top_bar": {
     "alignment": "start",
+    "background_color": "@background",
     "id": "list_top_bar",
     "title": {
       "id": "list_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "Upcoming Movies",
       "type": "text",

@@ -55,7 +55,6 @@ function detailScreen(content: DetailContent): DetailScreenV2 {
             ...similarSection(content),
         ], { scrollable: true }),
         appTopBar<ShareAction>("detail", APP_TITLE, {
-            brand: true,
             actions: [favoriteHeart(movieId, isFavorite), shareButton],
         }),
     );

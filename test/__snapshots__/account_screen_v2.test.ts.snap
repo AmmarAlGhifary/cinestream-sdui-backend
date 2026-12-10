@@ -56,16 +56,32 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
         "type": "column",
       },
       {
+        "children": [
+          {
+            "id": "favorite_movie_title",
+            "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Favorite movies",
+            "type": "text",
+          },
+        ],
         "id": "favorite_movie_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+          "width": {
+            "type": "fill",
           },
         },
-        "style": "title",
-        "text": "Favorite movies",
-        "type": "text",
+        "type": "row",
       },
       {
         "children": [
@@ -198,16 +214,32 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
         "type": "list",
       },
       {
+        "children": [
+          {
+            "id": "favorite_tv_title",
+            "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Favorite TV shows",
+            "type": "text",
+          },
+        ],
         "id": "favorite_tv_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+          "width": {
+            "type": "fill",
           },
         },
-        "style": "title",
-        "text": "Favorite TV shows",
-        "type": "text",
+        "type": "row",
       },
       {
         "children": [
@@ -346,6 +378,7 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
   "screen_id": "account_screen",
   "top_bar": {
     "alignment": "start",
+    "background_color": "@background",
     "id": "account_top_bar",
     "navigation_icon": {
       "action": {
@@ -359,6 +392,10 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
     },
     "title": {
       "id": "account_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "Account",
       "type": "text",
@@ -425,16 +462,32 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
         "type": "column",
       },
       {
+        "children": [
+          {
+            "id": "favorite_movie_title",
+            "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Favorite movies",
+            "type": "text",
+          },
+        ],
         "id": "favorite_movie_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+          "width": {
+            "type": "fill",
           },
         },
-        "style": "title",
-        "text": "Favorite movies",
-        "type": "text",
+        "type": "row",
       },
       {
         "id": "favorite_movie_empty",
@@ -449,16 +502,32 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
         "type": "text",
       },
       {
+        "children": [
+          {
+            "id": "favorite_tv_title",
+            "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Favorite TV shows",
+            "type": "text",
+          },
+        ],
         "id": "favorite_tv_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+          "width": {
+            "type": "fill",
           },
         },
-        "style": "title",
-        "text": "Favorite TV shows",
-        "type": "text",
+        "type": "row",
       },
       {
         "id": "favorite_tv_empty",
@@ -480,6 +549,7 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
   "screen_id": "account_screen",
   "top_bar": {
     "alignment": "start",
+    "background_color": "@background",
     "id": "account_top_bar",
     "navigation_icon": {
       "action": {
@@ -493,6 +563,10 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
     },
     "title": {
       "id": "account_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "Account",
       "type": "text",
@@ -559,16 +633,32 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
         "type": "column",
       },
       {
+        "children": [
+          {
+            "id": "favorite_movie_title",
+            "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Favorite movies",
+            "type": "text",
+          },
+        ],
         "id": "favorite_movie_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+          "width": {
+            "type": "fill",
           },
         },
-        "style": "title",
-        "text": "Favorite movies",
-        "type": "text",
+        "type": "row",
       },
       {
         "children": [
@@ -701,16 +791,32 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
         "type": "list",
       },
       {
+        "children": [
+          {
+            "id": "favorite_tv_title",
+            "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
+              "weight": 1,
+            },
+            "style": "title",
+            "text": "Favorite TV shows",
+            "type": "text",
+          },
+        ],
         "id": "favorite_tv_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
+          "width": {
+            "type": "fill",
           },
         },
-        "style": "title",
-        "text": "Favorite TV shows",
-        "type": "text",
+        "type": "row",
       },
       {
         "children": [
@@ -849,6 +955,7 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
   "screen_id": "account_screen",
   "top_bar": {
     "alignment": "start",
+    "background_color": "@background",
     "id": "account_top_bar",
     "navigation_icon": {
       "action": {
@@ -862,6 +969,10 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
     },
     "title": {
       "id": "account_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "Account",
       "type": "text",

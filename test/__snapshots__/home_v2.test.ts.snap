@@ -1376,6 +1376,7 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
       },
     ],
     "alignment": "start",
+    "background_color": "@background",
     "id": "home_top_bar",
     "title": {
       "id": "home_title",
@@ -3379,6 +3380,7 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
       },
     ],
     "alignment": "start",
+    "background_color": "@background",
     "id": "home_top_bar",
     "title": {
       "id": "home_title",

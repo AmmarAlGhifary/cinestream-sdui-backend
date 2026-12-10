@@ -45,7 +45,6 @@ export function buildHomeScreenV2({ hero: first, trending, upcoming, tvShows }: 
             ...(tvShows.length > 0 ? section("tv", "Latest TV Shows", tvShows.map(toTvEntry)) : []),
         ], { scrollable: true }),
         appTopBar("home", APP_TITLE, {
-            brand: true,
             actions: [iconButton("home_search", "search", "Search", navigate("search_screen"))],
         }),
     );
