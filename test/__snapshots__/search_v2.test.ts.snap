@@ -1,0 +1,295 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GET /api/search as Blueprint v2 > returns the empty search screen without calling TMDB 1`] = `
+{
+  "body": {
+    "children": [],
+    "id": "search_empty",
+    "type": "column",
+  },
+  "screen_id": "search_screen",
+  "top_bar": {
+    "id": "search_top_bar",
+    "navigation_icon": {
+      "action": {
+        "destination": "back",
+        "type": "navigate",
+      },
+      "content_description": "Back",
+      "icon": "arrow_back",
+      "id": "search_back",
+      "type": "icon_button",
+    },
+    "title": {
+      "id": "search_title",
+      "style": "title",
+      "text": "Search",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;
+
+exports[`GET /api/search as Blueprint v2 > returns the search results screen at Blueprint 0.7.0 1`] = `
+{
+  "body": {
+    "children": [
+      {
+        "action": {
+          "destination": "movie_detail_screen",
+          "params": {
+            "movie_id": "400",
+          },
+          "type": "navigate",
+        },
+        "children": [
+          {
+            "children": [
+              {
+                "content_description": "Movie 400",
+                "id": "search_item_400_poster",
+                "modifier": {
+                  "corner_radius": 8,
+                  "height": {
+                    "type": "exact",
+                    "value": 120,
+                  },
+                  "width": {
+                    "type": "exact",
+                    "value": 80,
+                  },
+                },
+                "scale": "crop",
+                "type": "image",
+                "url": "https://image.tmdb.org/t/p/w500/poster-400.jpg",
+              },
+              {
+                "children": [
+                  {
+                    "id": "search_item_400_title",
+                    "max_lines": 2,
+                    "style": "title",
+                    "text": "Movie 400",
+                    "type": "text",
+                  },
+                  {
+                    "id": "search_item_400_gap",
+                    "size": 4,
+                    "type": "spacer",
+                  },
+                  {
+                    "id": "search_item_400_subtitle",
+                    "modifier": {
+                      "text_color": "@on_surface_variant",
+                    },
+                    "text": "⭐ 7.3 | 📅 2026-01-15",
+                    "type": "text",
+                  },
+                ],
+                "id": "search_item_400_text",
+                "modifier": {
+                  "padding": {
+                    "start": 12,
+                  },
+                  "weight": 1,
+                },
+                "type": "column",
+              },
+            ],
+            "id": "search_item_400_row",
+            "type": "row",
+          },
+        ],
+        "id": "search_item_400",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "type": "card",
+      },
+      {
+        "action": {
+          "destination": "movie_detail_screen",
+          "params": {
+            "movie_id": "401",
+          },
+          "type": "navigate",
+        },
+        "children": [
+          {
+            "children": [
+              {
+                "content_description": "Movie 401",
+                "fallback": {
+                  "color": "@surface_container_high",
+                  "text": "M4",
+                },
+                "id": "search_item_401_poster",
+                "modifier": {
+                  "corner_radius": 8,
+                  "height": {
+                    "type": "exact",
+                    "value": 120,
+                  },
+                  "width": {
+                    "type": "exact",
+                    "value": 80,
+                  },
+                },
+                "scale": "crop",
+                "type": "image",
+                "url": null,
+              },
+              {
+                "children": [
+                  {
+                    "id": "search_item_401_title",
+                    "max_lines": 2,
+                    "style": "title",
+                    "text": "Movie 401",
+                    "type": "text",
+                  },
+                  {
+                    "id": "search_item_401_gap",
+                    "size": 4,
+                    "type": "spacer",
+                  },
+                  {
+                    "id": "search_item_401_subtitle",
+                    "modifier": {
+                      "text_color": "@on_surface_variant",
+                    },
+                    "text": "⭐ N/A | 📅 Unknown",
+                    "type": "text",
+                  },
+                ],
+                "id": "search_item_401_text",
+                "modifier": {
+                  "padding": {
+                    "start": 12,
+                  },
+                  "weight": 1,
+                },
+                "type": "column",
+              },
+            ],
+            "id": "search_item_401_row",
+            "type": "row",
+          },
+        ],
+        "id": "search_item_401",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "type": "card",
+      },
+      {
+        "action": {
+          "destination": "movie_detail_screen",
+          "params": {
+            "movie_id": "402",
+          },
+          "type": "navigate",
+        },
+        "children": [
+          {
+            "children": [
+              {
+                "content_description": "Named Only",
+                "id": "search_item_402_poster",
+                "modifier": {
+                  "corner_radius": 8,
+                  "height": {
+                    "type": "exact",
+                    "value": 120,
+                  },
+                  "width": {
+                    "type": "exact",
+                    "value": 80,
+                  },
+                },
+                "scale": "crop",
+                "type": "image",
+                "url": "https://image.tmdb.org/t/p/w500/poster-402.jpg",
+              },
+              {
+                "children": [
+                  {
+                    "id": "search_item_402_title",
+                    "max_lines": 2,
+                    "style": "title",
+                    "text": "Named Only",
+                    "type": "text",
+                  },
+                  {
+                    "id": "search_item_402_gap",
+                    "size": 4,
+                    "type": "spacer",
+                  },
+                  {
+                    "id": "search_item_402_subtitle",
+                    "modifier": {
+                      "text_color": "@on_surface_variant",
+                    },
+                    "text": "⭐ 0.0 | 📅 2026-01-15",
+                    "type": "text",
+                  },
+                ],
+                "id": "search_item_402_text",
+                "modifier": {
+                  "padding": {
+                    "start": 12,
+                  },
+                  "weight": 1,
+                },
+                "type": "column",
+              },
+            ],
+            "id": "search_item_402_row",
+            "type": "row",
+          },
+        ],
+        "id": "search_item_402",
+        "modifier": {
+          "padding": {
+            "horizontal": 16,
+            "vertical": 8,
+          },
+        },
+        "type": "card",
+      },
+    ],
+    "id": "search_results",
+    "type": "list",
+  },
+  "screen_id": "search_screen",
+  "top_bar": {
+    "id": "search_top_bar",
+    "navigation_icon": {
+      "action": {
+        "destination": "back",
+        "type": "navigate",
+      },
+      "content_description": "Back",
+      "icon": "arrow_back",
+      "id": "search_back",
+      "type": "icon_button",
+    },
+    "title": {
+      "id": "search_title",
+      "style": "title",
+      "text": "Search",
+      "type": "text",
+    },
+    "type": "top_bar",
+  },
+  "version": 2,
+}
+`;
