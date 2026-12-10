@@ -97,6 +97,13 @@ const NEGOTIATED: ErrorCode[] = [
     'TV_NOT_FOUND',
     'SIGN_IN_REQUIRED',
     'SESSION_EXPIRED',
+    // Reached through the home screen.
+    'CONTENT_UNAVAILABLE',
+    'RATE_LIMITED',
+    'UPSTREAM_TIMEOUT',
+    'UPSTREAM_ERROR',
+    'SERVICE_MISCONFIGURED',
+    'INTERNAL_ERROR',
 ];
 
 /** Codes that are decided before TMDB is contacted. */
