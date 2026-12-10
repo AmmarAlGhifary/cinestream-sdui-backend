@@ -27,6 +27,15 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
             "children": [
               {
                 "id": "hero_title",
+                "modifier": {
+                  "font_size": 22,
+                  "font_weight": 700,
+                  "padding": {
+                    "start": 3,
+                    "top": 5,
+                  },
+                  "text_color": "@on_background",
+                },
                 "style": "title",
                 "text": "Movie 100",
                 "type": "text",
@@ -56,6 +65,9 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                       "type": "navigate",
                     },
                     "id": "hero_view_details",
+                    "modifier": {
+                      "text_color": "@on_background",
+                    },
                     "text": "View Details",
                     "type": "button",
                   },
@@ -91,6 +103,14 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
           {
             "id": "trending_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -106,6 +126,10 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
               "type": "navigate",
             },
             "id": "trending_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -113,10 +137,6 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
         ],
         "id": "trending_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -156,12 +176,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_101_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Named Only",
                     "type": "text",
                   },
@@ -216,12 +237,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_102_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 102",
                     "type": "text",
                   },
@@ -272,12 +294,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_103_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 103",
                     "type": "text",
                   },
@@ -328,12 +351,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_104_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 104",
                     "type": "text",
                   },
@@ -384,12 +408,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_105_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 105",
                     "type": "text",
                   },
@@ -440,12 +465,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_106_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 106",
                     "type": "text",
                   },
@@ -496,12 +522,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_107_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 107",
                     "type": "text",
                   },
@@ -552,12 +579,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_108_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 108",
                     "type": "text",
                   },
@@ -608,12 +636,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_109_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 109",
                     "type": "text",
                   },
@@ -664,12 +693,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "trending_110_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 110",
                     "type": "text",
                   },
@@ -704,6 +734,14 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
           {
             "id": "upcoming_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -719,6 +757,10 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
               "type": "navigate",
             },
             "id": "upcoming_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -726,10 +768,6 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
         ],
         "id": "upcoming_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -769,12 +807,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_200_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 200",
                     "type": "text",
                   },
@@ -825,12 +864,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_201_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 201",
                     "type": "text",
                   },
@@ -881,12 +921,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_202_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 202",
                     "type": "text",
                   },
@@ -937,12 +978,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_203_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 203",
                     "type": "text",
                   },
@@ -993,12 +1035,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_204_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 204",
                     "type": "text",
                   },
@@ -1049,12 +1092,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_205_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 205",
                     "type": "text",
                   },
@@ -1105,12 +1149,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_206_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 206",
                     "type": "text",
                   },
@@ -1161,12 +1206,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_207_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 207",
                     "type": "text",
                   },
@@ -1217,12 +1263,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_208_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 208",
                     "type": "text",
                   },
@@ -1273,12 +1320,13 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                     "id": "upcoming_209_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 209",
                     "type": "text",
                   },
@@ -1331,6 +1379,10 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
     "id": "home_top_bar",
     "title": {
       "id": "home_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "CineStream",
       "type": "text",
@@ -1368,6 +1420,15 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
             "children": [
               {
                 "id": "hero_title",
+                "modifier": {
+                  "font_size": 22,
+                  "font_weight": 700,
+                  "padding": {
+                    "start": 3,
+                    "top": 5,
+                  },
+                  "text_color": "@on_background",
+                },
                 "style": "title",
                 "text": "Movie 100",
                 "type": "text",
@@ -1397,6 +1458,9 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                       "type": "navigate",
                     },
                     "id": "hero_view_details",
+                    "modifier": {
+                      "text_color": "@on_background",
+                    },
                     "text": "View Details",
                     "type": "button",
                   },
@@ -1432,6 +1496,14 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
           {
             "id": "trending_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -1447,6 +1519,10 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
               "type": "navigate",
             },
             "id": "trending_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -1454,10 +1530,6 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
         ],
         "id": "trending_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -1497,12 +1569,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_101_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Named Only",
                     "type": "text",
                   },
@@ -1557,12 +1630,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_102_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 102",
                     "type": "text",
                   },
@@ -1613,12 +1687,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_103_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 103",
                     "type": "text",
                   },
@@ -1669,12 +1744,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_104_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 104",
                     "type": "text",
                   },
@@ -1725,12 +1801,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_105_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 105",
                     "type": "text",
                   },
@@ -1781,12 +1858,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_106_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 106",
                     "type": "text",
                   },
@@ -1837,12 +1915,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_107_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 107",
                     "type": "text",
                   },
@@ -1893,12 +1972,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_108_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 108",
                     "type": "text",
                   },
@@ -1949,12 +2029,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_109_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 109",
                     "type": "text",
                   },
@@ -2005,12 +2086,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "trending_110_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 110",
                     "type": "text",
                   },
@@ -2045,6 +2127,14 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
           {
             "id": "upcoming_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -2060,6 +2150,10 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
               "type": "navigate",
             },
             "id": "upcoming_see_all",
+            "modifier": {
+              "alignment": "center",
+              "text_color": "@secondary",
+            },
             "text": "See All",
             "type": "button",
             "variant": "text",
@@ -2067,10 +2161,6 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
         ],
         "id": "upcoming_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -2110,12 +2200,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_200_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 200",
                     "type": "text",
                   },
@@ -2166,12 +2257,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_201_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 201",
                     "type": "text",
                   },
@@ -2222,12 +2314,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_202_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 202",
                     "type": "text",
                   },
@@ -2278,12 +2371,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_203_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 203",
                     "type": "text",
                   },
@@ -2334,12 +2428,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_204_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 204",
                     "type": "text",
                   },
@@ -2390,12 +2485,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_205_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 205",
                     "type": "text",
                   },
@@ -2446,12 +2542,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_206_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 206",
                     "type": "text",
                   },
@@ -2502,12 +2599,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_207_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 207",
                     "type": "text",
                   },
@@ -2558,12 +2656,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_208_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 208",
                     "type": "text",
                   },
@@ -2614,12 +2713,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "upcoming_209_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Movie 209",
                     "type": "text",
                   },
@@ -2654,6 +2754,14 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
           {
             "id": "tv_title",
             "modifier": {
+              "alignment": "center",
+              "font_size": 22,
+              "font_weight": 700,
+              "padding": {
+                "start": 3,
+                "top": 5,
+              },
+              "text_color": "@on_background",
               "weight": 1,
             },
             "style": "title",
@@ -2663,10 +2771,6 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
         ],
         "id": "tv_header",
         "modifier": {
-          "padding": {
-            "horizontal": 16,
-            "vertical": 8,
-          },
           "width": {
             "type": "fill",
           },
@@ -2706,12 +2810,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_500_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 500",
                     "type": "text",
                   },
@@ -2762,12 +2867,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_502_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 502",
                     "type": "text",
                   },
@@ -2818,12 +2924,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_503_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 503",
                     "type": "text",
                   },
@@ -2874,12 +2981,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_504_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 504",
                     "type": "text",
                   },
@@ -2930,12 +3038,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_505_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 505",
                     "type": "text",
                   },
@@ -2986,12 +3095,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_506_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 506",
                     "type": "text",
                   },
@@ -3042,12 +3152,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_507_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 507",
                     "type": "text",
                   },
@@ -3098,12 +3209,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_508_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 508",
                     "type": "text",
                   },
@@ -3154,12 +3266,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_509_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 509",
                     "type": "text",
                   },
@@ -3210,12 +3323,13 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                     "id": "tv_tv_510_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "Show 510",
                     "type": "text",
                   },
@@ -3268,6 +3382,10 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
     "id": "home_top_bar",
     "title": {
       "id": "home_title",
+      "modifier": {
+        "font_weight": 700,
+        "text_color": "@on_background",
+      },
       "style": "headline",
       "text": "CineStream",
       "type": "text",

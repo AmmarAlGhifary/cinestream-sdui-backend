@@ -100,12 +100,13 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "id": "favorite_movie_42_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "The Answer",
                     "type": "text",
                   },
@@ -160,12 +161,13 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "id": "favorite_movie_7_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "No Poster",
                     "type": "text",
                   },
@@ -240,12 +242,13 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "id": "favorite_tv_tv_1399_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "A Show",
                     "type": "text",
                   },
@@ -299,12 +302,13 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "id": "favorite_tv_tv_66_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "",
                     "type": "text",
                   },
@@ -599,12 +603,13 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "id": "favorite_movie_42_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "The Answer",
                     "type": "text",
                   },
@@ -659,12 +664,13 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "id": "favorite_movie_7_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "No Poster",
                     "type": "text",
                   },
@@ -739,12 +745,13 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "id": "favorite_tv_tv_1399_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "A Show",
                     "type": "text",
                   },
@@ -798,12 +805,13 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "id": "favorite_tv_tv_66_title",
                     "max_lines": 2,
                     "modifier": {
+                      "font_weight": 600,
                       "padding": {
                         "horizontal": 8,
                         "vertical": 12,
                       },
                     },
-                    "style": "label",
+                    "style": "body",
                     "text": "",
                     "type": "text",
                   },

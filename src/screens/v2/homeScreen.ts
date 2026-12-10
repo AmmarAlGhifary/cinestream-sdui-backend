@@ -21,7 +21,9 @@ function featured(movie: TmdbMovie): BlueprintComponent {
     return hero(movie.backdrop_path ?? null, displayTitle(movie), [
         heroDescription("hero_description", movie.overview!),
         row("hero_buttons", [
-            button("hero_view_details", "View Details", navigate("movie_detail_screen", { movie_id: movie.id.toString() })),
+            button("hero_view_details", "View Details", navigate("movie_detail_screen", { movie_id: movie.id.toString() }), {
+                modifier: { text_color: "@on_background" },
+            }),
         ], { modifier: { padding: { top: 16 } } }),
     ]);
 }
@@ -43,6 +45,7 @@ export function buildHomeScreenV2({ hero: first, trending, upcoming, tvShows }: 
             ...(tvShows.length > 0 ? section("tv", "Latest TV Shows", tvShows.map(toTvEntry)) : []),
         ], { scrollable: true }),
         appTopBar("home", APP_TITLE, {
+            brand: true,
             actions: [iconButton("home_search", "search", "Search", navigate("search_screen"))],
         }),
     );

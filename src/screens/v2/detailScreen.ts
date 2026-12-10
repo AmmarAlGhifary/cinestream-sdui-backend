@@ -5,7 +5,7 @@ import type { ShareAction } from '../../sdui/models';
 import { share } from '../../sdui/builders';
 import { APP_TITLE, displayTitle, posterUrl, tvContentId } from '../shared';
 import { favoriteHeart } from './favoriteHeart';
-import { appTopBar, type CardEntry, hero, heroDescription, posterCarousel, SECTION_PADDING, sectionHeader } from './shared';
+import { appTopBar, type CardEntry, hero, heroDescription, posterCarousel, sectionHeader } from './shared';
 
 /** `share_action` is CineStream's own action, which the app registers. */
 export type DetailScreenV2 = BlueprintScreen<never, ShareAction>;
@@ -47,11 +47,17 @@ function detailScreen(content: DetailContent): DetailScreenV2 {
                 title,
                 content.facts.map((fact, index) => heroDescription(`hero_fact_${index + 1}`, fact)),
             ),
-            text("overview_title", "Overview", { style: "title", modifier: { padding: SECTION_PADDING } }),
+            text("overview_title", "Overview", {
+                style: "body",
+                modifier: { font_size: 16, text_color: "@on_background", padding: { top: 5, start: 10 } },
+            }),
             text("overview", overview, { modifier: { padding: { horizontal: 16 } } }),
             ...similarSection(content),
         ], { scrollable: true }),
-        appTopBar<ShareAction>("detail", APP_TITLE, { actions: [favoriteHeart(movieId, isFavorite), shareButton] }),
+        appTopBar<ShareAction>("detail", APP_TITLE, {
+            brand: true,
+            actions: [favoriteHeart(movieId, isFavorite), shareButton],
+        }),
     );
 }
 
