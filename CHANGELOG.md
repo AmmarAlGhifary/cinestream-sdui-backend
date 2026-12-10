@@ -9,6 +9,14 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-10
+
+### Fixed
+
+- Blueprint v2 home and detail now match the v1 typography on the phone: a bold top bar title, a larger bold
+  hero title and section headers (centred with their "See All" button), "See All" in the secondary colour, a
+  readable "View Details" label, and semibold carousel card titles. v1 responses are unchanged.
+
 ## [1.8.0] - 2026-12-10
 
 ### Added
@@ -187,7 +195,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.0...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.1...develop
+[1.8.1]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.7.0
 [1.6.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/releases/tag/v1.6.0
