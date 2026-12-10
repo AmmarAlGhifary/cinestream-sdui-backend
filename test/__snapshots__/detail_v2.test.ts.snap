@@ -61,67 +61,67 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
       {
         "children": [
           {
-            "aspect_ratio": 1.778,
             "content_description": "The Answer",
             "id": "hero_image",
             "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
               "width": {
                 "type": "fill",
               },
             },
+            "placeholder_color": "@surface_variant",
             "scale": "crop",
             "type": "image",
             "url": "https://image.tmdb.org/t/p/w780/backdrop-42.jpg",
           },
           {
-            "direction": "vertical",
-            "id": "hero_scrim",
-            "stops": [
-              {
-                "alpha": 0,
-                "color": "@background",
-                "offset": 0,
-              },
-              {
-                "alpha": 1,
-                "color": "@background",
-                "offset": 1,
-              },
-            ],
-            "type": "gradient",
-          },
-          {
             "children": [
               {
                 "id": "hero_title",
-                "style": "headline",
+                "style": "title",
                 "text": "The Answer",
                 "type": "text",
               },
               {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
                 "id": "hero_fact_1",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "⭐ 8.5/10",
                 "type": "text",
               },
               {
                 "id": "hero_fact_2",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "2026-01-15",
                 "type": "text",
               },
               {
                 "id": "hero_fact_3",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "118 minutes",
                 "type": "text",
               },
             ],
             "id": "hero_text",
             "modifier": {
-              "alignment": "bottom_start",
               "padding": {
-                "all": 16,
+                "all": 10,
               },
             },
             "type": "column",
@@ -133,7 +133,7 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
             "type": "fill",
           },
         },
-        "type": "box",
+        "type": "column",
       },
       {
         "id": "overview_title",
@@ -822,67 +822,67 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
       {
         "children": [
           {
-            "aspect_ratio": 1.778,
             "content_description": "The Answer",
             "id": "hero_image",
             "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
               "width": {
                 "type": "fill",
               },
             },
+            "placeholder_color": "@surface_variant",
             "scale": "crop",
             "type": "image",
             "url": "https://image.tmdb.org/t/p/w780/backdrop-42.jpg",
           },
           {
-            "direction": "vertical",
-            "id": "hero_scrim",
-            "stops": [
-              {
-                "alpha": 0,
-                "color": "@background",
-                "offset": 0,
-              },
-              {
-                "alpha": 1,
-                "color": "@background",
-                "offset": 1,
-              },
-            ],
-            "type": "gradient",
-          },
-          {
             "children": [
               {
                 "id": "hero_title",
-                "style": "headline",
+                "style": "title",
                 "text": "The Answer",
                 "type": "text",
               },
               {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
                 "id": "hero_fact_1",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "⭐ 8.5/10",
                 "type": "text",
               },
               {
                 "id": "hero_fact_2",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "2026-01-15",
                 "type": "text",
               },
               {
                 "id": "hero_fact_3",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "118 minutes",
                 "type": "text",
               },
             ],
             "id": "hero_text",
             "modifier": {
-              "alignment": "bottom_start",
               "padding": {
-                "all": 16,
+                "all": 10,
               },
             },
             "type": "column",
@@ -894,7 +894,7 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
             "type": "fill",
           },
         },
-        "type": "box",
+        "type": "column",
       },
       {
         "id": "overview_title",
@@ -1583,67 +1583,67 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
       {
         "children": [
           {
-            "aspect_ratio": 1.778,
             "content_description": "The Answer",
             "id": "hero_image",
             "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
               "width": {
                 "type": "fill",
               },
             },
+            "placeholder_color": "@surface_variant",
             "scale": "crop",
             "type": "image",
             "url": "https://image.tmdb.org/t/p/w780/backdrop-42.jpg",
           },
           {
-            "direction": "vertical",
-            "id": "hero_scrim",
-            "stops": [
-              {
-                "alpha": 0,
-                "color": "@background",
-                "offset": 0,
-              },
-              {
-                "alpha": 1,
-                "color": "@background",
-                "offset": 1,
-              },
-            ],
-            "type": "gradient",
-          },
-          {
             "children": [
               {
                 "id": "hero_title",
-                "style": "headline",
+                "style": "title",
                 "text": "The Answer",
                 "type": "text",
               },
               {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
                 "id": "hero_fact_1",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "⭐ 8.5/10",
                 "type": "text",
               },
               {
                 "id": "hero_fact_2",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "2026-01-15",
                 "type": "text",
               },
               {
                 "id": "hero_fact_3",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "118 minutes",
                 "type": "text",
               },
             ],
             "id": "hero_text",
             "modifier": {
-              "alignment": "bottom_start",
               "padding": {
-                "all": 16,
+                "all": 10,
               },
             },
             "type": "column",
@@ -1655,7 +1655,7 @@ exports[`GET /api/movie_detail_screen?movie_id='42' as Blueprint v2 > returns th
             "type": "fill",
           },
         },
-        "type": "box",
+        "type": "column",
       },
       {
         "id": "overview_title",
@@ -2398,67 +2398,67 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
       {
         "children": [
           {
-            "aspect_ratio": 1.778,
             "content_description": "Night Shift",
             "id": "hero_image",
             "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
               "width": {
                 "type": "fill",
               },
             },
+            "placeholder_color": "@surface_variant",
             "scale": "crop",
             "type": "image",
             "url": "https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg",
           },
           {
-            "direction": "vertical",
-            "id": "hero_scrim",
-            "stops": [
-              {
-                "alpha": 0,
-                "color": "@background",
-                "offset": 0,
-              },
-              {
-                "alpha": 1,
-                "color": "@background",
-                "offset": 1,
-              },
-            ],
-            "type": "gradient",
-          },
-          {
             "children": [
               {
                 "id": "hero_title",
-                "style": "headline",
+                "style": "title",
                 "text": "Night Shift",
                 "type": "text",
               },
               {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
                 "id": "hero_fact_1",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "⭐ 8.5/10",
                 "type": "text",
               },
               {
                 "id": "hero_fact_2",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "2025-09-01",
                 "type": "text",
               },
               {
                 "id": "hero_fact_3",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "3 seasons",
                 "type": "text",
               },
             ],
             "id": "hero_text",
             "modifier": {
-              "alignment": "bottom_start",
               "padding": {
-                "all": 16,
+                "all": 10,
               },
             },
             "type": "column",
@@ -2470,7 +2470,7 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
             "type": "fill",
           },
         },
-        "type": "box",
+        "type": "column",
       },
       {
         "id": "overview_title",
@@ -3159,67 +3159,67 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
       {
         "children": [
           {
-            "aspect_ratio": 1.778,
             "content_description": "Night Shift",
             "id": "hero_image",
             "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
               "width": {
                 "type": "fill",
               },
             },
+            "placeholder_color": "@surface_variant",
             "scale": "crop",
             "type": "image",
             "url": "https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg",
           },
           {
-            "direction": "vertical",
-            "id": "hero_scrim",
-            "stops": [
-              {
-                "alpha": 0,
-                "color": "@background",
-                "offset": 0,
-              },
-              {
-                "alpha": 1,
-                "color": "@background",
-                "offset": 1,
-              },
-            ],
-            "type": "gradient",
-          },
-          {
             "children": [
               {
                 "id": "hero_title",
-                "style": "headline",
+                "style": "title",
                 "text": "Night Shift",
                 "type": "text",
               },
               {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
                 "id": "hero_fact_1",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "⭐ 8.5/10",
                 "type": "text",
               },
               {
                 "id": "hero_fact_2",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "2025-09-01",
                 "type": "text",
               },
               {
                 "id": "hero_fact_3",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "3 seasons",
                 "type": "text",
               },
             ],
             "id": "hero_text",
             "modifier": {
-              "alignment": "bottom_start",
               "padding": {
-                "all": 16,
+                "all": 10,
               },
             },
             "type": "column",
@@ -3231,7 +3231,7 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
             "type": "fill",
           },
         },
-        "type": "box",
+        "type": "column",
       },
       {
         "id": "overview_title",
@@ -3920,67 +3920,67 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
       {
         "children": [
           {
-            "aspect_ratio": 1.778,
             "content_description": "Night Shift",
             "id": "hero_image",
             "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
               "width": {
                 "type": "fill",
               },
             },
+            "placeholder_color": "@surface_variant",
             "scale": "crop",
             "type": "image",
             "url": "https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg",
           },
           {
-            "direction": "vertical",
-            "id": "hero_scrim",
-            "stops": [
-              {
-                "alpha": 0,
-                "color": "@background",
-                "offset": 0,
-              },
-              {
-                "alpha": 1,
-                "color": "@background",
-                "offset": 1,
-              },
-            ],
-            "type": "gradient",
-          },
-          {
             "children": [
               {
                 "id": "hero_title",
-                "style": "headline",
+                "style": "title",
                 "text": "Night Shift",
                 "type": "text",
               },
               {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
                 "id": "hero_fact_1",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "⭐ 8.5/10",
                 "type": "text",
               },
               {
                 "id": "hero_fact_2",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "2025-09-01",
                 "type": "text",
               },
               {
                 "id": "hero_fact_3",
-                "style": "label",
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "3 seasons",
                 "type": "text",
               },
             ],
             "id": "hero_text",
             "modifier": {
-              "alignment": "bottom_start",
               "padding": {
-                "all": 16,
+                "all": 10,
               },
             },
             "type": "column",
@@ -3992,7 +3992,7 @@ exports[`GET /api/movie_detail_screen?movie_id='tv_77' as Blueprint v2 > returns
             "type": "fill",
           },
         },
-        "type": "box",
+        "type": "column",
       },
       {
         "id": "overview_title",

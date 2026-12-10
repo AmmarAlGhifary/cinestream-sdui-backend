@@ -96,18 +96,29 @@ describe.each(CONTENT)('GET /api/movie_detail_screen?movie_id=$id as Blueprint v
         const { body } = await get(id, BLUEPRINT);
         const [hero, , overview, header, carousel] = body.body.children;
         const [v1Hero, , v1Overview, v1Header, v1Carousel] = v1.body.children;
-        const [picture, scrim, texts] = hero.children;
+        const [picture, texts] = hero.children;
 
-        expect(picture).toMatchObject({ type: 'image', url: v1Hero.image_url, scale: 'crop', aspect_ratio: 1.778 });
-        expect(scrim.stops).toEqual([
-            { offset: 0, color: '@background', alpha: 0 },
-            { offset: 1, color: '@background', alpha: 1 },
-        ]);
-        expect(texts.modifier.alignment).toBe('bottom_start');
-        expect(texts.children.map((node: any) => node.text)).toEqual(
+        expect(hero.type).toBe('column');
+        expect(picture).toMatchObject({
+            type: 'image',
+            url: v1Hero.image_url,
+            scale: 'crop',
+            placeholder_color: '@surface_variant',
+            modifier: { width: { type: 'fill' }, height: { type: 'exact', value: 250 } },
+        });
+        expect(picture).not.toHaveProperty('aspect_ratio');
+        expect(texts.modifier).toEqual({ padding: { all: 10 } });
+        const [heading, gap, ...facts] = texts.children;
+        expect(gap).toMatchObject({ type: 'spacer', size: 5 });
+        for (const fact of facts) {
+            expect(fact).toMatchObject({ style: 'body', modifier: { text_color: '@on_background' } });
+            expect(fact).not.toHaveProperty('max_lines');
+        }
+        expect(JSON.stringify(body)).not.toContain('"gradient"');
+        expect([heading, ...facts].map((node: any) => node.text)).toEqual(
             [v1Hero.title.title, v1Hero.description1, v1Hero.description2, v1Hero.description3].map((node) => node.text_content),
         );
-        expect(texts.children[0].text).toBe(title);
+        expect(heading.text).toBe(title);
         expect(overview.text).toBe(v1Overview.text_content);
         expect(header.children[0].text).toBe(v1Header.title.text_content);
         expect(header.children[1].action).toEqual({
@@ -189,7 +200,7 @@ describe('v2 detail edge cases', () => {
         const poster = body.body.children[4].children[0].children[0].children[0];
 
         expect(picture.url).toBeNull();
-        expect(picture.fallback).toEqual({ color: '@surface_container_high' });
+        expect(picture.fallback).toEqual({ color: '@surface_variant' });
         expect([poster.url, poster.fallback.text]).toEqual([null, 'NP']);
         expectValidBlueprint(body);
     });

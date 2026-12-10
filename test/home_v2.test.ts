@@ -52,8 +52,13 @@ describe('GET /api/home as Blueprint v2', () => {
         const [v1Hero, ...v1Rows] = v1.body.children;
         const [v2Hero, ...v2Rows] = v2.body.children;
 
-        const [picture, , texts] = v2Hero.children;
-        const [title, description, buttons] = texts.children;
+        const [picture, texts] = v2Hero.children;
+        const [title, , description, buttons] = texts.children;
+        expect(picture.modifier.height).toEqual({ type: 'exact', value: 250 });
+        expect(description).toMatchObject({ style: 'body', modifier: { text_color: '@on_background' } });
+        expect(description).not.toHaveProperty('max_lines');
+        expect(buttons.modifier).toEqual({ padding: { top: 16 } });
+        expect(JSON.stringify(v2)).not.toContain('"gradient"');
         expect([picture.url, title.text, description.text]).toEqual(
             [v1Hero.image_url, v1Hero.title.title.text_content, v1Hero.description.text_content],
         );

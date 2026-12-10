@@ -7,46 +7,41 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
       {
         "children": [
           {
-            "aspect_ratio": 1.778,
             "content_description": "Movie 100",
             "id": "hero_image",
             "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
               "width": {
                 "type": "fill",
               },
             },
+            "placeholder_color": "@surface_variant",
             "scale": "crop",
             "type": "image",
             "url": "https://image.tmdb.org/t/p/w780/backdrop-100.jpg",
           },
           {
-            "direction": "vertical",
-            "id": "hero_scrim",
-            "stops": [
-              {
-                "alpha": 0,
-                "color": "@background",
-                "offset": 0,
-              },
-              {
-                "alpha": 1,
-                "color": "@background",
-                "offset": 1,
-              },
-            ],
-            "type": "gradient",
-          },
-          {
             "children": [
               {
                 "id": "hero_title",
-                "style": "headline",
+                "style": "title",
                 "text": "Movie 100",
                 "type": "text",
               },
               {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
                 "id": "hero_description",
-                "max_lines": 3,
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "Overview of movie 100.",
                 "type": "text",
               },
@@ -66,14 +61,18 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
                   },
                 ],
                 "id": "hero_buttons",
+                "modifier": {
+                  "padding": {
+                    "top": 16,
+                  },
+                },
                 "type": "row",
               },
             ],
             "id": "hero_text",
             "modifier": {
-              "alignment": "bottom_start",
               "padding": {
-                "all": 16,
+                "all": 10,
               },
             },
             "type": "column",
@@ -85,7 +84,7 @@ exports[`GET /api/home as Blueprint v2 > matches the snapshot without the TV row
             "type": "fill",
           },
         },
-        "type": "box",
+        "type": "column",
       },
       {
         "children": [
@@ -1349,46 +1348,41 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
       {
         "children": [
           {
-            "aspect_ratio": 1.778,
             "content_description": "Movie 100",
             "id": "hero_image",
             "modifier": {
+              "height": {
+                "type": "exact",
+                "value": 250,
+              },
               "width": {
                 "type": "fill",
               },
             },
+            "placeholder_color": "@surface_variant",
             "scale": "crop",
             "type": "image",
             "url": "https://image.tmdb.org/t/p/w780/backdrop-100.jpg",
           },
           {
-            "direction": "vertical",
-            "id": "hero_scrim",
-            "stops": [
-              {
-                "alpha": 0,
-                "color": "@background",
-                "offset": 0,
-              },
-              {
-                "alpha": 1,
-                "color": "@background",
-                "offset": 1,
-              },
-            ],
-            "type": "gradient",
-          },
-          {
             "children": [
               {
                 "id": "hero_title",
-                "style": "headline",
+                "style": "title",
                 "text": "Movie 100",
                 "type": "text",
               },
               {
+                "id": "hero_gap",
+                "size": 5,
+                "type": "spacer",
+              },
+              {
                 "id": "hero_description",
-                "max_lines": 3,
+                "modifier": {
+                  "text_color": "@on_background",
+                },
+                "style": "body",
                 "text": "Overview of movie 100.",
                 "type": "text",
               },
@@ -1408,14 +1402,18 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
                   },
                 ],
                 "id": "hero_buttons",
+                "modifier": {
+                  "padding": {
+                    "top": 16,
+                  },
+                },
                 "type": "row",
               },
             ],
             "id": "hero_text",
             "modifier": {
-              "alignment": "bottom_start",
               "padding": {
-                "all": 16,
+                "all": 10,
               },
             },
             "type": "column",
@@ -1427,7 +1425,7 @@ exports[`GET /api/home as Blueprint v2 > returns the home screen 1`] = `
             "type": "fill",
           },
         },
-        "type": "box",
+        "type": "column",
       },
       {
         "children": [
