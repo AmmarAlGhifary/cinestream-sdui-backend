@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import handler from '../api/search';
 import { fakeTmdb } from './helpers/axiosMock';
+import { nodeIds } from './helpers/blueprintNodes';
 import { expectValidBlueprint } from './helpers/blueprintSchema';
 import { invoke } from './helpers/http';
 import { movie, searchResults } from './fixtures/movies';
@@ -8,16 +9,6 @@ import { movie, searchResults } from './fixtures/movies';
 vi.mock('axios', () => import('./helpers/axiosMock'));
 
 const V2 = { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.7.0' };
-
-const ids = (node: unknown, found: string[] = []): string[] => {
-    if (Array.isArray(node)) node.forEach((child) => ids(child, found));
-    else if (node && typeof node === 'object') {
-        const { id } = node as { id?: unknown };
-        if (typeof id === 'string') found.push(id);
-        Object.values(node).forEach((child) => ids(child, found));
-    }
-    return found;
-};
 
 const typesOf = (node: unknown, found = new Set<string>()): Set<string> => {
     if (Array.isArray(node)) node.forEach((child) => typesOf(child, found));
@@ -52,14 +43,14 @@ describe('GET /api/search as Blueprint v2', () => {
         expect(fakeTmdb.requestedPaths()).toEqual([]);
     });
 
-    it('is a version 2 payload without schema_version', async () => {
+    it('is a version 2 payload without schema_version or a top bar', async () => {
         fakeTmdb.respond({ '/search/movie': searchResults });
 
         const { body } = await invoke(handler, { query: 'answer' }, '/', { headers: V2 });
 
         expect(body.version).toBe(2);
         expect(body).not.toHaveProperty('schema_version');
-        expect(body.top_bar.type).toBe('top_bar');
+        expect(body).not.toHaveProperty('top_bar');
     });
 
     it('keeps the items, order and destinations of v1, with string movie ids', async () => {
@@ -86,15 +77,30 @@ describe('GET /api/search as Blueprint v2', () => {
         expect(without.fallback).toEqual({ text: 'TA', color: '@surface_container_high' });
     });
 
+    it('keeps a movie TMDB returns twice, in order, with unique ids', async () => {
+        fakeTmdb.respond({ '/search/movie': { results: [movie(7), movie(8), movie(7), movie(7)] } });
+
+        const v1 = (await invoke(handler, { query: 'x' })).body;
+        const { body } = await invoke(handler, { query: 'x' }, '/', { headers: V2 });
+        const all = nodeIds(body);
+
+        expect(body.body.children.map((item: any) => item.action.params.movie_id))
+            .toEqual(v1.body.items.map((item: any) => item.movie_id));
+        expect(body.body.children.map((item: any) => item.id))
+            .toEqual(['search_item_7', 'search_item_8', 'search_item_7_2', 'search_item_7_3']);
+        expect(new Set(all).size).toBe(all.length);
+        expectValidBlueprint(body);
+    });
+
     it('gives every node a unique id and uses no hex colours', async () => {
         fakeTmdb.respond({ '/search/movie': searchResults });
 
         const { body } = await invoke(handler, { query: 'answer' }, '/', { headers: V2 });
-        const all = ids(body);
+        const all = nodeIds(body);
 
         expect(new Set(all).size).toBe(all.length);
         // 'exact' is a size's type.
-        expect(typesOf(body)).toEqual(new Set(['top_bar', 'text', 'icon_button', 'navigate', 'list', 'card', 'row', 'image', 'column', 'spacer', 'exact']));
+        expect(typesOf(body)).toEqual(new Set(['text', 'navigate', 'list', 'card', 'row', 'image', 'column', 'spacer', 'exact']));
         expect(JSON.stringify(body)).not.toMatch(/"#[0-9A-Fa-f]{3,8}"/);
     });
 });

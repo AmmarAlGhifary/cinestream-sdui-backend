@@ -1,5 +1,5 @@
 import type { TmdbMovie } from '../../data/tmdb/dtos';
-import { card, column, iconButton, image, list, navigate, row, screen, spacer, text, topBar } from '../../sdui/blueprint/builders';
+import { card, column, image, list, navigate, row, screen, spacer, text } from '../../sdui/blueprint/builders';
 import type { BlueprintScreen } from '../../sdui/blueprint/types';
 import { displayTitle, posterUrl } from '../shared';
 
@@ -7,20 +7,26 @@ const POSTER_WIDTH = 80;
 const POSTER_HEIGHT = 120;
 const POSTER_COLOR = "@surface_container_high";
 
-const searchTopBar = () =>
-    topBar("search_top_bar", {
-        title: text("search_title", "Search", { style: "title" }),
-        navigation_icon: iconButton("search_back", "arrow_back", "Back", navigate("back")),
-    });
-
 /** Up to two initials, for a poster TMDB does not have. */
 function initials(title: string): string {
     const letters = title.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => Array.from(word)[0]);
     return letters.join("").toUpperCase() || "?";
 }
 
-function searchResult(movie: TmdbMovie) {
-    const id = `search_item_${movie.id}`;
+/**
+ * One node id per result. TMDB can return a movie twice, and ids must be
+ * unique on a screen, so repeats get `_2`, `_3` and so on.
+ */
+function itemIds(movies: TmdbMovie[]): string[] {
+    const seen = new Map<number, number>();
+    return movies.map(({ id }) => {
+        const count = (seen.get(id) ?? 0) + 1;
+        seen.set(id, count);
+        return count === 1 ? `search_item_${id}` : `search_item_${id}_${count}`;
+    });
+}
+
+function searchResult(movie: TmdbMovie, id: string) {
     const title = displayTitle(movie);
     const poster = movie.poster_path ? posterUrl(movie.poster_path) : null;
 
@@ -58,11 +64,12 @@ function searchResult(movie: TmdbMovie) {
     );
 }
 
-/** Shown before the user has typed a query. */
+/** Shown before the user has typed a query. No top bar: the app draws its own search field. */
 export function buildEmptySearchScreenV2(): BlueprintScreen {
-    return screen("search_screen", column("search_empty", []), searchTopBar());
+    return screen("search_screen", column("search_empty", []));
 }
 
 export function buildSearchScreenV2(movies: TmdbMovie[]): BlueprintScreen {
-    return screen("search_screen", list("search_results", movies.map(searchResult)), searchTopBar());
+    const ids = itemIds(movies);
+    return screen("search_screen", list("search_results", movies.map((movie, index) => searchResult(movie, ids[index]))));
 }

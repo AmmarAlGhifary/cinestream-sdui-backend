@@ -8,26 +8,6 @@ exports[`GET /api/search as Blueprint v2 > returns the empty search screen witho
     "type": "column",
   },
   "screen_id": "search_screen",
-  "top_bar": {
-    "id": "search_top_bar",
-    "navigation_icon": {
-      "action": {
-        "destination": "back",
-        "type": "navigate",
-      },
-      "content_description": "Back",
-      "icon": "arrow_back",
-      "id": "search_back",
-      "type": "icon_button",
-    },
-    "title": {
-      "id": "search_title",
-      "style": "title",
-      "text": "Search",
-      "type": "text",
-    },
-    "type": "top_bar",
-  },
   "version": 2,
 }
 `;
@@ -270,26 +250,6 @@ exports[`GET /api/search as Blueprint v2 > returns the search results screen at 
     "type": "list",
   },
   "screen_id": "search_screen",
-  "top_bar": {
-    "id": "search_top_bar",
-    "navigation_icon": {
-      "action": {
-        "destination": "back",
-        "type": "navigate",
-      },
-      "content_description": "Back",
-      "icon": "arrow_back",
-      "id": "search_back",
-      "type": "icon_button",
-    },
-    "title": {
-      "id": "search_title",
-      "style": "title",
-      "text": "Search",
-      "type": "text",
-    },
-    "type": "top_bar",
-  },
   "version": 2,
 }
 `;
