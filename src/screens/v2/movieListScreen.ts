@@ -1,8 +1,8 @@
 import type { TmdbMovie, TmdbTvShow } from '../../data/tmdb/dtos';
-import { list, screen } from '../../sdui/blueprint/builders';
+import { screen } from '../../sdui/blueprint/builders';
 import type { BlueprintScreen } from '../../sdui/blueprint/types';
 import { displayTitle, posterUrl, tvContentId } from '../shared';
-import { appTopBar, type ListEntry, listItems } from './shared';
+import { appTopBar, type ListEntry, verticalList } from './shared';
 
 function toMovieEntry(movie: TmdbMovie): ListEntry {
     return {
@@ -27,7 +27,7 @@ function toTvEntry(show: TmdbTvShow): ListEntry {
 function listScreen(pageTitle: string, entries: ListEntry[]): BlueprintScreen {
     return screen(
         "movie_list_screen",
-        list("movie_list", listItems("list_item", entries)),
+        verticalList("movie_list", "list_item", entries),
         appTopBar("list", pageTitle),
     );
 }

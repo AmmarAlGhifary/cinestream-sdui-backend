@@ -88,7 +88,7 @@ describe('GET /api/account_screen as Blueprint v2', () => {
         for (const index of [2, 4]) {
             expect(v2[index].orientation).toBe('horizontal');
             expect(v2[index].children.map((card: any) => {
-                const [poster, , title] = card.children[0].children;
+                const [poster, title] = card.children[0].children;
                 return [title.text, poster.url, card.action.destination, card.action.params];
             })).toEqual(v1[index].items.map((item: any) =>
                 [item.title.text_content, item.poster_url, item.action.destination, item.action.params]));

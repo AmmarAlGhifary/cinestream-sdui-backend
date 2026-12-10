@@ -26,14 +26,14 @@ function profile(account: TmdbAccount): BlueprintComponent {
             scale: "crop",
             shape: "circle",
             // Also set with a url: a Gravatar one can turn out to have no picture.
-            fallback: initialsFallback(account.username),
+            fallback: initialsFallback(account.username, "@primary"),
             modifier: {
                 width: { type: "exact", value: AVATAR_SIZE },
                 height: { type: "exact", value: AVATAR_SIZE },
                 alignment: "center",
             },
         }),
-        spacer("profile_gap", 8),
+        spacer("profile_gap", 12),
         text("profile_username", account.username, { style: "title", modifier: { alignment: "center" } }),
     ], { modifier: { width: { type: "fill" }, padding: { all: 16 } } });
 }

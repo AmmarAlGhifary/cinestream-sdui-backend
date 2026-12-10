@@ -9,7 +9,7 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
           {
             "content_description": "answer fan",
             "fallback": {
-              "color": "@surface_container_high",
+              "color": "@primary",
               "text": "AF",
             },
             "id": "profile_avatar",
@@ -31,7 +31,7 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
           },
           {
             "id": "profile_gap",
-            "size": 8,
+            "size": 12,
             "type": "spacer",
           },
           {
@@ -84,14 +84,12 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "content_description": "The Answer",
                     "id": "favorite_movie_42_poster",
                     "modifier": {
-                      "corner_radius": 8,
                       "height": {
                         "type": "exact",
                         "value": 180,
                       },
                       "width": {
-                        "type": "exact",
-                        "value": 120,
+                        "type": "fill",
                       },
                     },
                     "scale": "crop",
@@ -99,13 +97,14 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "url": "https://image.tmdb.org/t/p/w500/answer.jpg",
                   },
                   {
-                    "id": "favorite_movie_42_gap",
-                    "size": 4,
-                    "type": "spacer",
-                  },
-                  {
                     "id": "favorite_movie_42_title",
                     "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
                     "style": "label",
                     "text": "The Answer",
                     "type": "text",
@@ -117,9 +116,11 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
             ],
             "id": "favorite_movie_42",
             "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
               "width": {
                 "type": "exact",
-                "value": 120,
+                "value": 130,
               },
             },
             "type": "card",
@@ -143,14 +144,12 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     },
                     "id": "favorite_movie_7_poster",
                     "modifier": {
-                      "corner_radius": 8,
                       "height": {
                         "type": "exact",
                         "value": 180,
                       },
                       "width": {
-                        "type": "exact",
-                        "value": 120,
+                        "type": "fill",
                       },
                     },
                     "scale": "crop",
@@ -158,13 +157,14 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "url": null,
                   },
                   {
-                    "id": "favorite_movie_7_gap",
-                    "size": 4,
-                    "type": "spacer",
-                  },
-                  {
                     "id": "favorite_movie_7_title",
                     "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
                     "style": "label",
                     "text": "No Poster",
                     "type": "text",
@@ -176,20 +176,23 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
             ],
             "id": "favorite_movie_7",
             "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
               "width": {
                 "type": "exact",
-                "value": 120,
+                "value": 130,
               },
             },
             "type": "card",
           },
         ],
         "content_padding": {
-          "horizontal": 16,
+          "end": 12,
+          "start": 12,
         },
         "id": "favorite_movie_carousel",
         "orientation": "horizontal",
-        "spacing": 12,
+        "spacing": 16,
         "type": "list",
       },
       {
@@ -221,14 +224,12 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "content_description": "A Show",
                     "id": "favorite_tv_tv_1399_poster",
                     "modifier": {
-                      "corner_radius": 8,
                       "height": {
                         "type": "exact",
                         "value": 180,
                       },
                       "width": {
-                        "type": "exact",
-                        "value": 120,
+                        "type": "fill",
                       },
                     },
                     "scale": "crop",
@@ -236,13 +237,14 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "url": "https://image.tmdb.org/t/p/w500/show.jpg",
                   },
                   {
-                    "id": "favorite_tv_tv_1399_gap",
-                    "size": 4,
-                    "type": "spacer",
-                  },
-                  {
                     "id": "favorite_tv_tv_1399_title",
                     "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
                     "style": "label",
                     "text": "A Show",
                     "type": "text",
@@ -254,9 +256,11 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
             ],
             "id": "favorite_tv_tv_1399",
             "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
               "width": {
                 "type": "exact",
-                "value": 120,
+                "value": 130,
               },
             },
             "type": "card",
@@ -279,14 +283,12 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     },
                     "id": "favorite_tv_tv_66_poster",
                     "modifier": {
-                      "corner_radius": 8,
                       "height": {
                         "type": "exact",
                         "value": 180,
                       },
                       "width": {
-                        "type": "exact",
-                        "value": 120,
+                        "type": "fill",
                       },
                     },
                     "scale": "crop",
@@ -294,13 +296,14 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "url": null,
                   },
                   {
-                    "id": "favorite_tv_tv_66_gap",
-                    "size": 4,
-                    "type": "spacer",
-                  },
-                  {
                     "id": "favorite_tv_tv_66_title",
                     "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
                     "style": "label",
                     "text": "",
                     "type": "text",
@@ -312,20 +315,23 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
             ],
             "id": "favorite_tv_tv_66",
             "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
               "width": {
                 "type": "exact",
-                "value": 120,
+                "value": 130,
               },
             },
             "type": "card",
           },
         ],
         "content_padding": {
-          "horizontal": 16,
+          "end": 12,
+          "start": 12,
         },
         "id": "favorite_tv_carousel",
         "orientation": "horizontal",
-        "spacing": 12,
+        "spacing": 16,
         "type": "list",
       },
     ],
@@ -368,7 +374,7 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
           {
             "content_description": "answer fan",
             "fallback": {
-              "color": "@surface_container_high",
+              "color": "@primary",
               "text": "AF",
             },
             "id": "profile_avatar",
@@ -390,7 +396,7 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
           },
           {
             "id": "profile_gap",
-            "size": 8,
+            "size": 12,
             "type": "spacer",
           },
           {
@@ -502,7 +508,7 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
           {
             "content_description": "answer fan",
             "fallback": {
-              "color": "@surface_container_high",
+              "color": "@primary",
               "text": "AF",
             },
             "id": "profile_avatar",
@@ -524,7 +530,7 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
           },
           {
             "id": "profile_gap",
-            "size": 8,
+            "size": 12,
             "type": "spacer",
           },
           {
@@ -577,14 +583,12 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "content_description": "The Answer",
                     "id": "favorite_movie_42_poster",
                     "modifier": {
-                      "corner_radius": 8,
                       "height": {
                         "type": "exact",
                         "value": 180,
                       },
                       "width": {
-                        "type": "exact",
-                        "value": 120,
+                        "type": "fill",
                       },
                     },
                     "scale": "crop",
@@ -592,13 +596,14 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "url": "https://image.tmdb.org/t/p/w500/answer.jpg",
                   },
                   {
-                    "id": "favorite_movie_42_gap",
-                    "size": 4,
-                    "type": "spacer",
-                  },
-                  {
                     "id": "favorite_movie_42_title",
                     "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
                     "style": "label",
                     "text": "The Answer",
                     "type": "text",
@@ -610,9 +615,11 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
             ],
             "id": "favorite_movie_42",
             "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
               "width": {
                 "type": "exact",
-                "value": 120,
+                "value": 130,
               },
             },
             "type": "card",
@@ -636,14 +643,12 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     },
                     "id": "favorite_movie_7_poster",
                     "modifier": {
-                      "corner_radius": 8,
                       "height": {
                         "type": "exact",
                         "value": 180,
                       },
                       "width": {
-                        "type": "exact",
-                        "value": 120,
+                        "type": "fill",
                       },
                     },
                     "scale": "crop",
@@ -651,13 +656,14 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "url": null,
                   },
                   {
-                    "id": "favorite_movie_7_gap",
-                    "size": 4,
-                    "type": "spacer",
-                  },
-                  {
                     "id": "favorite_movie_7_title",
                     "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
                     "style": "label",
                     "text": "No Poster",
                     "type": "text",
@@ -669,20 +675,23 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
             ],
             "id": "favorite_movie_7",
             "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
               "width": {
                 "type": "exact",
-                "value": 120,
+                "value": 130,
               },
             },
             "type": "card",
           },
         ],
         "content_padding": {
-          "horizontal": 16,
+          "end": 12,
+          "start": 12,
         },
         "id": "favorite_movie_carousel",
         "orientation": "horizontal",
-        "spacing": 12,
+        "spacing": 16,
         "type": "list",
       },
       {
@@ -714,14 +723,12 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "content_description": "A Show",
                     "id": "favorite_tv_tv_1399_poster",
                     "modifier": {
-                      "corner_radius": 8,
                       "height": {
                         "type": "exact",
                         "value": 180,
                       },
                       "width": {
-                        "type": "exact",
-                        "value": 120,
+                        "type": "fill",
                       },
                     },
                     "scale": "crop",
@@ -729,13 +736,14 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "url": "https://image.tmdb.org/t/p/w500/show.jpg",
                   },
                   {
-                    "id": "favorite_tv_tv_1399_gap",
-                    "size": 4,
-                    "type": "spacer",
-                  },
-                  {
                     "id": "favorite_tv_tv_1399_title",
                     "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
                     "style": "label",
                     "text": "A Show",
                     "type": "text",
@@ -747,9 +755,11 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
             ],
             "id": "favorite_tv_tv_1399",
             "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
               "width": {
                 "type": "exact",
-                "value": 120,
+                "value": 130,
               },
             },
             "type": "card",
@@ -772,14 +782,12 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     },
                     "id": "favorite_tv_tv_66_poster",
                     "modifier": {
-                      "corner_radius": 8,
                       "height": {
                         "type": "exact",
                         "value": 180,
                       },
                       "width": {
-                        "type": "exact",
-                        "value": 120,
+                        "type": "fill",
                       },
                     },
                     "scale": "crop",
@@ -787,13 +795,14 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
                     "url": null,
                   },
                   {
-                    "id": "favorite_tv_tv_66_gap",
-                    "size": 4,
-                    "type": "spacer",
-                  },
-                  {
                     "id": "favorite_tv_tv_66_title",
                     "max_lines": 2,
+                    "modifier": {
+                      "padding": {
+                        "horizontal": 8,
+                        "vertical": 12,
+                      },
+                    },
                     "style": "label",
                     "text": "",
                     "type": "text",
@@ -805,20 +814,23 @@ exports[`GET /api/account_screen as Blueprint v2 > returns the account screen wi
             ],
             "id": "favorite_tv_tv_66",
             "modifier": {
+              "background_color": "@surface_variant",
+              "corner_radius": 12,
               "width": {
                 "type": "exact",
-                "value": 120,
+                "value": 130,
               },
             },
             "type": "card",
           },
         ],
         "content_padding": {
-          "horizontal": 16,
+          "end": 12,
+          "start": 12,
         },
         "id": "favorite_tv_carousel",
         "orientation": "horizontal",
-        "spacing": 12,
+        "spacing": 16,
         "type": "list",
       },
     ],
