@@ -1,6 +1,6 @@
 /** The pieces the v2 screens share. */
 import { card, column, iconButton, image, list, navigate, row, spacer, text, topBar } from '../../sdui/blueprint/builders';
-import type { BlueprintColor, BlueprintModifier, CardComponent, ImageComponent, ListComponent, TopBarComponent } from '../../sdui/blueprint/types';
+import type { BlueprintColor, BlueprintComponent, BlueprintModifier, CardComponent, ImageComponent, ListComponent, TopBarComponent } from '../../sdui/blueprint/types';
 
 // The sizes of the v1 components in the app.
 const ROW_POSTER_WIDTH = 100;
@@ -33,14 +33,19 @@ export function initialsFallback(name: string, color: BlueprintColor = PLACEHOLD
 }
 
 /**
- * The app bar of every v2 screen: the page title and, with `back`, the button
- * that goes back.
+ * The app bar of every v2 screen: the page title, with `back` the button that
+ * goes back, and the screen's own actions.
  */
-export function appTopBar(prefix: string, title: string, { back = false } = {}): TopBarComponent {
-    return topBar(`${prefix}_top_bar`, {
+export function appTopBar<A extends { type: string } = never>(
+    prefix: string,
+    title: string,
+    { back = false, actions }: { back?: boolean; actions?: BlueprintComponent<never, A>[] } = {},
+): TopBarComponent<never, A> {
+    return topBar<A>(`${prefix}_top_bar`, {
         title: text(`${prefix}_title`, title, { style: "headline" }),
         navigation_icon: back ? iconButton(`${prefix}_back`, "arrow_back", "Back", navigate("back")) : undefined,
         alignment: "start",
+        actions,
     });
 }
 

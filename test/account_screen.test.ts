@@ -384,7 +384,7 @@ describe('account screen errors', () => {
             body: { movie_id: '42', favorite: true },
         });
 
-        expectError(response, 'SESSION_EXPIRED', {}, {});
+        expectError(response, 'SESSION_EXPIRED');
     });
 });
 

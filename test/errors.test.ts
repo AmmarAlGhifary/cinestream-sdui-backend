@@ -90,6 +90,15 @@ const SCENARIOS: Record<ErrorCode, Scenario> = {
     TV_NOT_FOUND: { handler: detail, query: { movie_id: 'tv_42' }, arrange: () => fakeTmdb.failStatus(404) },
 };
 
+/** Codes raised by a handler after it has negotiated the response format. */
+const NEGOTIATED: ErrorCode[] = [
+    'MISSING_PARAMETER',
+    'MOVIE_NOT_FOUND',
+    'TV_NOT_FOUND',
+    'SIGN_IN_REQUIRED',
+    'SESSION_EXPIRED',
+];
+
 /** Codes that are decided before TMDB is contacted. */
 const NO_TMDB_CALL: ErrorCode[] = [
     'MISSING_PARAMETER',
@@ -162,6 +171,8 @@ describe('error matrix', () => {
                 'cache-control': 'no-store',
                 ...(retryAfter !== undefined && { 'retry-after': String(retryAfter) }),
                 ...(code === 'METHOD_NOT_ALLOWED' && { allow: 'GET, HEAD' }),
+                // Screens and the favorite toggle that negotiate a format before this error.
+                ...(NEGOTIATED.includes(code) && { vary: 'X-SDUI-Schema, X-Blueprint-Version', 'x-sdui-schema': '1' }),
                 // The playback route sends this on every response.
                 ...(code === 'INVALID_MEDIA_ID' && { vary: 'X-CineStream-Debug' }),
             });
