@@ -24,29 +24,13 @@ function expectError(response: Awaited<ReturnType<typeof invoke>>, code: ErrorCo
 describe('POST /api/favorite', () => {
     beforeEach(() => fakeTmdb.reset());
 
-    it.each([
-        [true, 'favorite'],
-        [false, 'favorite_border'],
-    ])('sets favorite to %s and returns the %s button', async (favorite, icon) => {
+    it.each([true, false])('sets favorite to %s and returns the plain state', async (favorite) => {
         fakeTmdb.respond(routes);
 
         const { status, body, headers } = await post({ movie_id: '42', favorite });
 
         expect(status).toBe(200);
-        expect(body).toStrictEqual({
-            movie_id: '42',
-            is_favorite: favorite,
-            icon_button: {
-                type: 'icon_button',
-                icon_name: icon,
-                action: {
-                    type: 'api_action',
-                    endpoint: '/api/favorite',
-                    method: 'POST',
-                    body: { movie_id: '42', favorite: !favorite },
-                },
-            },
-        });
+        expect(body).toStrictEqual({ movie_id: '42', is_favorite: favorite });
         expect(headers).toStrictEqual({
             vary: 'X-SDUI-Schema, X-Blueprint-Version',
             'x-sdui-schema': '1',

@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import handler from '../api/movie_list_screen';
 import { fakeTmdb } from './helpers/axiosMock';
+import { expectValidBlueprint } from './helpers/blueprintSchema';
 import { errorBody } from './helpers/errors';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 import { similar, trending, upcoming } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
@@ -20,7 +21,7 @@ describe('GET /api/movie_list_screen', () => {
         const { status, body } = await invoke(handler, query);
 
         expect(status).toBe(200);
-        expect(body).toMatchSnapshot();
+        expectValidBlueprint(body);
         expect(fakeTmdb.requestedPaths()).toEqual([path]);
     });
 

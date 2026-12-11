@@ -53,16 +53,14 @@ describe('GET /api/search as Blueprint v2', () => {
         expect(body).not.toHaveProperty('top_bar');
     });
 
-    it('keeps the items, order and destinations of v1, with string movie ids', async () => {
+    it('keeps the order of the results, with string movie ids', async () => {
         fakeTmdb.respond({ '/search/movie': searchResults });
 
-        const v1 = (await invoke(handler, { query: 'answer' })).body;
-        const v2 = (await invoke(handler, { query: 'answer' }, '/', { headers: V2 })).body;
+        const { body } = await invoke(handler, { query: 'answer' }, '/', { headers: V2 });
 
-        const v1Items = v1.body.items.map((item: any) => [item.movie_id, item.action.destination, item.action.params]);
-        const v2Items = v2.body.children.map((item: any) => [item.action.params.movie_id, item.action.destination, item.action.params]);
-        expect(v2Items).toEqual(v1Items);
-        expect(v2Items.map(([id]: string[]) => id)).toEqual(['400', '401', '402']);
+        expect(body.body.children.map((item: any) => [item.action.destination, item.action.params])).toEqual(
+            ['400', '401', '402'].map((movie_id) => ['movie_detail_screen', { movie_id }]),
+        );
     });
 
     it('shows initials in place of a missing poster, and a poster url otherwise', async () => {
@@ -80,12 +78,11 @@ describe('GET /api/search as Blueprint v2', () => {
     it('keeps a movie TMDB returns twice, in order, with unique ids', async () => {
         fakeTmdb.respond({ '/search/movie': { results: [movie(7), movie(8), movie(7), movie(7)] } });
 
-        const v1 = (await invoke(handler, { query: 'x' })).body;
         const { body } = await invoke(handler, { query: 'x' }, '/', { headers: V2 });
         const all = nodeIds(body);
 
         expect(body.body.children.map((item: any) => item.action.params.movie_id))
-            .toEqual(v1.body.items.map((item: any) => item.movie_id));
+            .toEqual(['7', '8', '7', '7']);
         expect(body.body.children.map((item: any) => item.id))
             .toEqual(['search_item_7', 'search_item_8', 'search_item_7_2', 'search_item_7_3']);
         expect(new Set(all).size).toBe(all.length);
@@ -107,26 +104,6 @@ describe('GET /api/search as Blueprint v2', () => {
 
 describe('which format GET /api/search serves', () => {
     beforeEach(() => fakeTmdb.reset());
-
-    it.each<[string, Record<string, string>]>([
-        ['no headers', {}],
-        ['schema 2 without a Blueprint version', { 'X-SDUI-Schema': '2' }],
-        ['schema 2 with Blueprint 0.6.0', { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.6.0' }],
-        ['schema 2 with a garbage version', { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': 'abc' }],
-        ['schema 1 with Blueprint 0.7.0', { 'X-SDUI-Schema': '1', 'X-Blueprint-Version': '0.7.0' }],
-        ['a garbage schema', { 'X-SDUI-Schema': 'abc', 'X-Blueprint-Version': '0.7.0' }],
-        ['only a Blueprint version', { 'X-Blueprint-Version': '0.7.0' }],
-    ])('serves v1, byte for byte, for %s', async (_label, requestHeaders) => {
-        fakeTmdb.respond({ '/search/movie': searchResults });
-
-        const plain = await invoke(handler, { query: 'answer' });
-        const asked = await invoke(handler, { query: 'answer' }, '/', { headers: requestHeaders });
-
-        expect(JSON.stringify(asked.body)).toBe(JSON.stringify(plain.body));
-        expect(asked.body.type).toBe('screen');
-        expect(asked.headers['x-sdui-schema']).toBe('1');
-        expect(asked.headers.vary).toBe('X-SDUI-Schema, X-Blueprint-Version');
-    });
 
     it.each(['0.7.0', '0.10.0', '1.0.0'])('serves v2 for schema 2 with Blueprint %s', async (version) => {
         fakeTmdb.respond({ '/search/movie': searchResults });

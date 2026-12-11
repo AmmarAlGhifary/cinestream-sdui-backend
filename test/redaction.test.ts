@@ -16,7 +16,7 @@ import {
     TOKEN,
 } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 import { movieDetail, similar } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));

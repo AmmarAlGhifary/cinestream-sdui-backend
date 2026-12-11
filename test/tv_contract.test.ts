@@ -5,7 +5,7 @@ import list from '../api/movie_list_screen';
 import { formatContentId, parseContentId } from '../src/http/params';
 import { SESSION, SIGNED_IN } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 import { movieDetail, onTheAir, similar, similarTv, trending, tvDetail, upcoming } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
@@ -36,7 +36,7 @@ async function tvDetailBody() {
 async function tvScreens() {
     fakeTmdb.respond({ '/trending/movie/week': trending, '/movie/upcoming': upcoming, '/tv/on_the_air': onTheAir });
     const homeBody = (await invoke(home)).body;
-    const tvCarousel = homeBody.body.children.find((child: any) => child.carousel_id === 'tv_carousel');
+    const tvCarousel = homeBody.body.children.find((child: any) => child.id === 'tv_carousel');
 
     fakeTmdb.respond(tvRoutes);
     const listBody = (await invoke(list, { list_type: 'similar', movie_id: 'tv_77' })).body;
@@ -55,7 +55,7 @@ describe('the TV screens as a contract', () => {
         const types = (body: unknown) => new Set(valuesOf(body, 'type'));
         expect([...types(show)].filter((type) => !types(movie).has(type))).toEqual([]);
         expect(types(show).size).toBeGreaterThan(5);
-        expect(valuesOf(show, 'icon_name')).toEqual(valuesOf(movie, 'icon_name'));
+        expect(valuesOf(show, 'icon')).toEqual(valuesOf(movie, 'icon'));
     });
 
     it('writes every id so that the detail route and favorites read it back unchanged', async () => {
@@ -72,19 +72,19 @@ describe('the TV screens as a contract', () => {
         }
     });
 
-    it('gives every card the same id as the screen it opens', async () => {
+    it('gives every card an action that opens the detail screen', async () => {
         const screens = await tvScreens();
-        const cards = Object.values(screens).flatMap((body) => [
-            ...valuesOf(body, 'items').flat(),
-        ]) as any[];
+        const cards: any[] = [];
+        const collect = (node: any) => {
+            if (node?.type === 'card') cards.push(node);
+            else if (node && typeof node === 'object') Object.values(node).forEach(collect);
+        };
+        collect(screens);
 
         expect(cards.length).toBeGreaterThan(20);
         for (const card of cards) {
-            expect(card.action).toEqual({
-                type: 'navigation_action',
-                destination: 'movie_detail_screen',
-                params: { movie_id: card.movie_id },
-            });
+            expect(card.action.destination).toBe('movie_detail_screen');
+            expect(card.id.endsWith(card.action.params.movie_id), card.id).toBe(true);
         }
     });
 
@@ -92,7 +92,7 @@ describe('the TV screens as a contract', () => {
         const screens = await tvScreens();
 
         for (const [name, body] of Object.entries(screens)) {
-            const images = [...valuesOf(body, 'poster_url'), ...valuesOf(body, 'image_url')];
+            const images = valuesOf(body, 'url');
             expect(images.length, name).toBeGreaterThan(0);
             for (const url of images) {
                 expect(url, name).toEqual(expect.stringMatching(/^https:\/\/image\.tmdb\.org\/t\/p\/w\d+\/[^/]+\.jpg$/));

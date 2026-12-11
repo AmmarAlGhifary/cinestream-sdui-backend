@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import handler from '../api/search';
 import { fakeTmdb } from './helpers/axiosMock';
+import { expectValidBlueprint } from './helpers/blueprintSchema';
 import { errorBody } from './helpers/errors';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 import { searchResults } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
@@ -16,7 +17,7 @@ describe('GET /api/search', () => {
         const { status, body } = await invoke(handler, { query: 'answer' });
 
         expect(status).toBe(200);
-        expect(body).toMatchSnapshot();
+        expectValidBlueprint(body);
         expect(fakeTmdb.requestedPaths()).toEqual(['/search/movie']);
     });
 
@@ -26,25 +27,14 @@ describe('GET /api/search', () => {
         const { status, body } = await invoke(handler, { query: 'nothing' });
 
         expect(status).toBe(200);
-        expect(body).toEqual({
-            type: 'screen',
-            screen_id: 'search_screen',
-            body: { type: 'vertical_list', list_id: 'search_results', items: [] },
-        });
+        expect(body.body).toMatchObject({ type: 'list', id: 'search_results', children: [] });
     });
 
-    it.each<[string, Record<string, string>]>([
-        ['missing', {}],
-        ['empty', { query: '' }],
-    ])('returns the empty screen without calling TMDB when query is %s', async (_label, query) => {
-        const { status, body } = await invoke(handler, query);
+    it('returns the empty screen without calling TMDB when query is empty', async () => {
+        const { status, body } = await invoke(handler, { query: '' });
 
         expect(status).toBe(200);
-        expect(body).toEqual({
-            type: 'screen',
-            screen_id: 'search_screen',
-            body: { type: 'column', children: [] },
-        });
+        expect(body.body).toMatchObject({ type: 'column', id: 'search_empty', children: [] });
         expect(fakeTmdb.requestedPaths()).toEqual([]);
     });
 

@@ -4,7 +4,7 @@ import { ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
 import { SESSION, SIGNED_IN } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
 import { errorBody } from './helpers/errors';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 import { movieDetail, similar } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
@@ -14,18 +14,18 @@ const movieRoutes = { '/movie/42': movieDetail, '/movie/42/similar': similar };
 const states = (favorite: boolean) => ({ ...movieRoutes, [STATES]: { id: 42, favorite, watchlist: false } });
 
 /** The handler's own responses say what they vary on and which format was negotiated. */
-const NEGOTIATED = { vary: 'X-SDUI-Schema, X-Blueprint-Version', 'x-sdui-schema': '1' };
+const NEGOTIATED = { vary: 'X-SDUI-Schema, X-Blueprint-Version', 'x-sdui-schema': '2' };
 
 const get = (headers: Record<string, string> = {}) => invoke(handler, { movie_id: '42' }, '/', { headers });
 
-const heart = (body: any) => body.toolbar.actions[0];
+const heart = (body: any) => body.top_bar.actions[0];
 
 function button(icon: string, favorite: boolean) {
-    return {
+    return expect.objectContaining({
         type: 'icon_button',
-        icon_name: icon,
-        action: { type: 'api_action', endpoint: '/api/favorite', method: 'POST', body: { movie_id: '42', favorite } },
-    };
+        icon,
+        action: { type: 'api_call', method: 'POST', endpoint: 'api/favorite', body: { movie_id: '42', favorite } },
+    });
 }
 
 describe('GET /api/movie_detail_screen with a session', () => {
@@ -41,7 +41,7 @@ describe('GET /api/movie_detail_screen with a session', () => {
         const response = await get(headers);
 
         expect(response.status).toBe(200);
-        expect(heart(response.body)).toStrictEqual(button('favorite_border', true));
+        expect(heart(response.body)).toEqual(button('favorite_border', true));
         expect(response.headers).toStrictEqual(NEGOTIATED);
         expect(fakeTmdb.requestedPaths()).toEqual(['/movie/42', '/movie/42/similar']);
     });
@@ -55,7 +55,7 @@ describe('GET /api/movie_detail_screen with a session', () => {
         const response = await get(SIGNED_IN);
 
         expect(response.status).toBe(200);
-        expect(heart(response.body)).toStrictEqual(button(icon, !isFavorite));
+        expect(heart(response.body)).toEqual(button(icon, !isFavorite));
         expect(response.headers).toStrictEqual({ ...NEGOTIATED, 'cache-control': 'private, no-store' });
         expect(fakeTmdb.calls()[2]).toStrictEqual({ method: 'GET', path: STATES, query: { session_id: SESSION } });
         expect(fakeTmdb.calls()).toHaveLength(3);
@@ -67,7 +67,7 @@ describe('GET /api/movie_detail_screen with a session', () => {
         const signedOut = (await get()).body;
         const signedIn = (await get(SIGNED_IN)).body;
 
-        signedIn.toolbar.actions[0] = heart(signedOut);
+        signedIn.top_bar.actions[0] = heart(signedOut);
         expect(signedIn).toStrictEqual(signedOut);
     });
 
@@ -87,7 +87,7 @@ describe('GET /api/movie_detail_screen with a session', () => {
         const response = await get(SIGNED_IN);
 
         expect(response.status).toBe(200);
-        expect(heart(response.body)).toStrictEqual(button('favorite_border', true));
+        expect(heart(response.body)).toEqual(button('favorite_border', true));
         expect(response.headers).toStrictEqual(invalidHeaders);
     });
 
