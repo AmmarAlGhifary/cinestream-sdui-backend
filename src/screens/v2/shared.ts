@@ -3,7 +3,7 @@ import { button, card, column, iconButton, image, list, navigate, row, spacer, t
 import { backdropUrl } from '../shared';
 import type { BlueprintColor, BlueprintComponent, BlueprintModifier, CardComponent, ImageComponent, ListComponent, NavigateAction, TopBarComponent } from '../../sdui/blueprint/types';
 
-// The sizes of the v1 components in the app.
+// The sizes the app was designed with.
 const ROW_POSTER_WIDTH = 100;
 const ROW_POSTER_HEIGHT = 150;
 const CARD_WIDTH = 130;
@@ -12,7 +12,7 @@ const CORNER_RADIUS = 12;
 const PLACEHOLDER_COLOR = "@surface_container_high";
 const HERO_HEIGHT = 250;
 const HERO_PLACEHOLDER_COLOR = "@surface_variant";
-/** The v1 app's bold 22sp headings: Material's titleLarge size. */
+/** Bold 22sp headings: Material's titleLarge size. */
 const HEADING: BlueprintModifier = { font_size: 22, font_weight: 700, text_color: "@on_background" };
 const HEADING_PADDING = { top: 5, start: 3 };
 const TOP_BAR_TITLE: BlueprintModifier = { font_weight: 700, text_color: "@on_background" };

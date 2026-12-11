@@ -1,10 +1,11 @@
-import { negotiateSchema, setSchemaHeaders } from '../src/http/schemaNegotiation';
+import { answeredOutdatedClient } from '../src/http/screenFormat';
 import { withErrorHandling } from '../src/http/withErrorHandling';
 import { getHomeScreen } from '../src/usecases/getHomeScreen';
 
 export default withErrorHandling({ route: '/api/home' }, async (req, res) => {
-    const schema = negotiateSchema(req.headers);
+    if (answeredOutdatedClient(req, res)) {
+        return;
+    }
 
-    setSchemaHeaders(res, schema);
-    res.status(200).json(await getHomeScreen(schema));
+    res.status(200).json(await getHomeScreen());
 });

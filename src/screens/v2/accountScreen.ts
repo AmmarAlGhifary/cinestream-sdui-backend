@@ -2,13 +2,18 @@ import { GRAVATAR_BASE_URL, TMDB_IMAGE_BASE_URL, TMDB_IMAGE_SIZES } from '../../
 import type { TmdbAccount, TmdbFavorite } from '../../data/tmdb/dtos';
 import { column, image, screen, spacer, text } from '../../sdui/blueprint/builders';
 import type { BlueprintComponent, BlueprintScreen } from '../../sdui/blueprint/types';
-import type { AccountContent } from '../accountScreen';
 import { posterUrl, tvContentId } from '../shared';
 import { appTopBar, type CardEntry, initialsFallback, posterCarousel, sectionHeader } from './shared';
 
 const AVATAR_SIZE = 96;
 
-/** The TMDB picture, else the Gravatar one, else none: the same choice as v1. */
+export interface AccountContent {
+    account: TmdbAccount;
+    movies: TmdbFavorite[];
+    tvShows: TmdbFavorite[];
+}
+
+/** The TMDB picture, else the Gravatar one, else none. */
 function avatarUrl({ avatar }: TmdbAccount): string | null {
     const path = avatar?.tmdb?.avatar_path;
     if (path) {

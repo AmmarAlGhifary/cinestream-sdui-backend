@@ -20,21 +20,6 @@ const LISTS: [string, Record<string, string>, string, unknown, string][] = [
 const get = (query: Record<string, string>, headers: Record<string, string> = V2) =>
     invoke(handler, query, '/', { headers });
 
-/** What a row shows and opens, in both formats. */
-const v1Rows = (body: any) => body.body.items.map((item: any) => [
-    item.title.text_content,
-    item.subtitle.text_content,
-    // v1 sends a broken ".../w500null" for a missing poster; v2 says there is none.
-    item.poster_url.endsWith('null') ? null : item.poster_url,
-    item.action.destination,
-    item.action.params,
-]);
-const v2Rows = (body: any) => body.body.children.map((item: any) => {
-    const [poster, texts] = item.children[0].children;
-    const [title, , subtitle] = texts.children;
-    return [title.text, subtitle.text, poster.url, item.action.destination, item.action.params];
-});
-
 describe('GET /api/movie_list_screen as Blueprint v2', () => {
     beforeEach(() => fakeTmdb.reset());
 
@@ -58,27 +43,14 @@ describe('GET /api/movie_list_screen as Blueprint v2', () => {
         expect(fakeTmdb.requestedPaths()).toEqual([path]);
     });
 
-    it.each(LISTS)('shows the same rows as v1, in order, for %s', async (_label, query, path, tmdbBody) => {
+    it.each(LISTS)('shows every title of the %s list, in order', async (_label, query, path, tmdbBody) => {
         fakeTmdb.respond({ [path]: tmdbBody });
 
-        const v1 = (await get(query, {})).body;
-        const v2 = (await get(query)).body;
+        const { body } = await get(query);
+        const titles = body.body.children.map((item: any) => item.children[0].children[1].children[0].text);
+        const sent = (tmdbBody as { results: any[] }).results;
 
-        expect(v2Rows(v2)).toEqual(v1Rows(v1));
-        expect(v2.top_bar.title.text).toBe(v1.toolbar.title.text_content);
-    });
-
-    it.each(LISTS)('serves v1, byte for byte, for %s with Blueprint 0.6.0', async (_label, query, path, tmdbBody) => {
-        fakeTmdb.respond({ [path]: tmdbBody });
-
-        const plain = await get(query, {});
-        const old = await get(query, { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.6.0' });
-
-        expect(JSON.stringify(old.body)).toBe(JSON.stringify(plain.body));
-        for (const { headers } of [plain, old]) {
-            expect(headers['x-sdui-schema']).toBe('1');
-            expect(headers.vary).toBe('X-SDUI-Schema, X-Blueprint-Version');
-        }
+        expect(titles).toEqual(sent.filter((entry) => query.movie_id !== 'tv_77' || entry.poster_path).map((entry) => entry.title ?? entry.name));
     });
 
     it('shows initials for a movie without a poster', async () => {

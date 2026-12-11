@@ -12,13 +12,17 @@ import { movie, movieDetail, similar, similarTv, tvDetail, tvShow } from './fixt
 vi.mock('axios', () => import('./helpers/axiosMock'));
 
 const BLUEPRINT = { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.7.0' };
-const OLD_BLUEPRINT = { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.6.0' };
 const VARY = 'X-SDUI-Schema, X-Blueprint-Version';
 
 const CONTENT = [
     {
         id: '42',
         title: 'The Answer',
+        facts: ['⭐ 8.5/10', '2026-01-15', '118 minutes'],
+        backdrop: 'https://image.tmdb.org/t/p/w780/backdrop-42.jpg',
+        description: 'Overview of movie 42.',
+        similarTitle: 'Similar Movies',
+        similarIds: Array.from({ length: 10 }, (_, i) => String(300 + i)),
         routes: (favorited: boolean) => ({
             '/movie/42': movieDetail,
             '/movie/42/similar': similar,
@@ -28,6 +32,11 @@ const CONTENT = [
     {
         id: 'tv_77',
         title: 'Night Shift',
+        facts: ['⭐ 8.5/10', '2025-09-01', '3 seasons'],
+        backdrop: 'https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg',
+        description: 'Overview of show 77.',
+        similarTitle: 'Similar Shows',
+        similarIds: ['600', '602', '603', '604', '605', '606', '607', '608', '609', '610'].map((n) => `tv_${n}`),
         routes: (favorited: boolean) => ({
             '/tv/77': tvDetail,
             '/tv/77/similar': similarTv,
@@ -51,7 +60,9 @@ const expectValidNode = (node: unknown) => expectValidBlueprint({ body: node });
 
 beforeEach(() => fakeTmdb.reset());
 
-describe.each(CONTENT)('GET /api/movie_detail_screen?movie_id=$id as Blueprint v2', ({ id, title, routes }) => {
+describe.each(CONTENT)('GET /api/movie_detail_screen?movie_id=$id as Blueprint v2', (content) => {
+    const { id, title, facts, backdrop, description, similarTitle, similarIds, routes } = content;
+
     it.each<[string, Record<string, string>, boolean]>([
         ['signed out', {}, false],
         ['signed in, not a favorite', SIGNED_IN, false],
@@ -76,61 +87,51 @@ describe.each(CONTENT)('GET /api/movie_detail_screen?movie_id=$id as Blueprint v
         });
     });
 
-    it('mirrors the v1 app bar: title, heart, the v1 share action and no back button', async () => {
+    it('has a top bar with the title, heart, share action and no back button', async () => {
         fakeTmdb.respond(routes(false));
 
-        const v1 = (await get(id)).body;
         const { top_bar } = (await get(id, BLUEPRINT)).body;
 
-        expect(top_bar.title.text).toBe(v1.toolbar.title.text_content);
+        expect(top_bar.title.text).toBe('CineStream');
         expect(top_bar).not.toHaveProperty('navigation_icon');
         expect(top_bar.actions.map((action: any) => action.icon)).toEqual(['favorite_border', 'share']);
-        expect(top_bar.actions[1].action).toEqual(v1.toolbar.actions[1].action);
-        expect(top_bar.actions[1].action.type).toBe('share_action');
+        expect(top_bar.actions[1].action).toEqual({ type: 'share_action', content: `Check out ${title} on CineStream!` });
     });
 
-    it('shows the v1 hero, overview and similar cards, and nothing that plays', async () => {
+    it('shows the hero, overview and similar cards, and nothing that plays', async () => {
         fakeTmdb.respond(routes(false));
 
-        const v1 = (await get(id)).body;
         const { body } = await get(id, BLUEPRINT);
         const [hero, , overview, header, carousel] = body.body.children;
-        const [v1Hero, , v1Overview, v1Header, v1Carousel] = v1.body.children;
         const [picture, texts] = hero.children;
 
         expect(hero.type).toBe('column');
         expect(picture).toMatchObject({
             type: 'image',
-            url: v1Hero.image_url,
+            url: backdrop,
             scale: 'crop',
             placeholder_color: '@surface_variant',
             modifier: { width: { type: 'fill' }, height: { type: 'exact', value: 250 } },
         });
         expect(picture).not.toHaveProperty('aspect_ratio');
         expect(texts.modifier).toEqual({ padding: { all: 10 } });
-        const [heading, gap, ...facts] = texts.children;
+        const [heading, gap, ...lines] = texts.children;
         expect(gap).toMatchObject({ type: 'spacer', size: 5 });
-        for (const fact of facts) {
-            expect(fact).toMatchObject({ style: 'body', modifier: { text_color: '@on_background' } });
-            expect(fact).not.toHaveProperty('max_lines');
+        for (const line of lines) {
+            expect(line).toMatchObject({ style: 'body', modifier: { text_color: '@on_background' } });
+            expect(line).not.toHaveProperty('max_lines');
         }
         expect(JSON.stringify(body)).not.toContain('"gradient"');
-        expect([heading, ...facts].map((node: any) => node.text)).toEqual(
-            [v1Hero.title.title, v1Hero.description1, v1Hero.description2, v1Hero.description3].map((node) => node.text_content),
-        );
-        expect(heading.text).toBe(title);
-        expect(overview.text).toBe(v1Overview.text_content);
-        expect(header.children[0].text).toBe(v1Header.title.text_content);
+        expect([heading, ...lines].map((node: any) => node.text)).toEqual([title, ...facts]);
+        expect(overview.text).toBe(description);
+        expect(header.children[0].text).toBe(similarTitle);
         expect(header.children[1].action).toEqual({
             type: 'navigate',
             destination: 'movie_list_screen',
             params: { list_type: 'similar', movie_id: id },
         });
         expect(carousel.orientation).toBe('horizontal');
-        expect(carousel.children.map((card: any) => {
-            const [poster, name] = card.children[0].children;
-            return [name.text, poster.url, card.action.params];
-        })).toEqual(v1Carousel.items.map((item: any) => [item.title.text_content, item.poster_url, item.action.params]));
+        expect(carousel.children.map((card: any) => card.action.params.movie_id)).toEqual(similarIds);
         expect(JSON.stringify(body)).not.toMatch(/play_video|"play/);
     });
 
@@ -156,28 +157,7 @@ describe.each(CONTENT)('GET /api/movie_detail_screen?movie_id=$id as Blueprint v
         }
     });
 
-    it('serves v1, byte for byte, with Blueprint 0.6.0', async () => {
-        fakeTmdb.respond(routes(false));
-
-        const plain = await get(id, SIGNED_IN);
-        const old = await get(id, { ...SIGNED_IN, ...OLD_BLUEPRINT });
-
-        expect(JSON.stringify(old.body)).toBe(JSON.stringify(plain.body));
-        expect(old.headers).toMatchObject({ vary: VARY, 'x-sdui-schema': '1' });
-    });
-
-    it('answers the toggle with the v1 body for Blueprint 0.6.0', async () => {
-        fakeTmdb.respond(toggleRoutes);
-
-        const plain = await toggle(id, true, {});
-        const old = await toggle(id, true, OLD_BLUEPRINT);
-
-        expect(JSON.stringify(old.body)).toBe(JSON.stringify(plain.body));
-        expect(old.body).toHaveProperty('icon_button');
-        expect(old.headers['x-sdui-schema']).toBe('1');
-    });
-
-    it('renders a rejected session signed out, as v1 does', async () => {
+    it('renders a rejected session signed out', async () => {
         fakeTmdb.respond({ ...routes(true), [`/${id === '42' ? 'movie/42' : 'tv/77'}/account_states`]: tmdbError(401, 3) });
 
         const { status, body, headers } = await get(id, { ...BLUEPRINT, ...SIGNED_IN });
@@ -229,7 +209,7 @@ describe('v2 detail edge cases', () => {
         expect(new Set(all).size).toBe(all.length);
     });
 
-    it('answers a signed-out toggle with the same 401 as v1', async () => {
+    it('answers a signed-out toggle with 401', async () => {
         const { status, body, headers } = await invoke(favorite, {}, '/', { method: 'POST', headers: BLUEPRINT });
 
         expect(status).toBe(401);
@@ -237,7 +217,7 @@ describe('v2 detail edge cases', () => {
         expect(headers).toMatchObject({ vary: VARY });
     });
 
-    it('answers a toggle with an expired session with the v1 error', async () => {
+    it('answers a toggle with an expired session with the error body', async () => {
         fakeTmdb.respond({ '/account': tmdbError(401, 3) });
 
         const { status, body } = await invoke(favorite, {}, '/', {

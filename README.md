@@ -24,12 +24,10 @@ The app asks the backend for a screen (home, search, a list, detail, account). T
 builds the screen and returns JSON. The app draws whatever the JSON describes, so most UI changes ship from
 the backend without an app update.
 
-**Screen formats.** The backend serves two formats:
-- **v1**: CineStream's own components, sent to every app by default.
-- **v2**: stock Blueprint 0.7 components, sent only when the app asks with `X-SDUI-Schema: 2` and
-  `X-Blueprint-Version` 0.7.0 or newer.
-
-Every screen response sends `Vary` on both headers and echoes the format served in `X-SDUI-Schema`.
+**Screen format.** Screens are stock Blueprint 0.7 components, sent when the app asks with `X-SDUI-Schema: 2`
+and `X-Blueprint-Version` 0.7.0 or newer. Any other request to a screen route gets one "Update required"
+screen in the retired first format. Screen responses send `Vary` on both headers and echo the format served
+in `X-SDUI-Schema`.
 
 | Route | Purpose |
 |---|---|
@@ -77,8 +75,8 @@ npm test               # no network or API key needed; CI runs both on pull requ
 | `api/` | One thin handler per endpoint; Vercel deploys every file here as a function |
 | `src/usecases` | The steps behind each endpoint |
 | `src/data/tmdb` | TMDB client, repositories and response types |
-| `src/screens` | Pure functions that build screens (`v2/` for Blueprint) |
-| `src/sdui` | Component types and builders, the JSON contract |
+| `src/screens` | Pure functions that build screens (`v2/` for Blueprint, plus the update screen) |
+| `src/sdui` | Blueprint component types and builders, the JSON contract |
 | `src/playback` | Playback types, stream registry, validation and policy |
 | `src/http`, `src/errors` | Request checks, logging and error responses |
 | `src/config`, `src/logging` | Settings and a logger that redacts credentials |

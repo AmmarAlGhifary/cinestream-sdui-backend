@@ -54,7 +54,7 @@ export function isAtLeast(value: string | undefined, minimum: string): boolean {
 /**
  * v2 only for a client that asks for schema 2 or more AND says it has
  * Blueprint 0.7.0 or newer. Every other request, whatever its headers hold,
- * gets v1.
+ * is 1: the app is too old for the screens.
  */
 export function negotiateSchema(headers: VercelRequest["headers"]): SchemaVersion {
     return requestedSchema(headerOf(headers, SCHEMA_HEADER)) === 2

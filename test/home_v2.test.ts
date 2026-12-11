@@ -10,7 +10,6 @@ import { movie, onTheAir, trending, upcoming } from './fixtures/movies';
 vi.mock('axios', () => import('./helpers/axiosMock'));
 
 const BLUEPRINT = { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.7.0' };
-const OLD_BLUEPRINT = { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.6.0' };
 const VARY = 'X-SDUI-Schema, X-Blueprint-Version';
 const HERO_AND_MOVIE_ROWS = ['hero', 'trending_header', 'trending_carousel', 'upcoming_header', 'upcoming_carousel'];
 
@@ -43,52 +42,57 @@ describe('GET /api/home as Blueprint v2', () => {
         expect(rowIds(body)).toEqual([...HERO_AND_MOVIE_ROWS, 'tv_header', 'tv_carousel']);
     });
 
-    it('has the rows, cards and actions of v1, in order', async () => {
+    it('shows the hero, then a header and a carousel for each list', async () => {
         respond();
 
-        const v1 = (await get({})).body;
-        const v2 = (await get()).body;
-
-        const [v1Hero, ...v1Rows] = v1.body.children;
-        const [v2Hero, ...v2Rows] = v2.body.children;
-
-        const [picture, texts] = v2Hero.children;
+        const { body } = await get();
+        const [hero, trendingHeader, trendingRow, upcomingHeader, upcomingRow, tvHeader, tvRow] = body.body.children;
+        const [picture, texts] = hero.children;
         const [title, , description, buttons] = texts.children;
+
         expect(picture.modifier.height).toEqual({ type: 'exact', value: 250 });
         expect(description).toMatchObject({ style: 'body', modifier: { text_color: '@on_background' } });
         expect(description).not.toHaveProperty('max_lines');
         expect(buttons.modifier).toEqual({ padding: { top: 16 } });
-        expect(JSON.stringify(v2)).not.toContain('"gradient"');
+        expect(JSON.stringify(body)).not.toContain('"gradient"');
         expect([picture.url, title.text, description.text]).toEqual(
-            [v1Hero.image_url, v1Hero.title.title.text_content, v1Hero.description.text_content],
+            ['https://image.tmdb.org/t/p/w780/backdrop-100.jpg', 'Movie 100', 'Overview of movie 100.'],
         );
         expect(buttons.children.map((node: any) => [node.text, node.action.destination, node.action.params])).toEqual(
-            v1Hero.buttons.map((node: any) => [node.text, node.action.destination, node.action.params]),
+            [['View Details', 'movie_detail_screen', { movie_id: '100' }]],
         );
 
-        expect(v2Rows).toHaveLength(v1Rows.length);
-        v1Rows.forEach((v1Row: any, index: number) => {
-            const v2Row = v2Rows[index];
-            if (v1Row.type === 'section_header') {
-                const [heading, seeAll] = v2Row.children;
-                expect(heading.text).toBe(v1Row.title.text_content);
-                expect(seeAll?.action.params).toEqual(v1Row.action_button?.action.params);
-            } else {
-                expect(v2Row.orientation).toBe('horizontal');
-                expect(cards(v2Row)).toEqual(v1Row.items.map((item: any) =>
-                    // v1 sends a broken ".../w500null" for a missing poster; v2 says there is none.
-                    [item.title.text_content, item.poster_url.endsWith('null') ? null : item.poster_url, item.action.destination, item.action.params]));
-            }
-        });
+        const headers = [trendingHeader, upcomingHeader, tvHeader].map(({ children: [heading, seeAll] }: any) =>
+            [heading.text, seeAll?.action.params]);
+        expect(headers).toEqual([
+            ['This Week!', { list_type: 'trending' }],
+            ['Coming Soon', { list_type: 'upcoming' }],
+            ['Latest TV Shows', undefined],
+        ]);
+
+        // The hero is not repeated in its row, and each row keeps ten.
+        expect(cards(trendingRow).map((card: any) => card[3].movie_id)).toEqual(
+            Array.from({ length: 10 }, (_, i) => String(101 + i)),
+        );
+        expect(cards(upcomingRow).map((card: any) => card[3].movie_id)).toEqual(
+            Array.from({ length: 10 }, (_, i) => String(200 + i)),
+        );
+        expect(cards(trendingRow)[0][0]).toBe('Named Only');
+        expect(cards(trendingRow)[1][1]).toBeNull();
+        expect(cards(tvRow)[0]).toEqual(
+            ['Show 500', 'https://image.tmdb.org/t/p/w500/tv-poster-500.jpg', 'movie_detail_screen', { movie_id: 'tv_500' }],
+        );
+        expect([trendingRow, upcomingRow, tvRow].map((row: any) => row.orientation)).toEqual(
+            ['horizontal', 'horizontal', 'horizontal'],
+        );
     });
 
-    it('has the v1 app bar: the title and search, no back button', async () => {
+    it('has a top bar with the title and search, no back button', async () => {
         respond();
 
-        const v1 = (await get({})).body;
         const { top_bar } = (await get()).body;
 
-        expect(top_bar.title.text).toBe(v1.toolbar.title.text_content);
+        expect(top_bar.title.text).toBe('CineStream');
         expect(top_bar).not.toHaveProperty('navigation_icon');
         expect(top_bar.actions).toEqual([{
             type: 'icon_button',
@@ -144,21 +148,8 @@ describe('GET /api/home as Blueprint v2', () => {
     });
 });
 
-describe('which format GET /api/home serves', () => {
-    it('serves v1, byte for byte, with Blueprint 0.6.0', async () => {
-        respond();
-
-        const plain = await get({});
-        const old = await get(OLD_BLUEPRINT);
-
-        expect(JSON.stringify(old.body)).toBe(JSON.stringify(plain.body));
-        expect(old.body.type).toBe('screen');
-        for (const { headers } of [plain, old]) {
-            expect(headers).toStrictEqual({ vary: VARY, 'x-sdui-schema': '1' });
-        }
-    });
-
-    it('answers a v2 client with the v1 error when a required list fails', async () => {
+describe('GET /api/home errors as Blueprint v2', () => {
+    it('answers with the error body when a required list fails', async () => {
         respond({ '/movie/upcoming': tmdbError(500, 11) });
 
         const { status, body, headers } = await get();

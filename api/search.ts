@@ -1,12 +1,13 @@
 import { parseSearchQuery } from '../src/http/params';
-import { negotiateSchema, setSchemaHeaders } from '../src/http/schemaNegotiation';
+import { answeredOutdatedClient } from '../src/http/screenFormat';
 import { withErrorHandling } from '../src/http/withErrorHandling';
 import { getSearchScreen } from '../src/usecases/getSearchScreen';
 
 export default withErrorHandling({ route: '/api/search' }, async (req, res) => {
-    const query = parseSearchQuery(req.query.query);
-    const schema = negotiateSchema(req.headers);
+    if (answeredOutdatedClient(req, res)) {
+        return;
+    }
 
-    setSchemaHeaders(res, schema);
-    res.status(200).json(await getSearchScreen(query, schema));
+    const query = parseSearchQuery(req.query.query);
+    res.status(200).json(await getSearchScreen(query));
 });

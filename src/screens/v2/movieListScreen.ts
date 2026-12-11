@@ -23,7 +23,7 @@ function toTvEntry(show: TmdbTvShow): ListEntry {
     };
 }
 
-/** The v1 app bar is a title only, so the top bar has no back button either. */
+/** A title-only top bar: no back button. */
 function listScreen(pageTitle: string, entries: ListEntry[]): BlueprintScreen {
     return screen(
         "movie_list_screen",

@@ -1,9 +1,7 @@
 import { getSimilarTv, getTv } from '../data/tmdb/repository';
 import { usableTvShows } from '../data/tmdb/validate';
-import type { SchemaVersion } from '../http/schemaNegotiation';
 import { logger } from '../logging/logger';
 import { logMissingImages } from '../logging/missingImages';
-import { buildTvDetailScreen } from '../screens/tvDetailScreen';
 import { tvContentId } from '../screens/shared';
 import { buildTvDetailScreenV2 } from '../screens/v2/detailScreen';
 import { favoriteState } from './favoriteState';
@@ -12,11 +10,7 @@ import type { MovieDetailResult } from './getMovieDetailScreen';
 const SIMILAR_LIMIT = 10;
 
 /** @param tvId the show's TMDB id, as digits. */
-export async function getTvDetailScreen(
-    tvId: string,
-    sessionId?: string,
-    schema: SchemaVersion = 1,
-): Promise<MovieDetailResult> {
+export async function getTvDetailScreen(tvId: string, sessionId?: string): Promise<MovieDetailResult> {
     const contentId = tvContentId(tvId);
     logger.info(`Fetching details for show: ${contentId}`);
 
@@ -31,7 +25,7 @@ export async function getTvDetailScreen(
 
     const { isFavorite, sessionInvalid } = await favoriteState({ kind: "tv", id: tvId }, sessionId);
 
-    const detailScreen = (schema === 2 ? buildTvDetailScreenV2 : buildTvDetailScreen)(contentId, show, similar, isFavorite);
+    const detailScreen = buildTvDetailScreenV2(contentId, show, similar, isFavorite);
 
     logger.info(`Successfully generated Detail blueprint for ${contentId}`);
     return { screen: detailScreen, sessionInvalid };

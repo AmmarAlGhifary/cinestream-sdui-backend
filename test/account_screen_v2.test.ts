@@ -10,7 +10,6 @@ import { invoke } from './helpers/http';
 vi.mock('axios', () => import('./helpers/axiosMock'));
 
 const BLUEPRINT = { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.7.0' };
-const OLD_BLUEPRINT = { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.6.0' };
 const VARY = 'X-SDUI-Schema, X-Blueprint-Version';
 
 const account = {
@@ -67,36 +66,37 @@ describe('GET /api/account_screen as Blueprint v2', () => {
         expect(JSON.stringify(body)).not.toMatch(/never-forwarded|"#[0-9A-Fa-f]{3,8}"/);
     });
 
-    it('has the v1 app bar as its top bar: the title and the back button', async () => {
+    it('has a top bar with the title and the back button', async () => {
         fakeTmdb.respond(routes());
 
-        const v1 = (await get({})).body;
         const { top_bar } = (await get()).body;
 
-        expect(top_bar.title.text).toBe(v1.toolbar.title.text_content);
-        expect(top_bar.navigation_icon.icon).toBe(v1.toolbar.navigation_icon.icon_name);
+        expect(top_bar.title.text).toBe('Account');
+        expect(top_bar.navigation_icon.icon).toBe('arrow_back');
         expect(top_bar.navigation_icon.action).toEqual({ type: 'navigate', destination: 'back' });
         expect(top_bar).not.toHaveProperty('actions');
     });
 
-    it('shows the same favorites as v1, in order, opening the same screens', async () => {
-        fakeTmdb.respond(routes());
+    it('shows the favorites in order, each opening its detail screen', async () => {
+        const [, movieHeader, movieCards, tvHeader, tvCards] = await children();
+        const rows = (carousel: any) => carousel.children.map((card: any) => {
+            const [poster, title] = card.children[0].children;
+            return [title.text, poster.url, card.action.destination, card.action.params.movie_id];
+        });
 
-        const v1 = (await get({})).body.body.children;
-        const v2 = (await get()).body.body.children;
-
-        for (const index of [2, 4]) {
-            expect(v2[index].orientation).toBe('horizontal');
-            expect(v2[index].children.map((card: any) => {
-                const [poster, title] = card.children[0].children;
-                return [title.text, poster.url, card.action.destination, card.action.params];
-            })).toEqual(v1[index].items.map((item: any) =>
-                [item.title.text_content, item.poster_url, item.action.destination, item.action.params]));
-        }
-        expect([v2[1].children[0].text, v2[3].children[0].text]).toEqual([v1[1].title.text_content, v1[3].title.text_content]);
+        expect([movieHeader.children[0].text, tvHeader.children[0].text]).toEqual(['Favorite movies', 'Favorite TV shows']);
+        expect([movieCards.orientation, tvCards.orientation]).toEqual(['horizontal', 'horizontal']);
+        expect(rows(movieCards)).toEqual([
+            ['The Answer', 'https://image.tmdb.org/t/p/w500/answer.jpg', 'movie_detail_screen', '42'],
+            ['No Poster', null, 'movie_detail_screen', '7'],
+        ]);
+        expect(rows(tvCards)).toEqual([
+            ['A Show', 'https://image.tmdb.org/t/p/w500/show.jpg', 'movie_detail_screen', 'tv_1399'],
+            ['', null, 'movie_detail_screen', 'tv_66'],
+        ]);
     });
 
-    it('shows the v1 empty texts when there are no favorites', async () => {
+    it('says so when there are no favorites', async () => {
         const [, , movieText, , tvText] = await children(STATES[1][1]);
 
         expect([movieText.type, movieText.text]).toEqual(['text', 'No favorite movies yet']);
@@ -135,44 +135,25 @@ describe('GET /api/account_screen as Blueprint v2', () => {
     });
 });
 
-describe('which format GET /api/account_screen serves', () => {
+describe('GET /api/account_screen sign-in as Blueprint v2', () => {
     beforeEach(() => fakeTmdb.reset());
 
-    it.each(STATES)('serves v1, byte for byte, %s with Blueprint 0.6.0', async (_label, overrides) => {
-        fakeTmdb.respond(routes(overrides));
-
-        const plain = await get({});
-        const old = await get(OLD_BLUEPRINT);
-
-        expect(JSON.stringify(old.body)).toBe(JSON.stringify(plain.body));
-        expect(old.body.type).toBe('screen');
-        expect(old.headers).toStrictEqual({ vary: VARY, 'x-sdui-schema': '1', 'cache-control': 'private, no-store' });
-    });
-
-    it.each<[string, Record<string, string>, string]>([
-        ['v2', BLUEPRINT, '2'],
-        ['v1', {}, '1'],
-    ])('answers a signed-out %s client with the same 401, varying on the format headers', async (_label, asked, served) => {
-        const { status, body, headers } = await invoke(handler, {}, '/', { headers: asked });
+    it('answers a signed-out client with 401, varying on the format headers', async () => {
+        const { status, body, headers } = await invoke(handler, {}, '/', { headers: BLUEPRINT });
 
         expect(status).toBe(401);
         expect(body).toStrictEqual(errorBody('SIGN_IN_REQUIRED'));
-        expect(headers).toMatchObject({ vary: VARY, 'x-sdui-schema': served });
+        expect(headers).toMatchObject({ vary: VARY, 'x-sdui-schema': '2' });
         expect(headers).not.toHaveProperty('x-session-invalid');
     });
 
-    it.each<[string, Record<string, string>, string]>([
-        ['v2', BLUEPRINT, '2'],
-        ['v1', {}, '1'],
-    ])('flags an invalid session of a %s client as v1 does', async (_label, asked, served) => {
+    it('flags an invalid session', async () => {
         fakeTmdb.respond(routes({ '/account': tmdbError(401, 3) }));
 
-        const { status, body, headers } = await invoke(handler, {}, '/', {
-            headers: { authorization: `Bearer ${SESSION}`, ...asked },
-        });
+        const { status, body, headers } = await get();
 
         expect(status).toBe(401);
         expect(body).toStrictEqual(errorBody('SESSION_EXPIRED'));
-        expect(headers).toMatchObject({ vary: VARY, 'x-sdui-schema': served, 'x-session-invalid': 'true' });
+        expect(headers).toMatchObject({ vary: VARY, 'x-sdui-schema': '2', 'x-session-invalid': 'true' });
     });
 });

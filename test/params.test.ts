@@ -5,7 +5,7 @@ import { getMovie, getSimilar } from '../src/data/tmdb/repository';
 import { parseMovieId } from '../src/http/params';
 import { fakeTmdb } from './helpers/axiosMock';
 import { errorBody } from './helpers/errors';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 import { trending, upcoming } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
