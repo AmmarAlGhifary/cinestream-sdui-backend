@@ -93,7 +93,7 @@ describe('GET /api/account_screen as Blueprint v2', () => {
             })).toEqual(v1[index].items.map((item: any) =>
                 [item.title.text_content, item.poster_url, item.action.destination, item.action.params]));
         }
-        expect([v2[1].text, v2[3].text]).toEqual([v1[1].title.text_content, v1[3].title.text_content]);
+        expect([v2[1].children[0].text, v2[3].children[0].text]).toEqual([v1[1].title.text_content, v1[3].title.text_content]);
     });
 
     it('shows the v1 empty texts when there are no favorites', async () => {
