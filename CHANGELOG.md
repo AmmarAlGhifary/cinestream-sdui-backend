@@ -9,6 +9,25 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-11
+
+### Added
+
+- The status page at `/` is now a small health dashboard: an Operational, Maintenance or Unavailable status
+  pill, version, environment, response time and region, a response-time trend for the visit and the last
+  check time. It refreshes every 45 seconds while the tab is visible and still reads only `/api/index`.
+- Weekly Dependabot updates for npm and GitHub Actions, opened against `develop`.
+
+### Changed
+
+- `/api/index` reports the version from `package.json`, so a release only bumps `package.json`.
+
+### Security
+
+- `@vercel/node` 5.10.2 to 39.0.1 and patched transitive dev dependencies (`undici` 6.29, `@vercel/nft`
+  1.11.22, `minimatch` 11.0.12), clearing most Dependabot alerts. All of them were in development
+  dependencies only; no runtime dependency changed.
+
 ## [1.8.2] - 2026-12-10
 
 ### Fixed
@@ -203,7 +222,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.2...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.9.0...develop
+[1.9.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.7.0...v1.8.0
