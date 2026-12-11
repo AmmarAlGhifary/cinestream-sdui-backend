@@ -1,3 +1,4 @@
+import packageJson from '../package.json';
 import { isMaintenanceMode } from '../src/config/maintenance';
 import { withErrorHandling } from '../src/http/withErrorHandling';
 import { logger } from '../src/logging/logger';
@@ -9,7 +10,7 @@ export default withErrorHandling(
         res.status(200).json({
             status: "ok",
             message: "CineStream SDUI BFF is running!",
-            version: "1.8.2",
+            version: packageJson.version,
             environment: process.env.VERCEL_ENV || "development",
             maintenance: isMaintenanceMode(),
             timestamp: new Date().toISOString(),

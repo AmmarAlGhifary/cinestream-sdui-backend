@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import handler from '../api/index';
+import packageJson from '../package.json';
 import { invoke } from './helpers/http';
 
 describe('GET /api/index', () => {
@@ -21,7 +22,7 @@ describe('GET /api/index', () => {
         expect(body).toEqual({
             status: 'ok',
             message: 'CineStream SDUI BFF is running!',
-            version: '1.8.2',
+            version: packageJson.version,
             environment: 'development',
             maintenance: false,
             timestamp: '2026-01-02T03:04:05.678Z',
