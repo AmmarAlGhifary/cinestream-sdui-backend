@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import handler from '../api/movie_list_screen';
 import { fakeTmdb } from './helpers/axiosMock';
+import { expectValidBlueprint } from './helpers/blueprintSchema';
 import { errorBody } from './helpers/errors';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 import { similarTv, trending, tvShow } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
@@ -10,6 +11,8 @@ vi.mock('axios', () => import('./helpers/axiosMock'));
 /** `null` leaves `movie_id` out. */
 const get = (movieId: string | null = 'tv_77', listType = 'similar') =>
     invoke(handler, { list_type: listType, ...(movieId !== null && { movie_id: movieId }) });
+
+const ids = (body: any) => body.body.children.map((item: any) => item.action.params.movie_id);
 
 describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
     beforeEach(() => fakeTmdb.reset());
@@ -20,7 +23,7 @@ describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
         const { status, body } = await get();
 
         expect(status).toBe(200);
-        expect(body).toMatchSnapshot();
+        expectValidBlueprint(body);
         expect(fakeTmdb.requestedPaths()).toEqual(['/tv/77/similar']);
     });
 
@@ -30,10 +33,9 @@ describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
         const { body } = await get();
 
         expect(body.screen_id).toBe('movie_list_screen');
-        expect(body.toolbar.title.text_content).toBe('Similar Shows');
-        expect(body.body.type).toBe('vertical_list');
-        expect(body.body.list_id).toBe('movie_list');
-        expect(body.body.items.map((item: any) => item.movie_id)).toEqual(
+        expect(body.top_bar.title.text).toBe('Similar Shows');
+        expect(body.body).toMatchObject({ type: 'list', id: 'movie_list' });
+        expect(ids(body)).toEqual(
             ['600', ...Array.from({ length: 10 }, (_, i) => String(602 + i))].map((id) => `tv_${id}`),
         );
     });
@@ -43,16 +45,14 @@ describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
 
         const { body } = await get();
 
-        expect(body.body.items).toStrictEqual([
-            {
-                type: 'movie_list_item',
-                movie_id: 'tv_9',
-                poster_url: 'https://image.tmdb.org/t/p/w500/tv-poster-9.jpg',
-                title: { type: 'text', text_content: 'Show 9' },
-                subtitle: { type: 'text', text_content: '7.3 | 2024-05-06' },
-                action: { type: 'navigation_action', destination: 'movie_detail_screen', params: { movie_id: 'tv_9' } },
-            },
-        ]);
+        const [item] = body.body.children;
+        const [poster, texts] = item.children[0].children;
+        const [title, , subtitle] = texts.children;
+        expect(body.body.children).toHaveLength(1);
+        expect([poster.url, title.text, subtitle.text]).toEqual(
+            ['https://image.tmdb.org/t/p/w500/tv-poster-9.jpg', 'Show 9', '7.3 | 2024-05-06'],
+        );
+        expect(item.action).toEqual({ type: 'navigate', destination: 'movie_detail_screen', params: { movie_id: 'tv_9' } });
     });
 
     it('returns an empty list when no similar show has a poster', async () => {
@@ -61,7 +61,7 @@ describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
         const { status, body } = await get();
 
         expect(status).toBe(200);
-        expect(body.body.items).toEqual([]);
+        expect(body.body.children).toEqual([]);
     });
 
     it('returns TV_NOT_FOUND when TMDB answers 404', async () => {
@@ -104,7 +104,7 @@ describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
             const { status, body } = await get();
 
             expect(status).toBe(200);
-            expect(body.body.items.map((item: any) => item.movie_id)).toEqual(['tv_10', 'tv_11']);
+            expect(ids(body)).toEqual(['tv_10', 'tv_11']);
             expect(warnings.filter((line) => line.includes('skipped'))).toHaveLength(1);
             expect(warnings.find((line) => line.includes('skipped'))).toContain('skipped 7/9 shows');
         });
@@ -115,8 +115,8 @@ describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
             const { status, body } = await get();
 
             expect(status).toBe(200);
-            expect(body.toolbar.title.text_content).toBe('Similar Shows');
-            expect(body.body).toStrictEqual({ type: 'vertical_list', list_id: 'movie_list', items: [] });
+            expect(body.top_bar.title.text).toBe('Similar Shows');
+            expect(body.body).toMatchObject({ type: 'list', id: 'movie_list', children: [] });
         });
     });
 
@@ -139,7 +139,7 @@ describe('GET /api/movie_list_screen?list_type=similar for a TV show', () => {
         const { status, body } = await get('tv_77', 'trending');
 
         expect(status).toBe(200);
-        expect(body.toolbar.title.text_content).toBe('Trending Movies');
+        expect(body.top_bar.title.text).toBe('Trending Movies');
         expect(fakeTmdb.requestedPaths()).toEqual(['/trending/movie/week']);
     });
 });

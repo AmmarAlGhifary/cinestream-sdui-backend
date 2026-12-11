@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import handler from '../api/movie_detail_screen';
 import { fakeTmdb } from './helpers/axiosMock';
+import { expectValidBlueprint } from './helpers/blueprintSchema';
 import { errorBody } from './helpers/errors';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 import { similarTv, tvDetail, tvShow } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
@@ -23,7 +24,7 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
         const { status, body, headers } = await get();
 
         expect(status).toBe(200);
-        expect(body).toMatchSnapshot();
+        expectValidBlueprint(body);
         expect(headers['cache-control']).toBeUndefined();
         expect(fakeTmdb.requestedPaths()).toEqual(['/tv/77', '/tv/77/similar']);
     });
@@ -32,72 +33,47 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
         fakeTmdb.respond(routes);
 
         const { body } = await get();
-        const [hero, overviewHeader, overview, similarHeader, carousel] = children(body);
+        const [hero, overviewTitle, overview, similarHeader, carousel] = children(body);
 
         expect(body.screen_id).toBe('movie_detail_screen');
-        expect(hero).toStrictEqual({
-            type: 'featured_hero_detail',
-            image_url: 'https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg',
-            title: { type: 'section_header', title: { type: 'text', text_content: 'Night Shift' } },
-            description1: { type: 'text', text_content: '⭐ 8.5/10' },
-            description2: { type: 'text', text_content: '2025-09-01' },
-            description3: { type: 'text', text_content: '3 seasons' },
-        });
-        expect(overviewHeader).toStrictEqual({
-            type: 'section_header_detail',
-            title: { type: 'text', text_content: 'Overview' },
-        });
-        expect(overview).toStrictEqual({ type: 'text', text_content: 'Overview of show 77.' });
-        expect(similarHeader).toStrictEqual({
-            type: 'section_header',
-            title: { type: 'text', text_content: 'Similar Shows' },
-            action_button: {
-                type: 'text_button',
-                text: 'See All',
-                action: {
-                    type: 'navigation_action',
-                    destination: 'movie_list_screen',
-                    params: { list_type: 'similar', movie_id: 'tv_77' },
-                },
-            },
-        });
-        expect(carousel).toMatchObject({ type: 'movie_carousel', carousel_id: 'similar_carousel', item_type: 'movie_card' });
+        const [picture, texts] = hero.children;
+        expect(picture.url).toBe('https://image.tmdb.org/t/p/w780/tv-backdrop-77.jpg');
+        expect(texts.children.filter((node: any) => node.text).map((node: any) => node.text)).toEqual(
+            ['Night Shift', '⭐ 8.5/10', '2025-09-01', '3 seasons'],
+        );
+        expect([overviewTitle.text, overview.text]).toEqual(['Overview', 'Overview of show 77.']);
+        const [heading, seeAll] = similarHeader.children;
+        expect([heading.text, seeAll.text]).toEqual(['Similar Shows', 'See All']);
+        expect(seeAll.action).toEqual(
+            { type: 'navigate', destination: 'movie_list_screen', params: { list_type: 'similar', movie_id: 'tv_77' } },
+        );
+        expect(carousel).toMatchObject({ type: 'list', id: 'similar_carousel', orientation: 'horizontal' });
         expect(children(body)).toHaveLength(5);
     });
 
-    it('has no play button, profile header or navigation icon', async () => {
+    it('has no play button or back button', async () => {
         fakeTmdb.respond(routes);
 
         const { body } = await get();
 
-        expect(JSON.stringify(body)).not.toMatch(/play|profile_header|navigation_icon|"button"/);
+        expect(JSON.stringify(body)).not.toMatch(/play|navigation_icon/);
     });
 
-    it('has the movie toolbar: a heart for the show and a share button', async () => {
+    it('has the movie top bar: a heart for the show and a share button', async () => {
         fakeTmdb.respond(routes);
 
         const { body } = await get();
+        const [favorite, share] = body.top_bar.actions;
 
-        expect(body.toolbar).toStrictEqual({
-            type: 'app_bar',
-            title: { type: 'toolbar_title', text_content: 'CineStream', alignment: 'start', style: 'headline' },
-            actions: [
-                {
-                    type: 'icon_button',
-                    icon_name: 'favorite_border',
-                    action: {
-                        type: 'api_action',
-                        endpoint: '/api/favorite',
-                        method: 'POST',
-                        body: { movie_id: 'tv_77', favorite: true },
-                    },
-                },
-                {
-                    type: 'icon_button',
-                    icon_name: 'share',
-                    action: { type: 'share_action', content: 'Check out Night Shift on CineStream!' },
-                },
-            ],
+        expect(body.top_bar.title.text).toBe('CineStream');
+        expect(favorite).toMatchObject({
+            id: 'favorite_tv_77',
+            icon: 'favorite_border',
+            action: { type: 'api_call', method: 'POST', endpoint: 'api/favorite', body: { movie_id: 'tv_77', favorite: true } },
+        });
+        expect(share).toMatchObject({
+            icon: 'share',
+            action: { type: 'share_action', content: 'Check out Night Shift on CineStream!' },
         });
     });
 
@@ -105,18 +81,14 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
         fakeTmdb.respond(routes);
 
         const { body } = await get();
-        const { items } = children(body)[4];
+        const cards = children(body)[4].children;
 
-        expect(items.map((card: any) => card.movie_id)).toEqual(
+        expect(cards.map((card: any) => card.action.params.movie_id)).toEqual(
             ['600', '602', '603', '604', '605', '606', '607', '608', '609', '610'].map((id) => `tv_${id}`),
         );
-        expect(items[0]).toStrictEqual({
-            type: 'movie_card',
-            movie_id: 'tv_600',
-            poster_url: 'https://image.tmdb.org/t/p/w500/tv-poster-600.jpg',
-            title: { type: 'text', text_content: 'Show 600' },
-            action: { type: 'navigation_action', destination: 'movie_detail_screen', params: { movie_id: 'tv_600' } },
-        });
+        const [poster, title] = cards[0].children[0].children;
+        expect([poster.url, title.text]).toEqual(['https://image.tmdb.org/t/p/w500/tv-poster-600.jpg', 'Show 600']);
+        expect(cards[0].action.destination).toBe('movie_detail_screen');
     });
 
     it.each([
@@ -128,7 +100,7 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
 
         const { body } = await get();
 
-        expect(children(body)[0].description3.text_content).toBe(expected);
+        expect(children(body)[0].children[1].children.at(-1).text).toBe(expected);
     });
 
     it.each([
@@ -140,11 +112,7 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
         const { status, body } = await get();
 
         expect(status).toBe(200);
-        expect(children(body).map((child) => child.type)).toEqual([
-            'featured_hero_detail',
-            'section_header_detail',
-            'text',
-        ]);
+        expect(children(body).map((child) => child.id)).toEqual(['hero', 'overview_title', 'overview']);
     });
 
     it.each([
@@ -185,7 +153,7 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
             const { status, body } = await get();
 
             expect(status).toBe(200);
-            expect(children(body)[4].items.map((card: any) => card.movie_id)).toEqual(['tv_10', 'tv_11']);
+            expect(children(body)[4].children.map((card: any) => card.action.params.movie_id)).toEqual(['tv_10', 'tv_11']);
             expect(warnings.filter((line) => line.includes('skipped'))).toHaveLength(1);
             expect(warnings.find((line) => line.includes('skipped'))).toContain('skipped 6/8 shows');
         });
@@ -197,7 +165,7 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
             const { status, body } = await get();
 
             expect(status).toBe(200);
-            expect(children(body)[4].items.map((card: any) => card.movie_id)).toEqual(
+            expect(children(body)[4].children.map((card: any) => card.action.params.movie_id)).toEqual(
                 good.slice(0, 10).map(({ id }) => `tv_${id}`),
             );
         });
@@ -208,11 +176,7 @@ describe('GET /api/movie_detail_screen for a TV show', () => {
             const { status, body } = await get();
 
             expect(status).toBe(200);
-            expect(children(body).map((child) => child.type)).toEqual([
-                'featured_hero_detail',
-                'section_header_detail',
-                'text',
-            ]);
+            expect(children(body).map((child) => child.id)).toEqual(['hero', 'overview_title', 'overview']);
         });
 
         it('still fails for a broken main show', async () => {

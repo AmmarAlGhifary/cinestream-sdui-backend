@@ -1,9 +1,16 @@
 import type { TmdbMovie, TmdbTvShow } from '../../data/tmdb/dtos';
 import { button, column, iconButton, navigate, row, screen } from '../../sdui/blueprint/builders';
 import type { BlueprintComponent, BlueprintScreen } from '../../sdui/blueprint/types';
-import type { HomeContent } from '../homeScreen';
 import { APP_TITLE, displayTitle, posterUrl, tvContentId } from '../shared';
 import { appTopBar, type CardEntry, hero, heroDescription, posterCarousel, sectionHeader } from './shared';
+
+export interface HomeContent {
+    hero: TmdbMovie;
+    trending: TmdbMovie[];
+    upcoming: TmdbMovie[];
+    /** Every show needs a `poster_path`: there is no placeholder for a missing one. */
+    tvShows: TmdbTvShow[];
+}
 
 function toMovieEntry(movie: TmdbMovie): CardEntry {
     return {

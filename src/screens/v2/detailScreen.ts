@@ -1,13 +1,16 @@
 import type { TmdbMovie, TmdbMovieDetail, TmdbTvDetail, TmdbTvShow } from '../../data/tmdb/dtos';
 import { column, iconButton, navigate, screen, text } from '../../sdui/blueprint/builders';
 import type { BlueprintComponent, BlueprintScreen } from '../../sdui/blueprint/types';
-import type { ShareAction } from '../../sdui/models';
-import { share } from '../../sdui/builders';
 import { APP_TITLE, displayTitle, posterUrl, tvContentId } from '../shared';
 import { favoriteHeart } from './favoriteHeart';
 import { appTopBar, type CardEntry, hero, heroDescription, posterCarousel, sectionHeader } from './shared';
 
-/** `share_action` is CineStream's own action, which the app registers. */
+/** CineStream's own action, which the app registers. */
+export interface ShareAction {
+    type: "share_action";
+    content: string;
+}
+
 export type DetailScreenV2 = BlueprintScreen<never, ShareAction>;
 
 type Node = BlueprintComponent<never, ShareAction>;
@@ -23,6 +26,10 @@ interface DetailContent {
     /** `null` leaves the whole section out. */
     similar: CardEntry[] | null;
     isFavorite: boolean;
+}
+
+function share(content: string): ShareAction {
+    return { type: "share_action", content };
 }
 
 function similarSection({ movieId, similarTitle, similar }: DetailContent): Node[] {
@@ -70,7 +77,6 @@ export function buildMovieDetailScreenV2(
         movieId,
         title: movie.title!,
         backdropPath: movie.backdrop_path ?? null,
-        // The same strings as v1.
         facts: [`⭐ ${movie.vote_average.toFixed(1)}/10`, `${movie.release_date}`, `${movie.runtime} minutes`],
         overview: movie.overview!,
         similarTitle: "Similar Movies",
@@ -83,7 +89,7 @@ export function buildMovieDetailScreenV2(
     });
 }
 
-/** @param similar shows that all have a poster; none leaves the section out, as in v1. */
+/** @param similar shows that all have a poster; none leaves the section out. */
 export function buildTvDetailScreenV2(
     contentId: string,
     show: TmdbTvDetail,

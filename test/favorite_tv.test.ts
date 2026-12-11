@@ -5,7 +5,7 @@ import { AppError, ERROR_CATALOG, type ErrorCode } from '../src/errors/appError'
 import { account, SESSION, SIGNED_IN } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
 import { errorBody } from './helpers/errors';
-import { invoke } from './helpers/http';
+import { invoke, V2_HEADERS } from './helpers/http';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
 
@@ -24,29 +24,13 @@ function expectError(response: Awaited<ReturnType<typeof invoke>>, code: ErrorCo
 beforeEach(() => fakeTmdb.reset());
 
 describe('POST /api/favorite for a TV show', () => {
-    it.each([
-        [true, 'favorite'],
-        [false, 'favorite_border'],
-    ])('sets favorite to %s and returns the %s button', async (favorite, icon) => {
+    it.each([true, false])('sets favorite to %s and returns the plain state', async (favorite) => {
         fakeTmdb.respond(routes);
 
         const { status, body, headers } = await post({ movie_id: 'tv_1399', favorite });
 
         expect(status).toBe(200);
-        expect(body).toStrictEqual({
-            movie_id: 'tv_1399',
-            is_favorite: favorite,
-            icon_button: {
-                type: 'icon_button',
-                icon_name: icon,
-                action: {
-                    type: 'api_action',
-                    endpoint: '/api/favorite',
-                    method: 'POST',
-                    body: { movie_id: 'tv_1399', favorite: !favorite },
-                },
-            },
-        });
+        expect(body).toStrictEqual({ movie_id: 'tv_1399', is_favorite: favorite });
         expect(headers).toStrictEqual({
             vary: 'X-SDUI-Schema, X-Blueprint-Version',
             'x-sdui-schema': '1',
@@ -68,10 +52,10 @@ describe('POST /api/favorite for a TV show', () => {
         async (sent) => {
             fakeTmdb.respond(routes);
 
-            const { body } = await post({ movie_id: sent, favorite: true });
+            const { body } = await post({ movie_id: sent, favorite: true }, { ...SIGNED_IN, ...V2_HEADERS });
 
             expect(body.movie_id).toBe(sent);
-            expect(body.icon_button.action.body.movie_id).toBe(sent);
+            expect(body.patch[0].node.action.body.movie_id).toBe(sent);
             expect(JSON.stringify(body)).toContain(`"movie_id":"${sent}"`);
             expect(JSON.stringify(body)).not.toMatch(/"movie_id":\d/);
         },
@@ -82,8 +66,7 @@ describe('POST /api/favorite for a TV show', () => {
 
         const { body } = await post({ movie_id: '1399', favorite: true });
 
-        expect(body.movie_id).toBe('1399');
-        expect(body.icon_button.action.body).toStrictEqual({ movie_id: '1399', favorite: false });
+        expect(body).toStrictEqual({ movie_id: '1399', is_favorite: true });
         expect(fakeTmdb.calls()[1].body).toStrictEqual({ media_type: 'movie', media_id: 1399, favorite: true });
     });
 

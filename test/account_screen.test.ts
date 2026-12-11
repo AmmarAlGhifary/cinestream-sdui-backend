@@ -5,8 +5,9 @@ import vercelConfig from '../vercel.json';
 import { ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
 import { SESSION, SIGNED_IN } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
+import { expectValidBlueprint } from './helpers/blueprintSchema';
 import { errorBody } from './helpers/errors';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
 
@@ -58,8 +59,11 @@ async function children(overrides: Record<string, unknown> = {}) {
     return body.body.children;
 }
 
+const posterOf = (card: any) => card.children[0].children[0];
+const titleOf = (card: any) => card.children[0].children[1];
+
 /** On every response the handler itself answers; 405 and maintenance come before it. */
-const NEGOTIATED = { vary: 'X-SDUI-Schema, X-Blueprint-Version', 'x-sdui-schema': '1' };
+const NEGOTIATED = { vary: 'X-SDUI-Schema, X-Blueprint-Version', 'x-sdui-schema': '2' };
 
 function expectError(
     response: Awaited<ReturnType<typeof invoke>>,
@@ -87,70 +91,14 @@ describe('GET /api/account_screen', () => {
 
         expect(status).toBe(200);
         expect(headers).toStrictEqual({ ...NEGOTIATED, 'cache-control': 'private, no-store' });
-        expect(body).toMatchSnapshot();
-    });
-
-    it('matches the contract exactly, in key order', async () => {
-        fakeTmdb.respond(routes());
-
-        const { body } = await get();
-
-        const text = (value: string) => ({ type: 'text', text_content: value });
-        const header = (value: string) => ({ type: 'section_header', title: text(value) });
-        const carousel = (id: string, items: unknown[]) => ({
-            type: 'movie_carousel',
-            carousel_id: id,
-            item_type: 'movie_card',
-            items,
-        });
-        const movieCard = (id: string, poster: string | null, title: string) => ({
-            type: 'movie_card',
-            movie_id: id,
-            poster_url: poster,
-            title: text(title),
-            action: { type: 'navigation_action', destination: 'movie_detail_screen', params: { movie_id: id } },
-        });
-        const expected = {
-            type: 'screen',
-            screen_id: 'account_screen',
-            toolbar: {
-                type: 'app_bar',
-                title: { type: 'toolbar_title', text_content: 'Account', alignment: 'start', style: 'headline' },
-                navigation_icon: {
-                    type: 'icon_button',
-                    icon_name: 'arrow_back',
-                    action: { type: 'navigation_action', destination: 'back' },
-                },
-                actions: [],
-            },
-            body: {
-                type: 'column',
-                children: [
-                    { type: 'profile_header', avatar_url: 'https://image.tmdb.org/t/p/w185/avatar.jpg', username: 'answerfan' },
-                    header('Favorite movies'),
-                    carousel('favorite_movies_carousel', [
-                        movieCard('42', 'https://image.tmdb.org/t/p/w500/answer.jpg', 'The Answer'),
-                        movieCard('7', null, 'No Poster'),
-                    ]),
-                    header('Favorite TV shows'),
-                    carousel('favorite_tv_carousel', [
-                        movieCard('tv_1399', 'https://image.tmdb.org/t/p/w500/show.jpg', 'A Show'),
-                        movieCard('tv_66', null, 'Posterless Show'),
-                    ]),
-                ],
-            },
-        };
-        expect(JSON.stringify(body)).toBe(JSON.stringify(expected));
+        expectValidBlueprint(body);
     });
 
     it('gives TV cards a tv_ id and the action that opens the TV detail screen', async () => {
         const [, , , , tv] = await children();
 
-        expect(tv.items.map((item: any) => [item.movie_id, item.action])).toEqual(
-            ['tv_1399', 'tv_66'].map((id) => [
-                id,
-                { type: 'navigation_action', destination: 'movie_detail_screen', params: { movie_id: id } },
-            ]),
+        expect(tv.children.map((card: any) => card.action)).toEqual(
+            ['tv_1399', 'tv_66'].map((id) => ({ type: 'navigate', destination: 'movie_detail_screen', params: { movie_id: id } })),
         );
     });
 
@@ -167,7 +115,7 @@ describe('GET /api/account_screen', () => {
 
         const [, , carousel] = await children({ [MOVIES]: { results } });
 
-        expect(carousel.items.map((item: { movie_id: string }) => item.movie_id)).toEqual(
+        expect(carousel.children.map((card: any) => card.action.params.movie_id)).toEqual(
             results.map(({ id }) => String(id)),
         );
     });
@@ -176,46 +124,46 @@ describe('GET /api/account_screen', () => {
         ['a missing poster_path', undefined],
         ['a null poster_path', null],
         ['an empty poster_path', ''],
-    ])('sends a null poster_url for %s', async (_label, poster_path) => {
+    ])('sends a null poster url for %s', async (_label, poster_path) => {
         const [, , carousel] = await children({ [MOVIES]: { results: [{ id: 1, title: 'A', poster_path }] } });
 
-        expect(carousel.items[0]).toHaveProperty('poster_url', null);
+        expect(posterOf(carousel.children[0]).url).toBeNull();
     });
 
     it('keeps title a string when TMDB sends none', async () => {
         const [, , movie, , tv] = await children({ [MOVIES]: { results: [{ id: 1 }] }, [TV]: { results: [{ id: 2 }] } });
 
-        expect([movie.items[0].title.text_content, tv.items[0].title.text_content]).toEqual(['', '']);
+        expect([titleOf(movie.children[0]).text, titleOf(tv.children[0]).text]).toEqual(['', '']);
     });
 
-    const noMovies = { type: 'text', text_content: 'No favorite movies yet' };
-    const noTv = { type: 'text', text_content: 'No favorite TV shows yet' };
+    const noMovies = { type: 'text', text: 'No favorite movies yet' };
+    const noTv = { type: 'text', text: 'No favorite TV shows yet' };
 
     it('shows text instead of an empty movie carousel', async () => {
         const [, , movie, , tv] = await children({ [MOVIES]: empty });
 
-        expect(movie).toStrictEqual(noMovies);
-        expect(tv.type).toBe('movie_carousel');
+        expect(movie).toMatchObject(noMovies);
+        expect(tv.type).toBe('list');
     });
 
     it('shows text instead of an empty TV carousel', async () => {
         const [, , movie, , tv] = await children({ [TV]: empty });
 
-        expect(movie.type).toBe('movie_carousel');
-        expect(tv).toStrictEqual(noTv);
+        expect(movie.type).toBe('list');
+        expect(tv).toMatchObject(noTv);
     });
 
     it('keeps both sections when there are no favorites', async () => {
         const result = await children({ [MOVIES]: empty, [TV]: empty });
 
         expect(result.map((child: { type: string }) => child.type)).toEqual([
-            'profile_header',
-            'section_header',
+            'column',
+            'row',
             'text',
-            'section_header',
+            'row',
             'text',
         ]);
-        expect([result[2], result[4]]).toStrictEqual([noMovies, noTv]);
+        expect([result[2], result[4]]).toMatchObject([noMovies, noTv]);
     });
 
     const gravatar = 'https://secure.gravatar.com/avatar/fake-gravatar?s=256&d=404';
@@ -231,7 +179,8 @@ describe('GET /api/account_screen', () => {
     ])('uses %s for the avatar', async (_label, avatar, expected) => {
         const [profile] = await children({ [ACCOUNT]: { ...account, avatar } });
 
-        expect(profile).toStrictEqual({ type: 'profile_header', avatar_url: expected, username: 'answerfan' });
+        expect(profile.children[0].url).toBe(expected);
+        expect(profile.children[2].text).toBe('answerfan');
     });
 });
 

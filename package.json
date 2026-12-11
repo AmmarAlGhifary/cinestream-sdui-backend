@@ -1,6 +1,6 @@
 {
   "name": "sdui-backend",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -19,7 +19,7 @@
     "@types/node": "^25.6.0",
     "@vercel/node": "^39.0.1",
     "ajv": "^8.20.0",
-    "typescript": "^6.0.2",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.12"
   },
   "overrides": {

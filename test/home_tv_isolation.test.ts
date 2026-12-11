@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import handler from '../api/home';
 import { fakeTmdb, tmdbError, tmdbFailsWith } from './helpers/axiosMock';
 import { errorBody } from './helpers/errors';
-import { invoke } from './helpers/http';
+import { invokeV2 as invoke } from './helpers/http';
 import { onTheAir, trending, tvShow, upcoming } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
@@ -12,9 +12,9 @@ const UPCOMING = '/movie/upcoming';
 const TV = '/tv/on_the_air';
 
 /** The TV row is the last two children; without it the screen ends at the upcoming carousel. */
-const carouselIds = (body: any) => body.body.children.map((child: any) => child.carousel_id ?? child.type);
+const carouselIds = (body: any) => body.body.children.map((child: any) => child.id);
 const tvCards = (body: any) =>
-    body.body.children.find((child: any) => child.carousel_id === 'tv_carousel')?.items.map((card: any) => card.movie_id);
+    body.body.children.find((child: any) => child.id === 'tv_carousel')?.children.map((card: any) => card.action.params.movie_id);
 
 function respond(tv: unknown, others: Record<string, unknown> = {}) {
     fakeTmdb.respond({ [TRENDING]: trending, [UPCOMING]: upcoming, [TV]: tv, ...others });
@@ -28,10 +28,10 @@ describe('GET /api/home when the TV list fails', () => {
         const withoutRow = await invoke(handler);
         expect(withoutRow.status).toBe(200);
         expect(carouselIds(withoutRow.body)).toEqual([
-            'featured_hero',
-            'section_header',
+            'hero',
+            'trending_header',
             'trending_carousel',
-            'section_header',
+            'upcoming_header',
             'upcoming_carousel',
         ]);
 

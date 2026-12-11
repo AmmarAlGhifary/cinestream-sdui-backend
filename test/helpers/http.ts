@@ -67,3 +67,15 @@ export async function invoke(
     }
     return { status: res.statusCode, body: body as any, headers: responseHeaders };
 }
+
+/** What a client that can draw the screens sends. */
+export const V2_HEADERS = { 'X-SDUI-Schema': '2', 'X-Blueprint-Version': '0.7.0' };
+
+export function invokeV2(
+    handler: Handler,
+    query: Record<string, string> = {},
+    url = '/',
+    options: RequestOptions = {},
+) {
+    return invoke(handler, query, url, { ...options, headers: { ...V2_HEADERS, ...options.headers } });
+}

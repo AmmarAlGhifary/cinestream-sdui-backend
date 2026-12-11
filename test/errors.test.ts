@@ -14,7 +14,7 @@ import { ERROR_CATALOG, type ErrorCode } from '../src/errors/appError';
 import { errorBody } from './helpers/errors';
 import { SIGN_IN_BODY, SIGNING_KEY } from './helpers/account';
 import { fakeTmdb, tmdbError } from './helpers/axiosMock';
-import { invoke, type Handler } from './helpers/http';
+import { invokeV2 as invoke, type Handler, V2_HEADERS } from './helpers/http';
 import { movie, movieDetail, onTheAir, similar, trending, upcoming } from './fixtures/movies';
 
 vi.mock('axios', () => import('./helpers/axiosMock'));
@@ -92,6 +92,7 @@ const SCENARIOS: Record<ErrorCode, Scenario> = {
 
 /** Codes raised by a handler after it has negotiated the response format. */
 const NEGOTIATED: ErrorCode[] = [
+    'INVALID_PARAMETER',
     'MISSING_PARAMETER',
     'MOVIE_NOT_FOUND',
     'TV_NOT_FOUND',
@@ -179,7 +180,7 @@ describe('error matrix', () => {
                 ...(retryAfter !== undefined && { 'retry-after': String(retryAfter) }),
                 ...(code === 'METHOD_NOT_ALLOWED' && { allow: 'GET, HEAD' }),
                 // Screens and the favorite toggle that negotiate a format before this error.
-                ...(NEGOTIATED.includes(code) && { vary: 'X-SDUI-Schema, X-Blueprint-Version', 'x-sdui-schema': '1' }),
+                ...(NEGOTIATED.includes(code) && { vary: 'X-SDUI-Schema, X-Blueprint-Version', 'x-sdui-schema': '2' }),
                 // The playback route sends this on every response.
                 ...(code === 'INVALID_MEDIA_ID' && { vary: 'X-CineStream-Debug' }),
             });
@@ -412,7 +413,7 @@ async function overHttp(handler: Handler, method: string, query: Record<string, 
     try {
         return await new Promise<{ status?: number; headers: IncomingHttpHeaders; body: string }>((resolve, reject) => {
             const { port } = server.address() as AddressInfo;
-            request({ host: '127.0.0.1', port, method, agent: false }, (res) => {
+            request({ host: '127.0.0.1', port, method, agent: false, headers: V2_HEADERS }, (res) => {
                 let body = '';
                 res.on('data', (chunk) => (body += chunk));
                 res.on('end', () => {

@@ -2,10 +2,9 @@ import { getAccount, setFavorite } from '../data/tmdb/accountRepository';
 import { formatContentId, type ContentId } from '../http/params';
 import type { SchemaVersion } from '../http/schemaNegotiation';
 import { logger } from '../logging/logger';
-import { favoriteButton } from '../screens/shared';
 import { favoriteHeart } from '../screens/v2/favoriteHeart';
 
-/** The v2 answer: the app replaces the heart on screen with the node of the same id. */
+/** For v2 clients: the app replaces the heart on screen with the node of the same id. */
 function patchHeart(movieId: string, favorite: boolean) {
     const node = favoriteHeart(movieId, favorite);
     return { patch: [{ id: node.id!, node }] };
@@ -30,6 +29,6 @@ export async function setContentFavorite(
     return {
         movie_id: movieId,
         is_favorite: favorite,
-        ...(schema === 2 ? patchHeart(movieId, favorite) : { icon_button: favoriteButton(movieId, favorite) }),
+        ...(schema === 2 && patchHeart(movieId, favorite)),
     };
 }

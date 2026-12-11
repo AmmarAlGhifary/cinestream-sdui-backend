@@ -9,6 +9,24 @@ body root type the Android client does not support yet) is a major version.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-11
+
+### Removed
+
+- **Breaking:** the v1 SDUI screen format. Every screen route serves Blueprint v2 only, to clients that send
+  `X-SDUI-Schema: 2` or higher with `X-Blueprint-Version: 0.7.0` or newer (CineStream 2.2.0 and later).
+- The v1 `play_video` action. v2 never had a play action; the player will need a new v2 custom action.
+
+### Added
+
+- An "Update required" screen in the v1 format, served with HTTP 200 by every screen route to any other
+  client (CineStream 2.1.0 and older). It needs no TMDB call, sign-in or parameters.
+
+### Changed
+
+- `POST /api/favorite` answers non-v2 clients with `{movie_id, is_favorite}` only, without an `icon_button`.
+- `axios` 1.22.0 and TypeScript 7.0.2.
+
 ## [1.9.0] - 2026-12-11
 
 ### Added
@@ -222,7 +240,8 @@ CineStream Android client.
 - npm audit: no vulnerabilities in runtime dependencies (axios 1.21.1). Three dev-only findings remain
   through `@vercel/node`.
 
-[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.9.0...develop
+[Unreleased]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v2.0.0...develop
+[2.0.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.9.0...v2.0.0
 [1.9.0]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/AmmarAlGhifary/cinestream-sdui-backend/compare/v1.8.0...v1.8.1

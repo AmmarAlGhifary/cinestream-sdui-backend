@@ -44,7 +44,7 @@ async function signedInAccount() {
     return (await invoke(account, {}, '/', { headers: { ...BLUEPRINT, ...SIGNED_IN } })).body;
 }
 
-describe('v1 typography on v2 screens', () => {
+describe('typography on v2 screens', () => {
     beforeEach(() => fakeTmdb.reset());
 
     it('weighs the top bar title and the hero title', async () => {
@@ -56,7 +56,7 @@ describe('v1 typography on v2 screens', () => {
         }
     });
 
-    it('draws section headers as v1 does: no row padding, centred, See All in the secondary colour', async () => {
+    it('draws section headers: no row padding, centred, See All in the secondary colour', async () => {
         const body = await homeBody();
 
         for (const prefix of ['trending', 'upcoming', 'tv']) {
