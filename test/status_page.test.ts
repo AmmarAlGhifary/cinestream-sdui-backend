@@ -56,8 +56,8 @@ describe('public/index.html', () => {
 
     it('says the status is unavailable until a script says otherwise', () => {
         expect(html).toContain('<div id="status" role="status" aria-live="polite">');
-        expect(html).toContain('<p id="status-message">Status unavailable.</p>');
-        expect(html).toContain('<dl id="status-details" hidden>');
+        expect(html).toContain('<p id="status-message" class="pill">Status unavailable.</p>');
+        expect(html).toContain('<div id="status-details" hidden>');
         expect(html).toContain('href="/api/index"');
     });
 
@@ -119,58 +119,178 @@ describe('public/index.html', () => {
     });
 });
 
-/** Run the page script against a stand-in for the few elements it touches. */
-async function runScript(fetch: () => Promise<unknown>) {
-    const elements = new Map<string, { textContent: string; hidden: boolean }>();
+interface FakeElement {
+    textContent: string;
+    className: string;
+    hidden: boolean;
+    attributes: Record<string, string>;
+    setAttribute(name: string, value: string): void;
+}
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+/** Run the page script against a stand-in for the few elements and browser APIs it touches. */
+async function runScript(fetch: () => Promise<unknown>, visibilityState = 'visible') {
+    const elements = new Map<string, FakeElement>();
     const getElementById = (id: string) => {
-        expect(html).toContain(`id="${id}"`);
+        const tag = new RegExp(`<[a-z]+\\b[^>]*\\sid="${id}"[^>]*>`).exec(html)?.[0];
+        expect(tag).toBeDefined();
         if (!elements.has(id)) {
             elements.set(id, {
                 textContent: id === 'status-message' ? 'Status unavailable.' : '',
-                hidden: id === 'status-details',
+                className: attribute(tag!, 'class') ?? '',
+                hidden: /\shidden\b/.test(tag!),
+                attributes: {},
+                setAttribute(name, value) {
+                    this.attributes[name] = value;
+                },
             });
         }
         return elements.get(id)!;
     };
+    let onVisibilityChange = () => {};
+    const document = {
+        getElementById,
+        visibilityState,
+        addEventListener: (_name: string, listener: () => void) => (onVisibilityChange = listener),
+    };
+    const timers = new Map<number, { run: () => unknown; delay: number }>();
+    let timerId = 0;
+    let clock = 0;
     const request = vi.fn(fetch);
 
-    runInNewContext(read('index.js'), { document: { getElementById }, fetch: request, AbortSignal });
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    runInNewContext(read('index.js'), {
+        document,
+        fetch: request,
+        AbortSignal,
+        performance: { now: () => (clock += 40) },
+        setTimeout: (run: () => unknown, delay: number) => {
+            timers.set(++timerId, { run, delay });
+            return timerId;
+        },
+        clearTimeout: (id: number) => timers.delete(id),
+    });
+    await settle();
 
-    return { request, element: getElementById };
+    return {
+        request,
+        element: getElementById,
+        delays: () => [...timers.values()].map(({ delay }) => delay),
+        async refresh() {
+            const [[id, { run }]] = timers;
+            timers.delete(id);
+            run();
+            await settle();
+        },
+        setVisibility(state: string) {
+            document.visibilityState = state;
+            onVisibilityChange();
+        },
+    };
 }
 
-const health = (body: unknown, ok = true) => async () => ({ ok, json: async () => body });
+const health = (body: unknown, { ok = true, vercelId = null as string | null } = {}) => async () => ({
+    ok,
+    headers: { get: (name: string) => (name === 'x-vercel-id' ? vercelId : null) },
+    json: async () => body,
+});
+
+const running = { status: 'ok', version: '1.8.2', environment: 'production', maintenance: false };
 
 describe('public/index.js', () => {
     it('shows the health check result', async () => {
-        const { request, element } = await runScript(health({ status: 'ok', version: '1.3.0', maintenance: false }));
+        const { request, element } = await runScript(health(running, { vercelId: 'fra1::iad1::abcde-1700000000000-0f' }));
 
         expect(request.mock.calls[0]).toEqual(['/api/index', expect.objectContaining({ cache: 'no-store' })]);
-        expect(element('status-service').textContent).toBe('Running');
-        expect(element('status-version').textContent).toBe('1.3.0');
-        expect(element('status-maintenance').textContent).toBe('Off');
+        expect(element('status-message').textContent).toBe('Operational');
+        expect(element('status-message').className).toBe('pill is-ok');
+        expect(element('status-note').hidden).toBe(true);
+        expect(element('status-version').textContent).toBe('1.8.2');
+        expect(element('status-environment').textContent).toBe('production');
+        expect(element('status-latency').textContent).toBe('40 ms');
+        expect(element('status-region').textContent).toBe('fra1 → iad1');
+        expect(element('status-region-card').hidden).toBe(false);
         expect(element('status-details').hidden).toBe(false);
-        expect(element('status-message').hidden).toBe(true);
+        expect(element('status-checked').textContent).toMatch(/^Last checked /);
     });
 
     it('shows maintenance mode', async () => {
-        const { element } = await runScript(health({ status: 'ok', version: '1.3.0', maintenance: true }));
+        const { element } = await runScript(health({ ...running, maintenance: true }));
 
-        expect(element('status-maintenance').textContent).toMatch(/^On/);
+        expect(element('status-message').textContent).toBe('Maintenance');
+        expect(element('status-message').className).toBe('pill is-warn');
+        expect(element('status-note').hidden).toBe(false);
+    });
+
+    it('leaves out what the response does not say', async () => {
+        const { element } = await runScript(health({ status: 'ok', version: '1.8.2', maintenance: false }));
+
+        expect(element('status-environment-card').hidden).toBe(true);
+        expect(element('status-region-card').hidden).toBe(true);
     });
 
     it.each<[string, () => Promise<unknown>]>([
         ['the request fails', async () => Promise.reject(new TypeError('offline'))],
-        ['the response is an error', health({}, false)],
-        ['the body is not JSON', async () => ({ ok: true, json: async () => JSON.parse('<html>') })],
-        ['a field is missing', health({ status: 'ok', version: '1.3.0' })],
+        ['the response is an error', health({}, { ok: false })],
+        ['the body is not JSON', async () => ({ ok: true, headers: new Headers(), json: async () => JSON.parse('<html>') })],
+        ['a field is missing', health({ status: 'ok', version: '1.8.2' })],
+        ['the status is not ok', health({ ...running, status: 'degraded' })],
         ['the body is null', health(null)],
     ])('stays unavailable when %s', async (_label, fetch) => {
-        const { element } = await runScript(fetch);
+        const { element, delays } = await runScript(fetch);
 
         expect(element('status-message').textContent).toBe('Status unavailable.');
+        expect(element('status-message').className).toBe('pill is-down');
         expect(element('status-details').hidden).toBe(true);
+        expect(delays()).toHaveLength(1);
+    });
+
+    it('checks again later, plots the response times and recovers or fails with the result', async () => {
+        const fetch = vi
+            .fn()
+            .mockImplementationOnce(health(running))
+            .mockImplementationOnce(health(running))
+            .mockRejectedValue(new TypeError('offline'));
+        const page = await runScript(fetch);
+
+        expect(page.element('status-trend').hidden).toBe(true);
+        expect(page.element('status-trend-line').attributes.points).toBeUndefined();
+        expect(page.delays()[0]).toBeGreaterThan(30_000);
+        expect(page.delays()[0]).toBeLessThanOrEqual(60_000);
+
+        await page.refresh();
+
+        expect(page.element('status-trend').hidden).toBe(false);
+        expect(page.element('status-trend-peak').textContent).toBe('40 ms');
+        expect(page.element('status-trend-line').attributes.points).toBe('0.0,2.0 100.0,2.0');
+
+        await page.refresh();
+
+        expect(page.element('status-message').textContent).toBe('Status unavailable.');
+        expect(page.element('status-details').hidden).toBe(true);
+        expect(page.request).toHaveBeenCalledTimes(3);
+    });
+
+    it('stops checking while the page is hidden', async () => {
+        const page = await runScript(health(running));
+
+        page.setVisibility('hidden');
+        expect(page.delays()).toEqual([]);
+
+        page.setVisibility('visible');
+        expect(page.delays()).toHaveLength(1);
+        expect(page.request).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not schedule a check for a page opened in the background', async () => {
+        const page = await runScript(health(running), 'hidden');
+
+        expect(page.request).toHaveBeenCalledTimes(1);
+        expect(page.delays()).toEqual([]);
+    });
+
+    it('calls nothing but the health check', () => {
+        expect(read('index.js').match(/\/api\/\w+/g)).toEqual(['/api/index']);
     });
 });
 
